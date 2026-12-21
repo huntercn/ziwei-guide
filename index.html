@@ -1,0 +1,1962 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>紫微斗数·人生指南</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px;max-width:1250px;background:#f3f5f1;color:#173b36;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}header{padding:6px 0 20px}h1,h2,p{margin:0}h1{font:600 26px SimSun,serif;letter-spacing:2px}h2{font-size:17px;margin-bottom:9px}small,.muted{color:#58726c;font-size:12px}button,select,input{font:inherit;border-radius:8px;border:1px solid #d6e2dd;padding:7px 10px;background:white;color:inherit;min-width:0}button,select,summary{cursor:pointer}button:hover{border-color:#137460}button.on,.primary{color:white;background:#146759;border-color:#146759}section,form{background:white;border-radius:15px;border:1px solid #dde5df;padding:16px;margin-bottom:14px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end}label{font-size:13px;display:grid;gap:4px}form .row,#err{grid-column:1/-1}#err{color:#a13f27}#err:empty{display:none}.banner{background:#153f39;color:white;padding:15px 20px;border-radius:13px;margin-bottom:14px}.banner small{color:#b4d9cc}.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:14px}.grid>div{min-width:0}.plate{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d7e2dd;border:1px solid #d7e2dd;border-radius:9px;overflow:hidden}.plate button{border:none;border-radius:0;text-align:left;min-height:109px;padding:7px;font-size:13px}.plate b{display:block;color:#106453}.plate small{display:block}.plate .chosen{background:#c4ece0}.plate .tri{background:#e7f1fc}.plate .opp{background:#fcecd8}.center{grid-area:2/2/4/4;background:#f0f7f4;display:grid;align-content:center;text-align:center;padding:8px;gap:5px}.pillars{display:flex;gap:5px;margin:9px 0}.pillars div{flex:1;text-align:center;background:#f1f6f4;padding:6px;border-radius:8px}.pillars b{display:block;font-size:20px}.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:9px 0}.tabs button{flex:1;white-space:nowrap;padding:5px 8px}.tag{display:inline-block;margin:3px;padding:3px 7px;background:#edf4ef;border-radius:6px;font-size:13px}.tag em{color:#946124;font-style:normal}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid #e6eee9}tr.pick{background:#def1ea}#graph svg{width:100%;display:block;cursor:pointer}details{margin:10px 0}summary{color:#186553}#calendar select{max-width:100%}input[type=range]{width:100%;accent-color:#146759}#intro{padding:6vw 12px;text-align:center}#intro h2{font-size:22px} @media(max-width:930px){.grid{display:block}body{padding:12px}}@media(max-width:540px){section,form{padding:10px}.plate button{font-size:11px;padding:4px}.center{font-size:12px}.plate small{font-size:10px}.tabs button{font-size:12px;padding:5px}form{grid-template-columns:1fr 1fr}td,th{font-size:11px}}
+[hidden]{display:none!important}#dates:empty{display:none}#dates{padding:8px 12px;background:#eef7f3;border-radius:8px}
+#proof,#lite,#bazi{padding:16px;margin:12px 0;background:white;border:1px solid #d7e4de;border-radius:12px}
+.proofhead{display:flex;align-items:center;justify-content:space-between}
+#proof .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(162px,1fr));gap:8px}
+.facts div{padding:10px;background:#eef6f3;border-radius:8px}
+.facts strong{display:block;color:#134f44;font-size:16px}
+#lite .plate button{min-width:0;line-height:1.55;overflow-wrap:anywhere}
+#lite .major{display:block;color:#11665c;font-weight:600}
+#lite .minor{display:block;font-size:12px}
+#lite em{font-size:11px;background:#f5e6d2;border-radius:4px;padding:1px 3px;color:#94421a;font-style:normal}
+#lite .center{display:grid;align-content:center;gap:6px;text-align:center}
+#hua,#rel{margin-top:8px}
+.huaNav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:white;padding:5px 0;font-size:13px;position:sticky;top:0;z-index:3}
+.huaNav button{background:#e6f4ef;color:#155d53;border:1px solid #bfded6;padding:6px 9px;border-radius:7px;cursor:pointer;font:inherit}
+.huaNav span{margin-right:auto;color:#526275}
+#hua .huaIn,#hua .huaGroup{scroll-margin-top:90px}
+.huaGroup{margin:8px 0;font-size:13px}
+.huaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:4px}
+.huaGrid>button,.huaIn button{background:#f2f6f7;color:#243947;border:1px solid transparent;font:inherit;padding:5px 7px;border-radius:6px;text-align:left;cursor:pointer}
+.huaIn{margin:12px 0;padding:12px;border:1px solid #d7e3e1;border-radius:10px;font-size:13px}
+.huaTabs{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}
+.huaTabs button[aria-pressed=true]{background:#12675d;color:white}
+.huaPath{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(90px,1fr) minmax(58px,1fr);align-items:center;gap:5px;padding:4px 0;border-top:1px solid #e7eeee}
+.huaPath button{justify-self:start;color:#12675d;padding:1px 4px}
+.huaIn small{color:#516474}
+.huaGrid>button:hover,.huaIn button:hover{border-color:#178173}
+.huaGrid small{display:block;color:#526275}
+.huaNote{margin-top:10px;padding:9px 12px;border-left:3px solid #178173;background:#eff8f5;font-size:14px}
+#bazi .pillars{display:grid;grid-template-columns:repeat(4,1fr)}
+#bazi details,#advanced{padding:8px}
+@media(max-width:520px){#lite,#bazi,#proof{padding:7px}#lite .minor{font-size:11px}#lite .plate button{padding:4px 2px}#lite .center{font-size:11px}}
+@media print{form,header,#advanced,#printChart,#intro,body>details{display:none!important}#lite{break-inside:avoid}body{padding:0}}
+#lite{max-width:1000px;margin:14px auto;color:#262b33}
+#lite .scrollchart{overflow:auto}
+#lite .plate{position:relative;min-width:760px;grid-template-rows:repeat(4,minmax(186px,1fr));background:#a6acb2;border:1px solid #90969d;border-radius:0}
+#lite .plate button{position:relative;display:flex;flex-direction:column;padding:5px;background:white;line-height:1.25;color:#25292f;font:13px/1.25 "Microsoft YaHei",sans-serif}
+#lite .plate .tri{background:#f0f6ff}#lite .plate .opp{background:#fff6ed}#lite .plate .chosen{background:#e8f7f3;box-shadow:inset 0 0 0 2px #187468}
+#lite .plate button:hover{box-shadow:inset 0 0 0 2px #739dba}
+.cluster{display:flex;width:100%;margin-bottom:auto;container-type:inline-size}
+.astro{width:min(20px,100% / var(--n));display:flex;align-items:center;flex-direction:column;font-size:min(16px,100cqw / var(--n));font-weight:600}
+.astro>span:first-child{writing-mode:vertical-rl;letter-spacing:1px}
+#lite .astro small{color:#46464c;font-size:12px;height:16px;font-weight:400}
+.mainstar,.sig{color:#ca232b}.good{color:#9328b4}.tiny{color:#135bae;font-weight:400}
+#lite .astro .h0,#lite .astro .h1,#lite .astro .h2,#lite .astro .h3{font-size:11px;white-space:nowrap}
+.h0{color:#078647;--bg:#078647}.h1{color:#9924b6;--bg:#9924b6}.h2{color:#135dc3;--bg:#135dc3}.h3{color:#d83422;--bg:#d83422}
+#lite .astro em{color:white;background:var(--bg);padding:0 2px}
+.ages{align-self:center;font:12px/1.4 Georgia,"Microsoft YaHei",sans-serif;margin-top:4px}
+.bottom{width:100%;display:flex;justify-content:space-between;align-items:end;font-size:12px}
+.branch{writing-mode:vertical-rl;display:flex;gap:4px}.branch strong{font-size:15px}
+.doctor{color:#087d85}.decade{text-align:center;font:bold 16px Georgia}.decade strong{display:block;color:#c43022;font:600 15px "Microsoft YaHei";margin-top:5px}
+.sig{position:absolute;right:4px;bottom:73px;font-size:11px;writing-mode:vertical-rl}
+#lite .center{grid-area:2/2/4/4;background:white;line-height:1.6;font-size:14px;padding:10px;gap:7px;grid-template-columns:100%;font-variant-numeric:tabular-nums}
+.readout{text-align:left;justify-self:center;overflow-wrap:anywhere;max-width:100%}
+.pair,.four,.luck8{display:flex;justify-content:space-evenly}.four>span{display:grid;font-size:17px;font-weight:bold;line-height:1.25}.pair>div{width:39%}
+.luck8{font-size:12px;border-block:1px solid #ddd;padding:4px 0}.luck8 strong{font-size:15px}
+#lite .trine{position:absolute;top:25%;left:25%;width:50%;height:50%;pointer-events:none;fill:none;stroke:#365978;stroke-width:.3;stroke-dasharray:1 1;opacity:.32}
+#lite .proofhead{flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#lite .proofhead h2{margin:0}#lite .proofhead button{padding:6px 11px}
+#rel,#hua{line-height:1.9}#rel{font-weight:bold;color:#155d53}
+@media print{#lite .scrollchart{overflow:visible}#lite .plate{min-width:0;grid-template-rows:repeat(4,minmax(180px,auto))}#lite{padding:0;print-color-adjust:exact}#lite .proofhead button,#banner,#proof,#bazi,#result>details{display:none}#lite .center{font-size:12px}}.axis{display:flex;justify-content:space-between;color:#627379;font-size:12px;padding:3px 8px}@media print{.scrollchart>div{min-width:0!important}}#transit{margin:10px 0}.phasebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:5px}.phasebar>div{display:grid;grid-template-columns:28px 1fr 28px;border:1px solid #ccd9d7;border-radius:7px;overflow:hidden}.phasebar button{border:0;border-radius:0;font-size:13px;padding:5px 1px;line-height:1.45;font-variant-numeric:tabular-nums}.phasebar button:first-child,.phasebar button:last-child{font-size:21px;background:#eff5f4}#transit button[aria-pressed=true]{color:white;background:#155e57}#transit button:disabled{opacity:.35;cursor:default}.timeinfo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0;color:#49615e;font-size:13px}.timeinfo button{padding:5px 10px}.phasefacts{font-size:13px;line-height:1.9;padding:7px 10px;background:#f3f8f7}.phasefacts strong{color:#155e57;margin-right:10px}.phasefacts div:last-child{font-weight:bold}.overlayname{font-size:12px;color:white;background:#155e57;padding:2px 5px;border-radius:4px;align-self:center;margin:3px 0}@media print{.phasebar,.timeinfo button{display:none}}#jumpBox{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:10px;padding:10px;background:#f0f6f5;border-radius:8px}#jumpBox label{display:grid;font-size:12px;gap:4px}#jumpBox input,#jumpBox select,#goDate{height:36px;padding:5px 9px}#jumpHint{flex:1 1 210px;align-self:center;font-size:13px;color:#215752}#jumpHint.invalid{color:#b33020}@media print{#jumpBox{display:none!important}}.monthEvidence{font-size:13px;line-height:1.8;color:#395950;margin:5px 0}.monthEvidence a{color:#0c6556;text-underline-offset:3px}@media print{.monthEvidence a{display:none}}#comparePanel{padding:14px;background:white;border:1px solid #d7e4de;border-radius:12px;margin:12px auto}#comparePanel textarea{box-sizing:border-box;width:100%;margin:10px 0;padding:8px;border:1px solid #a6c5bb;border-radius:7px;font:13px/1.5 monospace;resize:vertical}#comparePanel p{font-size:13px;line-height:1.7}.compareTools,.compareTools label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.compareTools input{width:auto;height:auto}.diffwrap{max-height:430px;overflow:auto}.diffwrap table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}.diffwrap th{position:sticky;top:0;background:#e6f2ed}.diffwrap td,.diffwrap th{padding:8px;text-align:left;border-bottom:1px solid #dee8e4;overflow-wrap:anywhere}.diffwrap td:nth-child(3),.diffwrap td:nth-child(4){max-width:230px}.diffwrap .diff{color:#b02e20;font-weight:bold}.diffwrap button{padding:3px 6px;white-space:nowrap}#lite .astro small.fromTable{color:#226499}#gradePanel{background:white;padding:14px;border:1px solid #d7e4de;border-radius:12px;margin:12px auto}#gradePanel p{font-size:13px;color:#465e5a}#gradeMatrix{overflow:auto;max-height:480px}#gradeMatrix table{border-collapse:separate;border-spacing:0;min-width:525px;width:100%;font-size:14px}#gradeMatrix td,#gradeMatrix th{text-align:center;padding:6px;border-bottom:1px solid #e2ebe7}#gradeMatrix th{position:sticky;left:0;background:#edf5f2}#gradeMatrix thead th{top:0;z-index:1}#gradeMatrix thead th:first-child{z-index:2}#gradeMatrix .currentGrade{background:#166353;color:white;border-radius:5px;font-weight:bold}.sampleRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f2f7f5;padding:12px;margin:12px 0;color:#42645d;font-size:13px;line-height:1.7}.sampleRow button{background:#146052;color:white}.statline{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:12px 0}.statline>*{display:block;text-align:left;font-size:13px;padding:10px 14px;border-radius:8px;border:1px solid #ccded8}.statline .matched{background:#eff8f5;color:#18564b}.statline .review{background:#fff6e9;color:#8b4817}.statline strong{display:block;font-size:19px;margin:4px 0;font-variant-numeric:tabular-nums}.statline button:hover{box-shadow:inset 0 0 0 1px currentColor}#ziCompare{margin:12px auto;padding:14px;border:1px solid #d5e4df;border-radius:12px;background:white;max-width:1000px}.ziTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.ziTitle button{background:#155e57;color:white}.ziGrid{overflow:auto;max-height:385px}.ziGrid table{width:100%;border-collapse:collapse;font-size:13px;min-width:350px}.ziGrid td,.ziGrid th{text-align:left;padding:7px 9px;border-bottom:1px solid #dfeae5}.ziGrid thead th{position:sticky;top:0;background:#e7f3ef}.ziGrid .changed{background:#fff6e6;color:#7e4417}.ziGrid td{width:39%}#ziCompare details{margin-top:10px}#ziCompare p{color:#4b6961;font-size:13px}@media print{#ziCompare{display:none}}.bridge{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:9px 0;color:#435e58;font-size:13px}.bridge button{background:#155e57;color:white}#result{min-width:0}#lite .scrollchart{overscroll-behavior-inline:contain}#lite .astro small{line-height:1.3}#lite .trine{z-index:1}#lite .plate .sig{line-height:1.1}#lite .proofhead .tabs{margin:3px 0}@media print{.bridge{display:none}}@media(max-width:760px){#lite .proofhead{justify-content:flex-start}#lite .proofhead h2{width:100%}#lite .proofhead button{padding:5px 7px}#lite .tabs{flex:0 1 auto}#lite .scrollchart{border:1px solid #c5d4d0}#lite .plate{min-width:758px}#lite .plate .center{font-size:13px}}
+#lite #pocket{display:none}#plateChoice{display:flex;gap:4px;background:#eef3f1;padding:3px;border-radius:9px}#plateChoice button{border:0;background:transparent;color:#4b625f;padding:7px 11px}#plateChoice [aria-pressed=true]{background:white;color:#104e45;box-shadow:0 1px 4px #19332b20}#lite[data-size=short] #pocket{display:block;max-width:610px;margin:0 auto}#lite[data-size=short] .scrollchart{display:none}.miniGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#f0f4f3;padding:3px;border-radius:11px}.miniGrid button{display:grid;align-content:center;justify-items:center;gap:4px;background:white;color:#293932;font-size:clamp(11px,2.75vw,14px);line-height:1.35;padding:7px 0;border:1px solid #e2eae7;min-height:78px;border-radius:7px}.miniGrid button strong{font-size:14px}.miniGrid button small{font-size:11px;color:#61706c}.miniGrid .related{background:#e2f0fc;border-color:#a1c5db}.miniGrid .opposite{background:#ffefd9;border-color:#efc593}.miniGrid .sel,.miniGrid .sel small{color:white;background:#135c50}.miniCore{grid-area:2/2/4/4;display:grid;align-content:center;text-align:center;gap:5px;color:#35564e;font-size:13px;line-height:1.5}.miniCore strong{font-size:15px}.miniDetails{padding:12px 5px;color:#385550;line-height:1.85;font-size:13px}.miniTop{display:flex;align-items:center;justify-content:space-between}.miniTop b{font-size:17px;color:#154b44}.miniStars{display:flex;flex-wrap:wrap;gap:0 12px;font-weight:bold;color:#9e3026;font-size:16px}.miniStars.secondary{font-size:14px;font-weight:500;color:#334c75}.miniStars small{padding-left:3px;color:#536561;font-weight:normal}.miniStars b{margin-left:3px}#lite button:focus-visible{outline:3px solid #ba7424;outline-offset:2px}#lite .proofhead{justify-content:flex-start}#lite .proofhead h2{margin-right:auto}#lite .proofhead #views button.on{background:#145a50;color:white}#lite .proofhead #moves button{color:#334f4a;background:#f1f6f4}#lite .proofhead button{min-height:34px}#lite .proofhead #moves:before{content:'调整出生时间';font-size:12px;color:#5d726c;align-self:center;white-space:nowrap;margin-right:4px}#jumpBox:before{content:'查询岁运';font-size:15px;color:#1d5047;font-weight:bold;flex-basis:100%}.phasebar button[aria-pressed=true]{font-weight:600}#lite .bridge button{min-height:38px}#lite .proofhead #views,#lite .proofhead #moves{display:flex;gap:3px}#lite .proofhead #moves{order:5}#lite .proofhead #printChart{margin-left:auto}
+@media(max-width:760px){body{padding:8px}#form,#lite,#proof,#bazi,#result{max-width:100%;min-width:0;box-sizing:border-box}#form{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:9px}#form label,#form input,#form select,#jumpBox label,#jumpBox input,#jumpBox select{min-width:0;max-width:100%;box-sizing:border-box}#form .row>div{display:flex;gap:5px;flex-wrap:wrap}#form .row>div button{flex:1 0 auto}#lite .proofhead h2{width:auto;font-size:18px}#lite .proofhead #moves{flex-basis:100%}#lite .proofhead #moves button{flex:1;padding:5px 1px}#lite .proofhead #views button{padding:6px 10px}#lite .proofhead #views{order:3}#lite .proofhead #printChart{order:4}#lite .proofhead #plateChoice{order:2}#lite .proofhead{gap:5px}#lite .proofhead #views{margin-right:12%}#lite .proofhead #views button,#lite .proofhead #moves button,.phasebar button{min-height:38px}#jumpBox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#jumpBox:before,#jumpHint{grid-column:1/-1}#lite #jumpBox[hidden]{display:none}#lite .phasebar{grid-template-columns:repeat(2,minmax(0,1fr))}.phasebar>div:last-child{grid-column:1/-1}.timeinfo{font-size:12px}.miniGrid button{overflow-wrap:anywhere}#lite .phasefacts{overflow-wrap:anywhere}#comparePanel input[type=file]{max-width:100%}}
+@media print{#lite[data-size] #pocket,#plateChoice,#lite .proofhead #moves,#lite .proofhead #views{display:none!important}#lite[data-size] .scrollchart{display:block!important}}.termCard{background:#fff;border:1px solid #d3e2de;border-radius:10px;padding:12px;margin:10px 0;color:#31554d;font-size:13px;line-height:1.8}.termCard>div{display:grid;grid-template-columns:1.35fr repeat(4,1fr);max-width:560px;padding:5px;text-align:center}.termCard .used{background:#dff3eb;color:#105648;border-radius:6px}.termCard p{margin:6px 0}@media print{#termInfo{display:none}}#caseShelf{background:white;border:1px solid #d3e4df;border-radius:12px;padding:12px 15px;margin:10px 0}#caseShelf summary{color:#164f47;font-size:16px;font-weight:600}#caseShelf p,#caseShelf small,#caseList{color:#526963;font-size:13px;line-height:1.7;font-weight:400}.caseActions,#caseList>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}#caseList{max-height:300px;overflow:auto}#caseList>div{border-top:1px solid #dfebe6;padding-top:8px}#caseList span{flex:1 1 245px;overflow-wrap:anywhere}#caseList button:last-child{color:#963729}#caseStatus{display:block;font-size:13px}#caseShelf button{padding:7px 10px}@media print{#caseShelf{display:none!important}}.backupTools{border-top:1px solid #dfeae4;padding:10px 0;display:flex;flex-wrap:wrap;gap:7px;align-items:center}#restorePreview{background:#eef7f3;padding:12px;border-radius:10px;font-size:13px;color:#285046;margin:6px 0}#restoreList{max-height:168px;overflow:auto;padding-left:19px;line-height:1.8;overflow-wrap:anywhere}#restoreCommit:disabled{opacity:.45}#restoreList:empty{display:none}#reportTools{background:white;border:1px solid #d3e4df;margin:12px auto;border-radius:12px;padding:14px}#reportTools .reportOptions,#reportTools label{display:flex;gap:9px;align-items:center;flex-wrap:wrap}#reportTools .reportOptions{margin:12px 0}#reportTools input{width:auto;height:auto}#reportSave{background:#145c50;color:white}#reportFeedback{display:block;color:#18564b}#reportTools small{color:#4b675f}@media print{#reportTools{display:none!important}}#reportDialog{box-sizing:border-box;width:min(1050px,96vw);height:92vh;max-height:96vh;padding:0;border:1px solid #c4d6d1;border-radius:12px;background:white;color:#124d42}#reportDialog::backdrop{background:#10282091}#reportDialog[open]{display:flex;flex-direction:column}.dialogBar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#edf4f1}.dialogBar strong{margin-right:auto}#reportFrame{border:0;width:100%;flex:1;min-height:0}#reportPrint{background:#145c50;color:white}@media(max-width:480px){.dialogBar button{padding:7px;font-size:12px}}#imageDialog{padding:0;border:0;border-radius:12px;width:min(900px,96vw);max-height:94vh}#imageDialog::backdrop{background:#10282099}#imageDialog .dialogBar{position:sticky;top:0}#imageDialog small{display:block;text-align:center;padding:6px}#imageView canvas{display:block;width:100%;height:auto}#downloadChartImage{background:#135c50;color:white}
+
+.momentBox{position:relative;display:block;min-width:0;width:100%}
+.momentBox input{width:100%;box-sizing:border-box;min-width:0}
+.momentBox span{display:none;pointer-events:none}
+#birthMoment:invalid:not(:focus):not(.editing){color:transparent}
+#birthMoment:invalid:not(:focus):not(.editing)+span{display:block;position:absolute;top:50%;transform:translateY(-50%);left:10px;color:#697887;font-size:14px}
+#pillarResults{background:#eff7f4;padding:10px;border-radius:8px;font-size:14px}
+#pillarResults button{margin:5px 6px 0 0;color:#155d53}
+#pillarLabel[hidden],#pillarResults[hidden],#solarLabel[hidden]{display:none}
+
+body:has(#result:not([hidden]))>#entryPage,body:has(#result:not([hidden]))>details{display:none!important}
+.chartNav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chartNav button{padding:6px 10px;font-size:14px;color:#145f54}
+#editBirth{margin-right:auto;font-weight:600}
+#chartNotice:not(:empty){font-size:14px;color:#905315;margin:0 0 9px}
+@media print{.chartNav,#chartNotice{display:none!important}}
+
+#dashboard #workspace0{display:flex;flex-direction:column;gap:12px}#dashboard #workspace0[hidden]{display:none!important}#dashboard #workspace0>#rightside,#dashboard #workspace0>#sybox{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+
+#chartWorkspace,#chartWorkspace>*{min-width:0}
+#advanced{padding:12px;background:white;border:1px solid #d7e3df;border-radius:14px;margin:0 0 14px;box-sizing:border-box}
+#advanced>summary{font-size:16px;font-weight:650;cursor:pointer;color:#134d44}
+#advanced>.bridge{font-size:12px;gap:6px;margin:10px 0}
+#advanced #dashboard{padding:0;margin:0;max-width:100%;background:transparent;min-width:0;font:14px/1.5 system-ui;overflow-wrap:anywhere}
+#dashboard #ziwucycle header{display:none}
+#dashboard #deskNav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px;margin-bottom:8px}
+#dashboard #deskNav button{font-size:13px;padding:6px 4px}
+#dashboard #deskStrip{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;margin-bottom:9px}
+#dashboard #deskStrip button{grid-row:1;grid-column:2;justify-self:end}
+#dashboard #deskStrip b,#dashboard #deskStrip div:first-child b{font-size:14px}
+#dashboard #deskStrip div:first-child{grid-column:1;padding:0}
+#dashboard #ziwucycle #rightside .figure{padding:8px}
+#dashboard #ziwucycle #rightside #topics button{padding:6px 3px;white-space:nowrap}
+#dashboard #ziwucycle .deskPage{grid-template-columns:minmax(0,1fr)}
+#dashboard #ziwucycle .deskPage>*{min-width:0;grid-column:1}
+#dashboard #workspace0{display:flex;flex-direction:column}
+#dashboard #workspace0[hidden]{display:none!important}
+@media screen and (min-width:800px){
+ body:has(#result:not([hidden])){max-width:1680px;padding:12px;box-sizing:border-box}
+ #chartWorkspace:has(#advanced[open]:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,37%,640px);align-items:start;gap:12px}
+ #advanced[open]{position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow:auto;scrollbar-width:thin}
+ #advanced:not([open]){display:none}
+ #advanced>summary{position:sticky;top:-12px;background:white;z-index:5;padding:10px 0;margin-top:-10px}
+ #advanced>summary:after{content:'收起';float:right;font-size:13px;color:#147468}
+ #lite .proofhead{flex-wrap:wrap}
+ #lite .phasebar{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+ #lite #jumpBox{flex-wrap:wrap}
+ #lite #jumpBox input,#lite #jumpBox select{max-width:100%;min-width:0}
+}
+@media screen and (min-width:800px) and (max-width:1199px){#lite{padding:10px}#advanced{padding:9px}#lite .miniGrid{grid-template-columns:repeat(4,minmax(0,1fr))}#lite .miniGrid button{padding:4px 2px;min-width:0}}
+@media print{#toggleDesk,#advanced{display:none!important}}
+
+#chartWorkspace #lite{min-width:0;max-width:100%;box-sizing:border-box;margin-top:0}
+#chartWorkspace .scrollchart{max-width:100%;overflow-x:auto;min-width:0}
+#chartWorkspace #advanced{margin-top:0}
+@media screen and (min-width:800px) and (max-width:1319px){#chartWorkspace #lite{padding:10px}#chartWorkspace #lite .miniGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+@media screen and (min-width:800px){
+ #chartWorkspace:has(#advanced:not([open]):not([hidden])){display:flex;flex-direction:column}
+ #advanced:not([open]):not([hidden]){display:block;order:-1;position:sticky;top:6px;z-index:9;align-self:flex-end;margin:0 0 8px;padding:0;border:0}
+ #advanced:not([open])>summary{display:block;position:static;margin:0;padding:9px 14px;border-radius:9px;background:#12675d;color:white;font-size:14px}
+ #advanced:not([open])>summary:after{content:''}
+ #advanced:not([open])>summary:before{content:'◀  '}
+ #chartWorkspace:has(#advanced:not([open])) #toggleDesk{display:none}
+}
+</style>
+<div id="entryPage"><header><h1>紫微斗数·人生指南</h1><small>本地计算　/　出生信息不上传</small></header>
+<form id="form">
+<label>命主（选填）<input name="nickname" maxlength="20" placeholder="命主"></label>
+<label>性别<select name="sex"><option>男</option><option>女</option></select></label>
+<label>生辰历法<select id="inputMode"><option value="solar">公历</option><option value="lunar">农历</option><option value="pillars">四柱</option></select></label><label id="solarLabel" style="grid-column:span 2">生辰<span class="momentBox"><input id="birthMoment" aria-label="生辰" placeholder="输入生辰钟表时间" type="datetime-local" min="1902-01-01T00:00" max="2099-12-31T23:59" required><span aria-hidden="true">输入生辰钟表时间</span></span></label><label id="pillarLabel" hidden style="grid-column:span 2">生辰<input id="pillarQuery" disabled maxlength="32" placeholder="年柱 月柱 日柱 时柱" autocomplete="off"></label><div id="pillarResults" hidden style="grid-column:1/-1" aria-live="polite"></div><input name="birth" type="date" min="1902-01-01" max="2099-12-31" hidden>
+<div id="lunarFields" hidden style="grid-column:1/-1"><div style="display:flex;gap:10px;flex-wrap:wrap"><label>农历年<select id="ly"></select></label><label>农历月（含闰月）<select id="lm"></select></label><label>农历日<select id="ld"></select></label><label>出生时间 · 北京时间<input type="time" name="time"></label></div></div><output id="dates" style="grid-column:1/-1;color:#145f54" aria-live="polite"></output>
+<label>出生地（选填）<input name="place" maxlength="40" placeholder="省、市、县"></label>
+<label>校时<select name="correction"><option value="0">北京时间</option><option value="1">真太阳时（近似）</option></select></label>
+<label>东经（校时必填）<input type="number" name="lon" min="73" max="136" step="any" placeholder="如 116.40"></label>
+<div class="row"><small>公历 1902–2099 年 · 中国标准时间 UTC+8 · 不自动识别地名或夏令时</small><div><button type="button" id="sample" title="按当前北京时间生成命盘">示例</button> <button type="reset">清空</button> <button class="primary">生成命盘</button></div></div><div style="grid-column:1/-1;font-size:13px;color:#175d54"><span id="birthHour" aria-live="polite" style="font-weight:bold;margin-right:12px"></span>晚子时 23:00–23:59　早子时 00:00–00:59　<input type="hidden" name="ziRule" value="0"><strong id="ziDisplay" aria-live="polite">零点换日</strong> <button type="button" id="changeZi" aria-label="更改子时换日规则" aria-pressed="false" style="padding:4px 12px;color:#126150;border-color:#699d90">更改</button><span id="ziNote">　晚子时按当日排盘</span></div><div id="err" role="alert"></div></form>
+<details id="caseShelf"><summary>我的命例　<small id="caseCount">本机保存与导入</small></summary><div class="caseActions"><button id="caseSave" type="button" class="primary">保存当前命例</button><button id="caseExport" type="button">导出 JSON</button><button id="caseOpen" type="button">导入命例</button><input id="caseImport" type="file" accept=".json,application/json" hidden></div><p>只在点击保存后写入此浏览器。更换设备、移动网页或清除浏览器数据前，请先导出备份。文件包含出生资料。</p><div class="backupTools"><button type="button" id="backupAll">备份全部命例</button><button type="button" id="restoreOpen">恢复备份</button><input type="file" accept=".json,application/json" id="restoreFile" hidden><small>备份包含本机已保存的出生资料和查盘位置</small></div><div id="restorePreview" hidden><strong id="restoreSummary"></strong><ul id="restoreList"></ul><button type="button" class="primary" id="restoreCommit">合并新增命例</button> <button type="button" id="restoreCancel">取消</button></div><output id="caseStatus" aria-live="polite"></output><div id="caseList"></div></details><div id="intro"><h2>输入出生日期、时间和性别</h2><p class="muted">生成四柱、紫微十二宫、大限与岁运。修改资料后再次生成即可换盘。</p></div>
+</div><div id="result" hidden><nav class="chartNav" aria-label="命盘操作"><button id="editBirth" type="button">← 修改生辰</button><button id="saveChartCase" type="button">保存命例</button><button id="exportChartCase" type="button">导出 JSON</button></nav><div id="chartNotice" role="status"></div><div id="banner" class="banner row"></div>
+<div id="termInfo"></div><section id="ziCompare" hidden></section><div id="chartWorkspace"><section id="lite"><div class="proofhead"><h2>紫微本命盘</h2><div id="plateChoice" role="group" aria-label="显示方式"><button type="button" data-size="short">简盘</button><button type="button" data-size="full">全盘</button></div><div class="tabs" id="views"></div><div class="tabs" id="moves"></div><button type="button" id="toggleDesk" aria-controls="advanced">岁运看板</button><button type="button" id="printChart">打印命盘</button></div><div id="pocket"></div><div class="scrollchart"><div style="min-width:760px"><div class="axis"><span>东南</span><span>正南</span><span>西南</span></div><div id="plate" class="plate"></div><div class="axis"><span>东北</span><span>正北</span><span>西北</span></div></div></div><div id="jumpBox" hidden><label>查看日期<input id="jumpDate" type="date" required></label><label>北京时间<input id="jumpClock" type="time" required></label><label>查看层级<select id="jumpMode"><option>大限</option><option>流年</option><option>流月</option><option>流日</option><option>流时</option></select></label><button type="button" id="goDate" class="primary">定位岁运</button><output id="jumpHint" aria-live="polite"></output></div><div id="transit" aria-live="polite"></div><small>点选宫位可联动查看。庙旺黑字取自原盘，蓝字取自 iztro 对照表，空白为暂无标注。非节气四柱按农历年月排。时日按钮按钟表时间调整出生资料。</small><div class="bridge"><button type="button" id="toCharts">查看对应运势图</button><span>按当前所选时段打开看板</span></div><div id="rel"></div><div id="hua"></div></section><details id="advanced"><summary>岁运与交互看板</summary><div class="bridge"><button id="backToPlate" type="button">同步到本命盘</button><span>选择时段后，在紫微本命盘查看叠宫和四化。</span></div><div id="dashboard"></div></details></div><details><summary>查看校时、节月与四柱五行</summary><div id="proof"></div><div id="bazi"></div></details><div id="luck"></div><details id="reportTools"><summary>导出命盘报告</summary><div class="reportOptions"><label><input type="checkbox" id="reportYears">附上十二大限共 120 个流年</label><label><input type="checkbox" id="reportPrivate" checked>隐藏称呼和出生地</label><button type="button" id="saveChartImage">预览 / 保存 PNG</button><button type="button" id="reportPreview">预览 / 打印 PDF</button><button type="button" id="reportSave">下载 HTML 报告</button></div><small>报告保留出生日期和时间。若已定位岁运，也会附上所选时段的四化。打开下载的报告可打印或另存 PDF。</small><dialog id="imageDialog" aria-label="命盘图片预览"><div class="dialogBar"><strong>命盘图片</strong><button type="button" id="downloadChartImage">保存 PNG</button><button id="closeChartImage" type="button">关闭</button></div><small>2400 × 2640　保留出生日期与时间</small><div id="imageView"></div><output id="imageError"></output></dialog><dialog id="reportDialog" aria-label="命盘报告预览"><div class="dialogBar"><strong>报告预览</strong><button type="button" id="reportPrint">打印 / 另存 PDF</button><button type="button" id="reportClose">关闭</button></div><iframe title="命盘报告内容" id="reportFrame"></iframe></dialog><output id="reportFeedback" aria-live="polite"></output></details><details id="gradePanel"><summary>庙旺对照表 · 十四主星与六辅煞</summary><p>绿色为本盘落支。表中“—”表示该位置未提供标注。原盘与公开表都有记录时优先采用原盘。<a href="https://github.com/SylarLong/iztro/blob/main/src/data/stars.ts" target="_blank" rel="noopener noreferrer">查看 iztro 数据来源</a></p><div id="gradeMatrix"></div></details><details id="comparePanel"><summary>参考盘核对 · 导入排盘文本</summary><p>选择本地 Markdown、TXT，或粘贴含十二宫的简体中文排盘文本。仅在本页比对，文件内容不会改写出生资料。星曜按名称核对。庙旺按星曜和地支匹配。待补录表示网页尚无该组合，缺项表示参考盘未标注。双方都没有庙旺标注时跳过。四化按原盘的生年、↓、↑ 标记识别。岁运按导入的大限编号与公历年份逐项核对。点击年份可跳至农历正月初一，超过 2100 年的记录仅作干支与四化比对。</p><input type="file" id="compareFile" accept=".md,.txt,text/plain,text/markdown"><textarea rows="4" id="compareInput" aria-label="参考盘文本" placeholder="粘贴基本信息和命盘十二宫…"></textarea><div class="compareTools"><label>核对范围<select id="compareScope"><option value="all">全部项目</option><option value="basic">基本信息与十二宫</option><option value="grades">仅庙旺</option><option value="cycles">大限与流年</option><option value="limits">仅大限</option><option value="years">仅流年</option></select></label><button id="compareStart" type="button" class="primary">逐宫核对</button><label><input type="checkbox" id="showEqual">显示一致项</label><button type="button" id="compareClear">清空参考盘</button></div><div id="compareResult" aria-live="polite"></div></details></div><details><summary>查看排盘口径与限制</summary>农历换算范围为 1901–2100 农历年。紫微以正月初一换年，闰月沿用同名月，按排盘时间判定晚子时（23:00–23:59）与早子时（00:00–00:59），出生盘默认零点换日，点击「更改」可选 23 点换日。后者将晚子时的农历日期和日柱推至次日，时干随日干推算。岁运查询仍按零点换日。命盘列十四主星、昌曲辅弼、魁钺、禄存、天马、羊陀、火铃、空劫。八字按立春及十二节近似交节时刻定年月，顺逆据节气年干与性别，至相邻节三天折一年。出生接近交节或时辰边界时须复核。五行按八个干支表层统计。岁运按紫微农历时段显示，月用农历月序，日按零点，高级看板按北京时间分列早子时与晚子时。图中评分是自定义四化示意，不能预测实际结果。大限从五行局起，主盘最多展示十二限，评分看板最多展示十二限，末年限于农历 2100 年。</details>
+<script>
+let dispose;const layout="<style>@scope (#dashboard){:root{--background:white;--foreground:#172737;--blue:#087873;--border:#d7dedf;--muted-foreground:#526275}:scope{color:var(--foreground);max-width:930px;margin:auto;padding:20px;font:16px system-ui}.cursor-interaction{cursor:pointer}select{font:inherit;padding:6px;border-radius:8px;margin-left:10px}\n.periods{display:inline-flex;background:#edf3f3;border-radius:10px;padding:3px;gap:2px}\n.periods button{font:inherit;font-size:15px;cursor:pointer;border:0;padding:9px 16px;border-radius:8px;color:#34515a;background:transparent}\n.periods button[aria-pressed=true]{background:#086963;color:white;font-weight:600}\n#zwgraphs select{margin:0;max-width:100%}\n#zwgraphs [id^=path]{margin:10px 0 6px}\n#czbar0{margin:8px 0;font-size:14px}\n@media(max-width:430px){.periods button{padding:10px 12px}}\n#wuxing{border-top:1px solid var(--border);padding-top:7px}.wxgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}.wxgrid>div{text-align:center;border-radius:7px;padding:5px 0;font-size:12px}.wxgrid b{font-size:15px;margin-right:4px}.wxgrid small{display:block;font-size:11px}@media(max-width:470px){.wxgrid{gap:3px}.wxgrid b{display:block;margin:0}}\n#ziwucycle .house{position:relative;cursor:pointer}\n#ziwucycle .house button{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:none;cursor:pointer}\n#ziwucycle .house button:focus-visible,#ziwucycle .house button:hover{outline:2px solid #176d69;outline-offset:-3px}\n#ziwucycle .house[data-rel=\"本宫\"]{background:#cbece6}\n#ziwucycle .house[data-rel=\"三合\"]{background:#e5f0ff}\n#ziwucycle .house[data-rel=\"对宫\"]{background:#fff0d9}\n#ziwucycle .house.highlight{box-shadow:inset 0 0 0 2px #28887b}\n#ziwucycle .core{position:relative;isolation:isolate}\n.core svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}\n.core>div,.core>h3{background:#f4fbf8e8;justify-self:center;padding:0 3px;border-radius:3px}\n#relations{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:12px;font-weight:600}\n#overlays{display:flex;flex-wrap:wrap}#overlays button{font-size:12px;flex:1;padding:6px 3px;white-space:nowrap}\n#ziwucycle .house .stack{font-size:11px;display:flex;gap:3px;flex-wrap:wrap}\n.stack span{border-radius:4px;padding:1px 3px}\n#gods{border-top:1px solid var(--border);padding-top:9px}\n.godgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}\n.godgrid svg{width:100%;max-height:245px}\n.godbar{display:grid;grid-template-columns:28px 1fr 29px;gap:4px;align-items:center;font-size:12px;margin:3px 0}\n.godbar i{display:block;height:6px;background:#117968;border-radius:2px}\n.deltaRow{display:grid;grid-template-columns:85px 1fr 49px;align-items:center;font-size:12px;gap:6px;margin:4px 0}\n.deltaRow div{background:linear-gradient(90deg,transparent 49.7%,#b6c5c1 49.7% 50.3%,transparent 50.3%);height:14px;position:relative}\n.deltaRow i{position:absolute;height:9px;top:2px;border-radius:2px}\n#ziwucycle .house:has(.stack){justify-content:flex-start}\n@media(max-width:460px){.godgrid{grid-template-columns:1fr}.stack span{padding:0}}\n}</style><body><div id=\"ziwucycle\">\n<style>@scope (#dashboard){\n#ziwucycle{--ink:color-mix(in srgb,var(--viz-series-1,var(--blue)) 65%,var(--foreground));--wash:color-mix(in srgb,var(--ink) 8%,var(--background));font-variant-numeric:tabular-nums;line-height:1.65;container-type:inline-size}\n#ziwucycle .board{display:grid;grid-template-columns:repeat(4,1fr);background:var(--border);gap:1px;padding:1px;margin:12px 0;border-radius:12px;overflow:hidden}\n#ziwucycle .house{background:var(--background);padding:8px;font-size:13px}\n#ziwucycle .house b{color:var(--ink);display:block;font-size:14px}\n#ziwucycle .core{grid-area:2/2/4/4;background:var(--wash);display:grid;text-align:center;align-content:center;padding:5px;font-size:13px}\n#ziwucycle .rowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;justify-content:space-between}\n#ziwucycle .highlight{background:var(--wash)}\n#ziwucycle .figure{margin:16px 0 8px;border-top:1px solid var(--border);padding-top:14px}\n#ziwucycle .graph{height:142px}\n#ziwucycle .points{font-size:20px;color:var(--ink);font-weight:600}\n#ziwucycle .nums{font-size:12px;color:var(--muted-foreground)}\n@container (max-width:500px){#ziwucycle .house,#ziwucycle .core{padding:5px 3px;font-size:11px}#ziwucycle .house b{font-size:12px}#ziwucycle .house small{display:block}}\n}</style>\n<style>@scope (#dashboard){\n*{box-sizing:border-box}\n:scope{background:#f0f3f2;color:#203433;max-width:1360px;padding:16px 22px;font:14px \"Microsoft YaHei UI\",system-ui,sans-serif;--border:#dce5e2;--blue:#08796c;--muted-foreground:#526b69}\n#ziwucycle{line-height:1.48;--ink:#11695f;--wash:#e5f3ee}\nheader,.pane,.figure,details{background:#fff;border:1px solid #dde6e2;border-radius:15px;box-shadow:0 3px 10px #193a3305}\nheader{background:linear-gradient(110deg,#0d3939,#125951);color:#f9f8ef;padding:13px 18px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-bottom:12px}\nheader h1{font:600 23px 'SimSun',serif;letter-spacing:2px;margin:0}\nheader small{font-size:12px;color:#cbe4dd}\n.seal{width:43px;height:43px;display:grid;place-items:center;border:1px solid #d4ba83;border-radius:50%;color:#f3d5a0}\n.seal svg{width:32px;height:32px}\n.birth{margin-left:auto;text-align:right;font-size:14px;line-height:1.65}\nmain{display:grid;grid-template-columns: minmax(445px, .95fr) minmax(0,1.15fr);gap:12px;align-items:stretch}\n.pane,#ziwucycle .figure{padding:12px 14px;margin:0;min-width:0}\n#zwgraphs{display:grid;gap:10px;min-width:0}\n#ziwucycle .pane{display:flex;flex-direction:column;gap:8px}\n#ziwucycle .board{flex:1;margin:0;border-radius:9px;grid-template-rows:repeat(4,minmax(98px,1fr))}\n#ziwucycle .house{display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:13px;padding:7px;line-height:1.4}\n#ziwucycle .house b{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px;font-weight:650}\n#ziwucycle .house small{font-size:12px;font-weight:400}\n#ziwucycle .house>div:last-child{font-size:11px;color:#78613b}\n#ziwucycle .highlight{box-shadow:inset 0 0 0 2px #28887b}\n#ziwucycle .core{gap:6px;background:radial-gradient(circle,#fafffd,#e7f3ee);color:#234c46}\n.core h3{margin:0;font:600 19px SimSun,serif;color:#10584e}\nstrong,.cap{display:inline-flex;align-items:center;gap:6px;color:#154c46;font-size:15px;font-weight:650}\n#ziwucycle .rowline{gap:4px 8px}\n.periods{padding:2px;gap:1px;border-radius:8px}\n.periods button{padding:5px 11px;font-size:13px;border-radius:6px}\n.periods button:hover{box-shadow:inset 0 0 0 1px #84b5ac}\n#zwgraphs select{font-size:13px;color:#213f3a;background:#f7faf9;border:1px solid #d4e2de;border-radius:6px;padding:4px 7px}\n#zwgraphs [id^=path]{margin:4px 0}\n#ziwucycle .points{font-size:17px}\n#czbar0{font-size:12px;color:#425951;margin:4px 0 0;font-weight:500}\n#ziwucycle .nums{font-size:12px;line-height:1.5}\n#ziwucycle .graph{height:124px}\n.graph svg{display:block}\n.graph g:hover{filter:brightness(.84)}\n#czt0,#czt1{border-top:1px solid #edf2f1;padding-top:5px}\n.legend{display:flex;gap:10px;font-size:12px;align-items:center}\n.legend span{display:flex;align-items:center;gap:3px}\n.legend i{width:7px;height:7px;border-radius:2px;background:currentColor}\ndetails{padding:9px 14px;margin-top:10px}\nsummary{font-size:13px;color:#335c56}\ndetails .nums{padding-top:6px}\n@media(max-width:965px){main{grid-template-columns:1fr}:scope{padding:10px;max-width:760px}#ziwucycle .board{grid-template-rows:repeat(4,minmax(90px,auto))}}\n@media(max-width:540px){:scope{padding:6px}header{gap:6px 10px;padding:10px 12px;margin-bottom:7px}.birth{margin:0;text-align:left;font-size:13px}header h1{font-size:20px}main{gap:8px}#ziwucycle .pane,#ziwucycle .figure{padding:9px}#ziwucycle .house{font-size:11px;padding:4px 3px}#ziwucycle .house b,#ziwucycle .house small,#ziwucycle .house .nums{font-size:11px}#ziwucycle .core{font-size:11px;gap:3px}.core h3{font-size:15px}.periods button{padding:8px 9px}.legend{gap:6px}#zwgraphs select{max-width:100%;padding:7px 3px}}\n}</style><header><h1>紫微斗数 · 岁运看板</h1></header>\n<style>@scope (#dashboard){\n:scope{background:#f4f5f1;padding:22px 28px;max-width:1240px;color:#203633}\n#ziwucycle{--border:#e0e5df;--muted-foreground:#526862;line-height:1.55}\n#ziwucycle [hidden]{display:none!important}\n#ziwucycle header{background:none;border:0;box-shadow:none;color:#143e37;padding:0;margin:0 0 18px;gap:12px}\n#ziwucycle header small{color:#62746f}\n#ziwucycle .seal{color:#eee1b9;background:#174e46;border:none;border-radius:12px}\n#ziwucycle h1{font-size:25px}\n#deskNav{display:flex;gap:26px;border-bottom:1px solid #cfdad3;margin-bottom:18px}\n#deskNav button{padding:10px 3px;border:0;background:none;color:#576b64;border-bottom:3px solid transparent;font:inherit;font-weight:500;cursor:pointer}\n#deskNav button[aria-pressed=true]{color:#075f52;border-color:#11695f;font-weight:700}\n#ziwucycle button:focus-visible{outline:2px solid #b57623;outline-offset:2px}\n#ziwucycle main{display:block}\n#ziwucycle .deskPage{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}\n#ziwucycle .deskPage>*{min-width:0}\n#ziwucycle .surface,#ziwucycle .figure,#ziwucycle #explain,#ziwucycle .pane{margin:0!important;border:1px solid #dfe6df!important;border-radius:16px;background:white;box-shadow:0 3px 9px #15352c04;padding:18px}\n#ziwucycle #rightside{display:block}\n\n#ziwucycle .deskHome{display:grid;grid-template-columns:minmax(430px,.95fr) minmax(0,1.2fr);grid-template-areas:\"plate graph\" \"luck graph\";gap:14px;align-items:start}\n.deskHome>.pane{grid-area:plate}\n.deskHome>#rightside{grid-area:graph;min-width:0}\n.deskHome>#sybox{grid-area:luck}\n#ziwucycle #rightside .figure{padding:12px 14px;border-radius:15px;border:1px solid #dde6e2!important;box-shadow:0 3px 10px #193a3305}\n#ziwucycle #rightside .figure.using{border-color:#77aaa4!important}\n#ziwucycle #rightside #topics{background:#dae7e4;margin:0 0 9px;display:flex;flex-wrap:wrap;padding:2px}\n#ziwucycle #rightside #topics button{padding:7px;flex:1}\n#ziwucycle #rightside .cycles{display:flex;width:auto;margin:9px 0 6px}\n#ziwucycle #rightside .cycles button{padding:6px 3px}\n#ziwucycle #rightside .points{font-size:17px}\n#ziwucycle #rightside .figure strong{font-size:15px}\n#ziwucycle #rightside #addGraph{margin:0;padding:7px 12px}\n@media(max-width:990px){#ziwucycle .deskHome{grid-template-columns:minmax(0,1fr);grid-template-areas:\"graph\" \"plate\" \"luck\"}}\n@media(max-width:540px){#ziwucycle #rightside .figure{padding:9px}#ziwucycle #rightside #topics button{padding:7px 4px}}\n#ziwucycle .board{grid-template-rows:repeat(4,minmax(115px,auto))}\n#ziwucycle .house{padding:10px}\n#ziwucycle .house .stack{margin-top:auto}\n#ziwucycle #overlays{margin:0}\n#ziwucycle #sybox .sygrid{margin:18px 0}\n#ziwucycle #sybox .sygrid div{padding:12px 0}\n#ziwucycle #sybox .sygrid b{font-size:22px}\n#ziwucycle .wxpair svg{max-height:200px}\n#ziwucycle #gods{grid-column:1/-1}\n#ziwucycle .godgrid{margin:14px 0;gap:24px}\n#ziwucycle .godbar{margin:7px 0}\n#ziwucycle .deltaRow{margin:13px 0;font-size:13px}\n#ziwucycle #explain .factor{padding:9px 0}\n#deskStrip{background:#153f39;color:#f4f5e9;border-radius:15px;display:flex;align-items:center;gap:14px 32px;padding:15px 21px;margin-bottom:16px;flex-wrap:wrap}\n#deskStrip small{color:#adccc3;font-size:12px;display:block;margin-bottom:2px}\n#deskStrip b{font-size:16px;font-weight:500}\n#deskStrip div:first-child{margin-right:auto}\n#deskStrip div:first-child b{font-size:20px}\n#deskStrip button{border:1px solid #73938a;background:none;border-radius:8px;padding:7px 12px;color:white;cursor:pointer}\n#ziwucycle .deskFoot{color:#5b7068;font-size:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}\n#ziwucycle .deskFoot .legend{margin-left:auto}\n#ziwucycle>details{background:none;border:0;border-top:1px solid #dbe2dc;box-shadow:none;border-radius:0;padding:12px 0;margin:18px 0}\n@media(max-width:930px){\n:scope{max-width:none;padding:16px}\n#ziwucycle .deskPage{grid-template-columns:1fr}\n#ziwucycle #topics button{padding:7px 10px}\n#deskStrip{gap:10px 20px;padding:12px 16px}\n#deskStrip div:first-child b{font-size:16px}\n#deskStrip b{font-size:14px}\n#ziwucycle .surface,#ziwucycle .figure,#ziwucycle #explain,#ziwucycle .pane{padding:14px}\n}\n@media(max-width:640px){\n:scope{padding:12px}\n#ziwucycle header{margin-bottom:6px;gap:8px}\n#ziwucycle .birth{font-size:12px;margin:0;text-align:left;width:100%}\n#ziwucycle .birth small{display:none}\n#deskNav{gap:0;justify-content:space-between;margin-bottom:12px;font-size:13px}\n#deskStrip{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n#deskStrip div:first-child{grid-column:1/-1}\n#deskStrip button{grid-column:2;grid-row:1;justify-self:end}\n#deskStrip div:first-child b{font-size:14px}\n#deskStrip div:first-child{padding-right:86px}\n#ziwucycle .cycles{width:100%}\n#ziwucycle .cycles button{padding:6px 3px}\n#ziwucycle #topics{width:100%}\n#ziwucycle #topics button{padding:7px 2px}\n#ziwucycle #addGraph{margin-left:auto;padding:6px 12px}\n#ziwucycle .house{padding:5px 3px}\n#ziwucycle .surface,#ziwucycle .figure,#ziwucycle #explain,#ziwucycle .pane{padding:10px;border-radius:12px}\n#ziwucycle .points{font-size:19px}\n#ziwucycle .godgrid{gap:8px}\n#ziwucycle .figure strong{font-size:14px}\n#ziwucycle [id^=range]{width:100%}\n#ziwucycle .deskFoot .legend{margin:0;flex-wrap:wrap}\n}\n}</style><nav id=\"deskNav\" aria-label=\"看板分区\"></nav><div id=\"deskStrip\"></div><main><section class=\"pane\"><section id=\"wxstrength\"><strong>五行分布</strong><div id=\"layers\" class=\"periods\"></div><div id=\"dynamicwx\"></div><small>八个干支各计一份，大运按所选年覆盖天数折算。</small></section><section id=\"wuxing\"><strong>喜忌示意</strong><div id=\"dayinfo\"></div><div id=\"preference\"></div><small>同类与生助元素每字计一份，月支额外一份。至少五份时偏向泄耗，否则偏向生扶。仅作简化对照，未作调候、格局判定。</small></section><style>@scope (#dashboard){.wxpair{display:grid;grid-template-columns:1fr 1fr}.wxpair svg{width:100%}}</style><div id=\"gods\"></div><div class=\"legend\"><span style=\"color:#be3839\"><i></i>红涨</span><span style=\"color:#08775e\"><i></i>绿跌</span><span style=\"color:#596878\"><i></i>持平</span><span class=\"nums\">百分制 · 仅供娱乐</span></div></section><div id=\"rightside\"><div id=\"topics\" class=\"periods\"></div><div class=\"rowline toolbar\"><strong>五级走势</strong><small>滚轮缩放 · 跨图对时 · 底色按八字大运分段</small><button id=\"addGraph\">＋ 新增图表</button></div><div id=\"zwgraphs\"></div><style>@scope (#dashboard){\n.zoomreset{background:#e8f3f0;color:#11695f;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}.zoomreset:disabled{opacity:.55;cursor:default}.toolbar{margin:8px 0}#addGraph,.del{border:0;border-radius:7px;padding:7px 12px;cursor:pointer;background:#11695f;color:white;font:inherit}.del{color:#774841;background:#fbefea;padding:4px 8px}\n#ziwucycle .using{border-color:#77aaa4}#zwgraphs .cycles{display:flex;margin:9px 0 6px;flex-wrap:wrap}\n.cycles button{flex:1;padding:6px 3px;white-space:nowrap}\n#zwgraphs select{margin:7px 0}#zwgraphs svg{display:block}#zwgraphs .figure{min-width:0}\n}</style><section id=\"sybox\" class=\"figure\" style=\"margin-top:10px\"></section><style>@scope (#dashboard){\n.eventstrip,.wiretabs{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:5px 0}.eventstrip:empty{display:none}.eventstrip{max-height:105px;overflow:auto}.eventstrip button{cursor:pointer;color:#81491a;background:#fff4df;border:0;padding:5px 7px;border-radius:6px;font-size:12px}.eventstrip button[aria-pressed=true]{background:#844b15;color:white}.wires{padding:5px 0}.wires svg{display:block}#sybox .sygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(57px,1fr));gap:4px;margin:9px 0}\n#sybox button{font:inherit;font-size:12px;padding:6px;border:1px solid #d9e5e2;border-radius:7px;cursor:pointer;background:#f5faf8;color:#24504a}\n#sybox button[aria-pressed=true]{background:#105f55;color:white}\n#sybox .sygrid div{text-align:center;background:#f1f6f5;padding:6px 0;font-size:12px;border-radius:6px}\n#sybox .sygrid b{display:block;font-size:18px}\n#sybox .sygrid .added{background:#fff1dc;color:#824b16}\n#sybox .syrow{display:grid;grid-template-columns:78px 1fr;gap:6px;border-bottom:1px solid #edf2f0;padding:6px 0;font-size:13px}\n#sybox .syrow b{color:#156b60}\n#sybox .syrow small{display:block;color:#526b69;font-size:12px}\n#sybox details{box-shadow:none;padding:6px}\n}</style><section id=\"compare\" class=\"figure\" style=\"margin-top:10px\"></section><section id=\"explain\" aria-live=\"polite\"></section></div>\n<style>@scope (#dashboard){\n#rightside{min-width:0}#topics{display:flex;flex-wrap:wrap;margin-bottom:9px;background:#dae7e4}#topics button{flex:1;white-space:nowrap;padding:7px}\n#explain{background:white;border-radius:14px;border:1px solid var(--border);padding:12px 15px;margin-top:10px;font-size:13px}\n#explain .factor{display:grid;grid-template-columns:105px 1fr 46px;gap:6px;padding:4px 0;border-top:1px solid #edf1ee;align-items:center}\n#explain b{text-align:right}#explain p{margin:6px 0}#explain details{padding:6px;box-shadow:none}\n#layers{display:flex;gap:2px;flex-wrap:wrap;margin-top:6px}#layers button{padding:4px 9px}\n#ziwucycle main{align-items:start}#ziwucycle .board{grid-template-rows:repeat(4,minmax(103px,auto))}\n}</style></main><details><summary>评分口径</summary>自定义示意分，以 65 为基准。五行喜忌及运支冲合各占 20%，本命星情、大限四化、周期四化各占 15%，三方四正 10%，自化叠化 5%。星情按生年四化与辅煞加减。岁运合冲图另作关系说明，未判断合化。仅供娱乐。</details></div>"
+
+const table='1901-02-19,0,010010101110 1902-02-08,0,101001010111 1903-01-29,6,0101001001101 1904-02-16,0,110100100110 1905-02-04,0,110110010101 1906-01-25,5,0110101010101 1907-02-13,0,010101101010 1908-02-02,0,100110101101 1909-01-22,3,0100101011101 1910-02-10,0,010010101110 1911-01-30,7,1010010011011 1912-02-18,0,101001001101 1913-02-06,0,110100100101 1914-01-26,6,1101010100101 1915-02-14,0,101101010100 1916-02-03,0,110101101010 1917-01-23,3,1001011011010 1918-02-11,0,100101011011 1919-02-01,8,0100100110111 1920-02-20,0,010010010111 1921-02-08,0,101001001011 1922-01-28,6,1011001001011 1923-02-16,0,011010100101 1924-02-05,0,011011010100 1925-01-24,5,1010110110101 1926-02-13,0,001010110110 1927-02-02,0,100101010111 1928-01-23,3,0100100101111 1929-02-10,0,010010010111 1930-01-30,7,0110010010110 1931-02-17,0,110101001010 1932-02-06,0,111010100101 1933-01-26,6,0110110101001 1934-02-14,0,010110101101 1935-02-04,0,001010110110 1936-01-24,4,1001001101110 1937-02-11,0,100100101110 1938-01-31,8,1100100101101 1939-02-19,0,110010010101 1940-02-08,0,110101001010 1941-01-27,7,1101101001010 1942-02-15,0,101101010101 1943-02-05,0,010101101010 1944-01-25,5,1010101011011 1945-02-13,0,001001011101 1946-02-02,0,100100101101 1947-01-22,3,1100100101011 1948-02-10,0,101010010101 1949-01-29,8,1011010010101 1950-02-17,0,011011001010 1951-02-06,0,101101010101 1952-01-27,6,0101010110101 1953-02-14,0,010011011010 1954-02-03,0,101001011011 1955-01-24,4,0101001010111 1956-02-12,0,010100101011 1957-01-31,9,1010100101010 1958-02-18,0,111010010101 1959-02-08,0,011010101010 1960-01-28,7,1010110101010 1961-02-15,0,101010110101 1962-02-05,0,010010110110 1963-01-25,5,1010010101110 1964-02-13,0,101001010111 1965-02-02,0,010100100110 1966-01-21,4,1110100100110 1967-02-09,0,110110010101 1968-01-30,8,0101101010101 1969-02-17,0,010101101010 1970-02-06,0,100101101101 1971-01-27,6,0100101011101 1972-02-15,0,010010101101 1973-02-03,0,101001001101 1974-01-23,5,1101001001101 1975-02-11,0,110100100101 1976-01-31,9,1101010100101 1977-02-18,0,101101010100 1978-02-07,0,101101101010 1979-01-28,7,1001011011010 1980-02-16,0,100101011011 1981-02-05,0,010010011011 1982-01-25,5,1010010010111 1983-02-13,0,101001001011 1984-02-02,11,1011001001011 1985-02-20,0,011010100101 1986-02-09,0,011011010100 1987-01-29,7,1010110110100 1988-02-17,0,101010110110 1989-02-06,0,100101010111 1990-01-27,6,0100100101111 1991-02-15,0,010010010111 1992-02-04,0,011001001011 1993-01-23,4,0110101001010 1994-02-10,0,111010100101 1995-01-31,9,0110101100101 1996-02-19,0,010110101100 1997-02-07,0,101010110110 1998-01-28,6,1001001101101 1999-02-16,0,100100101110 2000-02-05,0,110010010110 2001-01-24,5,1101010010101 2002-02-12,0,110101001010 2003-02-01,0,110110100101 2004-01-22,3,0101101010101 2005-02-09,0,010101101010 2006-01-29,8,1010101011011 2007-02-18,0,001001011101 2008-02-07,0,100100101101 2009-01-26,6,1100100101011 2010-02-14,0,101010010101 2011-02-03,0,101101001010 2012-01-23,5,1011010101010 2013-02-10,0,101011010101 2014-01-31,10,0101010110101 2015-02-19,0,010010111010 2016-02-08,0,101001011011 2017-01-28,7,0101001010111 2018-02-16,0,010100101011 2019-02-05,0,101010010011 2020-01-25,5,0111010010101 2021-02-12,0,011010101010 2022-02-01,0,101011010101 2023-01-22,3,0100110110101 2024-02-10,0,010010110110 2025-01-29,7,1010010101110 2026-02-17,0,101001001110 2027-02-06,0,110100100110 2028-01-26,6,1110100100110 2029-02-13,0,110101010011 2030-02-03,0,010110101010 2031-01-23,4,0110101101010 2032-02-11,0,100101101101 2033-01-31,12,0100101011101 2034-02-19,0,010010101101 2035-02-08,0,101001001101 2036-01-28,7,1101001001011 2037-02-15,0,110100100101 2038-02-04,0,110101010010 2039-01-24,6,1101101010100 2040-02-12,0,101101011010 2041-02-01,0,010101101101 2042-01-22,3,0100101011011 2043-02-10,0,010010011011 2044-01-30,8,1010010010111 2045-02-17,0,101001001011 2046-02-06,0,101010100101 2047-01-26,6,1011010100101 2048-02-14,0,011011010010 2049-02-02,0,101011011010 2050-01-23,4,0101010110110 2051-02-11,0,100100110111 2052-02-01,9,0100100101111 2053-02-19,0,010010010111 2054-02-08,0,011001001011 2055-01-28,7,0110101001010 2056-02-15,0,111010100101 2057-02-04,0,011010110010 2058-01-24,5,1010101101100 2059-02-12,0,101010101110 2060-02-02,0,100100101110 2061-01-21,4,1100100101110 2062-02-09,0,110010010110 2063-01-29,8,1101010010101 2064-02-17,0,110101001010 2065-02-05,0,110110100101 2066-01-26,6,0101101010101 2067-02-14,0,010101101010 2068-02-03,0,101001101101 2069-01-23,5,0101001011101 2070-02-11,0,010100101101 2071-01-31,9,1010100101011 2072-02-19,0,101010010101 2073-02-07,0,101101001010 2074-01-27,7,1011010101010 2075-02-15,0,101011010101 2076-02-05,0,010101011010 2077-01-24,5,1010010111010 2078-02-12,0,101001011011 2079-02-02,0,010100101011 2080-01-22,4,1010100100111 2081-02-09,0,011010010011 2082-01-29,8,0111001010011 2083-02-17,0,011010101010 2084-02-06,0,101011010101 2085-01-26,6,0100110110101 2086-02-14,0,010010110110 2087-02-03,0,101001010111 2088-01-24,5,0101001001110 2089-02-10,0,110100010110 2090-01-30,9,1110100100110 2091-02-18,0,110101010010 2092-02-07,0,110110101010 2093-01-27,7,0110101101010 2094-02-15,0,010101101101 2095-02-05,0,010010101110 2096-01-25,5,1010010011101 2097-02-12,0,101000101101 2098-02-01,0,110100010101 2099-01-21,3,1101100100101 2100-02-09,0,110101010010'.split(' '),D=86400000,G='甲乙丙丁戊己庚辛壬癸',Z='子丑寅卯辰巳午未申酉戌亥',W='木火土金水',P='命宫 父母 福德 田宅 官禄 交友 迁移 疾厄 财帛 子女 夫妻 兄弟'.split(' '),H=['廉贞 破军 武曲 太阳','天机 天梁 紫微 太阴','天同 天机 文昌 廉贞','太阴 天同 天机 巨门','贪狼 太阴 右弼 天机','武曲 贪狼 天梁 文曲','太阳 武曲 太阴 天同','巨门 太阳 文曲 文昌','天梁 紫微 左辅 武曲','破军 巨门 太阴 贪狼'].map(x=>x.split(' '))
+const mod=(i,n=12)=>(i%n+n)%n,gs=(g,z=g)=>G[mod(g,10)]+Z[mod(z)],range=(n,f)=>Array.from({length:n},(_,i)=>f(i)),iso=t=>new Date(t).toISOString().slice(0,10),$=id=>document.getElementById(id),html=(id,v)=>$(id).innerHTML=v
+const years=table.map((line,i)=>{let [date,leap,lens]=line.split(','),t=Date.parse(date);return [...lens].map((v,j)=>{let n=j+1-(+leap&&j+1>=+leap?1:0),m={y:i+1901,n,t,len:29+Number(v),name:(+leap===j+1?'闰':'')+n+'月'};t+=m.len*D;return m})})
+
+const monthList=years.flat()
+function lunar(t){let a=0,b=monthList.length;while(a<b){const mid=(a+b)>>1;if(monthList[mid].t<=t)a=mid+1;else b=mid}
+let m=monthList[a-1];if(m&&t>=m.t+m.len*D)m=null;if(!m)throw Error('日期超出农历表');return {...m,d:Math.floor((t-m.t)/D)+1}}
+const sin=x=>Math.sin(x*Math.PI/180)
+// VSOP87 abbreviated Earth longitude series, see NREL/TP-560-34302, Appendix A.
+// Each row contains amplitude (1e-8 radian), phase, frequency triples.
+const earthL=[
+[175347046,0,0,3341656,4.6692568,6283.07585,34894,4.6261,12566.1517,3497,2.7441,5753.3849,3418,2.8289,3.5231,3136,3.6277,77713.7715,2676,4.4181,7860.4194,2343,6.1352,3930.2097,1324,.7425,11506.7698,1273,2.0371,529.691,1199,1.1096,1577.3435,990,5.233,5884.927,902,2.045,26.298,857,3.508,398.149,780,1.179,5223.694,753,2.533,5507.553,505,4.583,18849.228,492,4.205,775.523,357,2.92,.067,317,5.849,11790.629,284,1.899,796.298,271,.315,10977.079,243,.345,5486.778,206,4.806,2544.314,205,1.869,5573.143,202,2.458,6069.777,156,.833,213.299,132,3.411,2942.463,126,1.083,20.775,115,.645,.98,103,.636,4694.003,102,.976,15720.839,102,4.267,7.114,99,6.21,2146.17,98,.68,155.42,86,5.98,161000.69,85,1.3,6275.96,85,3.67,71430.7,80,1.81,17260.15,79,3.04,12036.46,75,1.76,5088.63,74,3.5,3154.69,74,4.68,801.82,70,.83,9437.76,62,3.98,8827.39,61,1.82,7084.9,57,2.78,6286.6,56,4.39,14143.5,56,3.47,6279.55,52,.19,12139.55,52,1.33,1748.02,51,.28,5856.48,49,.49,1194.45,41,5.37,8429.24,41,2.4,19651.05,39,6.17,10447.39,37,6.04,10213.29,37,2.57,1059.38,36,1.71,2352.87,36,1.78,6812.77,33,.59,17789.85,30,.44,83996.85,30,2.74,1349.87,25,3.16,4690.48],
+[628331966747,0,0,206059,2.678235,6283.07585,4303,2.6351,12566.1517,425,1.59,3.523,119,5.796,26.298,109,2.966,1577.344,93,2.59,18849.23,72,1.14,529.69,68,1.87,398.15,67,4.41,5507.55,59,2.89,5223.69,56,2.17,155.42,45,.4,796.3,36,.47,775.52,29,2.65,7.11,21,5.34,.98,19,1.85,5486.78,19,4.97,213.3,17,2.99,6275.96,16,.03,2544.31,16,1.43,2146.17,15,1.21,10977.08,12,2.83,1748.02,12,3.26,5088.63,12,5.27,1194.45,12,2.08,4694,11,.77,553.57,10,1.3,6286.6,10,4.24,1349.87,9,2.7,242.73,9,5.64,951.72,8,5.3,2352.87,6,2.65,9437.76,6,4.67,4690.48],
+[52919,0,0,8720,1.0721,6283.0758,309,.867,12566.152,27,.05,3.52,16,5.19,26.3,16,3.68,155.42,10,.76,18849.23,9,2.06,77713.77,7,.83,775.52,5,4.66,1577.34,4,1.03,7.11,4,3.44,5573.14,3,5.14,796.3,3,6.05,5507.55,3,1.19,242.73,3,6.12,529.69,3,.31,398.15,3,2.28,553.57,2,4.38,5223.69,2,3.75,.98],
+[289,5.844,6283.076,35,0,0,17,5.49,12566.15,3,5.2,155.42,1,4.72,3.52,1,5.3,18849.23,1,5.97,242.73],
+[114,3.142,0,8,4.13,6283.08,1,3.84,12566.15],[1,3.14,0]]
+function deltaSeconds(y){
+ const d=y-2000
+ if(y>=2050)return -20+32*((y-1820)/100)**2-.5628*(2150-y)
+ if(y>=2005)return 62.92+.32217*d+.005589*d*d
+ if(y>=1986)return 63.86+.3345*d-.060374*d*d+.0017275*d**3+.000651814*d**4+.00002373599*d**5
+ if(y>=1961){const x=y-1975;return 45.45+1.067*x-x*x/260-x**3/718}
+ if(y>=1941){const x=y-1950;return 29.07+.407*x-x*x/233+x**3/2547}
+ if(y>=1920){const x=y-1920;return 21.2+.84493*x-.0761*x*x+.0020936*x**3}
+ const x=y-1900
+ return -2.79+1.494119*x-.0598939*x*x+.0061966*x**3-.000197*x**4
+}
+function longitude(t){
+ const days=(t-8*3600000)/D-10957.5
+ const u=(days+deltaSeconds(2000+days/365.2422)/86400)/365250,T=10*u
+ let angle=0
+ for(let j=earthL.length-1;j>=0;j--){
+ const row=earthL[j];angle*=u
+ for(let i=0;i<row.length;i+=3)angle+=row[i]*Math.cos(row[i+1]+row[i+2]*u)
+ }
+ const node=125.04452-1934.136261*T+.0020708*T*T
+ const nutation=-17.2*sin(node)-1.32*sin(2*(280.4665+36000.7698*T))-.23*sin(2*(218.3165+481267.8813*T))+.21*sin(2*node)
+ const radius=1.00014-.01671*sin(90+357.52911+35999.05029*T)-.00014*sin(90+2*(357.52911+35999.05029*T))
+ return mod(angle*180/Math.PI/1e8+180+(nutation-.09033-20.4898/radius)/3600,360)
+}
+const termCache=new Map()
+function jie(y,i){
+ const key=12*y+i
+ if(termCache.has(key))return termCache.get(key)
+ let t=Date.UTC(y,i,6)
+ for(let j=0;j<6;j++)t+=(mod(285+30*i-longitude(t)+180,360)-180)*D/.985647
+ termCache.set(key,t)
+ return t
+}
+function hourLabel(t){
+ const h=new Date(t).getUTCHours()
+ return h===23?'晚子时':h===0?'早子时':Z[Math.floor((h+1)/2)]+'时'
+}
+function birthClock(v,t,y){
+ const B=360*((t-Date.UTC(y,0,1))/D-80)/365
+ const clock=t+(+v.correction?4*(Number(v.lon)-120)+9.87*sin(2*B)-7.53*sin(90+B)-1.5*sin(B):0)*60000
+ const roll=v.ziRule==='23'&&new Date(clock).getUTCHours()===23
+ const chartDate=clock+(roll?D:0)
+ return {clock,roll,chartDate}
+}
+function generate(v){
+ const t=Date.parse(v.birth+'T'+v.time+'Z'),y=new Date(t).getUTCFullYear()
+ if(!Number.isFinite(t)||iso(t)!==v.birth||y<1902||y>2099)throw Error('请检查公历生日和出生时间')
+ if(+v.correction&&(!v.lon||!Number.isFinite(+v.lon)||+v.lon<73||+v.lon>136))throw Error('真太阳时模式请填写出生地经度')
+ const {clock,roll,chartDate}=birthClock(v,t,y)
+ const l=lunar(chartDate),hour=mod(Math.floor((new Date(clock).getUTCHours()+1)/2)),yg=mod(l.y-4,10),life=mod(l.n+1-hour),body=mod(l.n+1+hour),dir=(yg%2===0)===(v.sex==='男')?1:-1
+ const pg=z=>mod(yg*2+2+mod(z-2),10),bureau=[4,2,6,5,3][mod(Math.floor(pg(life)/2)+Math.floor(life/2)%3,5)]
+ const q=Math.ceil(l.d/bureau),r=q*bureau-l.d,zi=mod(q+1+(r%2?-r:r)),fu=mod(4-zi),stars=range(12,()=>[]),at={}
+ function put(s,z){stars[mod(z)].push(s);at[s]=mod(z)}
+ '紫微 天机 太阳 武曲 天同 廉贞'.split(' ').forEach((s,i)=>put(s,zi-[0,1,3,4,5,8][i]))
+ '天府 太阴 贪狼 巨门 天相 天梁 七杀 破军'.split(' ').forEach((s,i)=>put(s,fu+[0,1,2,3,4,5,6,10][i]))
+ put('文昌',10-hour);put('文曲',4+hour);put('左辅',3+l.n);put('右弼',11-l.n)
+ const branch=mod(l.y-4),lu=[2,3,5,6,5,6,8,9,11,0][yg]
+ put('禄存',lu);put('擎羊',lu+1);put('陀罗',lu-1)
+ put('天魁',[1,0,11,11,1,0,1,6,3,3][yg]);put('天钺',[7,8,9,9,7,8,7,2,5,5][yg])
+ put('地空',11-hour);put('地劫',11+hour);put('天马',[2,11,8,5][branch%4])
+ put('火星',[2,3,1,9][branch%4]+hour);put('铃星',(branch%4===2?3:10)+hour)
+ const by=y-(t<jie(y,1)?1:0),bg=mod(by-4,10),bd=(bg%2===0)===(v.sex==='男')?1:-1
+ const terms=range(13,i=>jie(by,i+1)),mi=terms.findLastIndex(x=>x<=t),mg=mod(bg*2+2+mi,10),mz=mod(2+mi),di=Math.floor(chartDate/D)+17
+ const pillars=[gs(by-4),gs(mg,mz),gs(di),gs(di*2+hour,hour)],age=Math.abs(terms[mi+(bd>0?1:0)]-t)/D/3
+ const luck=range(13,i=>({t:t+(age+i*10)*365.2422*D,name:gs(mg+bd*(i+1),mz+bd*(i+1))}))
+ const start=l.y+bureau-1,end=Math.min(2100,start+119)
+ return {chartDate,roll,hourLabel:hourLabel(clock),profile:{...v},input:t,previous:terms[mi],next:terms[mi+1],mi,l,clock,hour,yg,life,body,dir,pg,bureau,at,stars,bd,pillars,age,luck,start,end,duo:mod(1-l.n+hour),near:Math.min(...terms.map(x=>Math.abs(t-x)))<3600000}
+}
+
+// Narrow by solar year and month, then test clock minutes around matching day pillars.
+function pillarWindows(key,v){
+ const cycle=range(60,i=>gs(i)),parts=key.match(/../g)
+ if(key.length!==8||!parts||!parts.every(p=>cycle.includes(p)))throw Error('请按年月日时顺序输入四组有效干支，如 甲辰 丙寅 甲子 甲子')
+ if(+v.correction&&(!v.lon||!(+v.lon>=73&&+v.lon<=136)))throw Error('请先填写真太阳时校正所需的东经')
+ const [year,month,day,hour]=parts,mi=mod(Z.indexOf(month[1])-2),windows=[]
+ for(let y=1901;y<=2099;y++){
+  if(gs(y-4)!==year||gs(mod(y-4,10)*2+2+mi,mi+2)!==month)continue
+  const start=Math.max(Date.UTC(1902,0,1),jie(y,mi+1)),end=Math.min(Date.UTC(2100,0,1),jie(y,mi+2))
+  for(let d=Math.floor(start/D);d*D<end;d++){
+   if(![-1,0,1].some(n=>gs(d+17+n)===day))continue
+   const cy=new Date(d*D).getUTCFullYear()
+   for(let t=Math.ceil(Math.max(start,d*D)/60000)*60000;t<Math.min(end,(d+1)*D);t+=60000){
+    const {clock,chartDate}=birthClock(v,t,cy),di=Math.floor(chartDate/D)+17,h=mod(Math.floor((new Date(clock).getUTCHours()+1)/2))
+    if(gs(di)!==day||gs(di*2+h,h)!==hour)continue
+    const prev=windows.at(-1)
+    if(prev&&prev[1]+60000===t&&t%D!==0)prev[1]=t
+    else windows.push([t,t])
+   }
+  }
+ }
+ return windows
+}
+let c,selected=0,level=1,topic=0,line=false,path=[0,0,0,0,6]
+const levels=['大限','流年','流月','流日','流时'],topics=['综合','事业','财富','感情','人际','身心'],offset=[0,4,8,10,5,7]
+function palace(z){return P[mod(z-c.life)]}
+function fly(g){return G[g]+'干 → '+H[g].map((s,i)=>{
+ const z=c.at[s]
+ return s+'化'+'禄权科忌'[i]+'入'+palace(z)+(z===c.life?'':'宫')+'（'+gs(c.pg(z),z)+'）'
+}).join(' · ')}
+function tabs(id,opts,index,fn){html(id,opts.map((v,i)=>'<button class="'+(i===index?'on':'')+'">'+v+'</button>').join(''));[...$(id).children].forEach((b,i)=>b.onclick=()=>fn(i))}
+
+const timestamp=t=>new Date(t).toISOString().slice(0,16).replace('T',' ')
+const hkoDaily=new Set(["1917-03-23","1917-04-20","1917-04-21","1917-05-20","1922-06-25","1922-07-23","1922-07-24","1922-08-22","1954-02-03","1954-03-04","1955-02-22","1955-03-23","1987-07-26","1987-08-23","1987-08-24","1987-09-22","1999-01-17","1999-02-15","2012-08-17","2012-09-15","2018-11-07","2018-11-08","2018-12-06","2027-02-06","2027-03-07","2030-02-02","2030-02-03","2030-03-03","2070-03-12","2070-04-10"])
+function monthEvidence(m,t){
+ const y=iso(t).slice(0,4)
+ const label=(m.name.startsWith('闰')?'闰':'')+'正 二 三 四 五 六 七 八 九 十 十一 十二'.split(' ')[m.n-1]+'月'
+ return '<div class="monthEvidence">'+(hkoDaily.has(iso(t))?'<strong>已核对天文台逐日历表</strong>　':'')+label+' · '+(m.len===30?'大月':'小月')+' '+m.len+' 天　'+iso(m.t)+' 至 '+iso(m.t+(m.len-1)*D)+'　<a target="_blank" rel="noopener noreferrer" href="https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T'+y+'c.txt">核对 '+y+' 年香港天文台历表 ↗</a></div>'
+}
+function ziComparison(v){
+ const a=generate({...v,ziRule:'0'}),b=generate({...v,ziRule:'23'})
+ if(!b.roll)return null
+ const fields=[]
+ function add(label,read){fields.push([label,read(a),read(b)])}
+ const place=(x,i)=>P[mod(i-x.life)]+' · '+gs(x.pg(i),i)
+ add('排盘日期',x=>iso(x.chartDate))
+ add('农历',x=>gs(x.l.y-4)+'年'+x.l.name+x.l.d+'日')
+ add('节气四柱',x=>x.pillars.join(' '))
+ add('命宫',x=>place(x,x.life))
+ add('身宫',x=>place(x,x.body))
+ add('五行局',x=>['','','水二','木三','金四','土五','火六'][x.bureau]+'局')
+ add('首限',x=>x.start+'–'+(x.start+9)+' 年 · '+(x.dir>0?'顺行':'逆行'))
+ for(let k=0;k<4;k++)add('生年化'+'禄权科忌'[k],x=>{const star=H[x.yg][k];return star+' · '+place(x,x.at[star])})
+ const maps=[a,b].map(x=>{
+ const map=new Map()
+ detailsFor(x).forEach((row,z)=>row.stars.forEach(star=>map.set(star,z)))
+ return map
+ })
+ const moves=[]
+ for(const [star,z] of maps[0]){
+ const dest=maps[1].get(star)
+ if(dest!=null&&(dest!==z||a.life!==b.life))moves.push([star,place(a,z),place(b,dest)])
+ }
+ return {fields,moves}
+}
+function drawZiComparison(){
+ const root=$('ziCompare'),data=ziComparison(c.profile)
+ root.hidden=!data
+ if(!data){root.innerHTML='';return}
+ const active=c.profile.ziRule==='23'?2:1
+ const table=rows=>'<div class="ziGrid"><table><thead><tr><th>项目</th>'+['零点换日','23 点换日'].map((n,i)=>'<th>'+n+(active===i+1?' · 当前':'')+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,a,b])=>'<tr class="'+(a===b?'':'changed')+'"><th>'+label+'</th><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</tbody></table></div>'
+ root.innerHTML='<div class="ziTitle"><strong>晚子时 · 换日对照</strong><button type="button" id="useOtherZi">采用'+(active===1?'23 点':'零点')+'换日</button></div><p>排盘时刻 '+timestamp(c.clock)+'。着色行表示结果不同。</p>'+table(data.fields)+'<details><summary>查看落宫变化的星曜（'+data.moves.length+' 颗）</summary>'+(data.moves.length?table(data.moves):'两种规则的星曜落宫相同。')+'</details>'
+ $('useOtherZi').onclick=()=>{$('changeZi').click();if(!root.hidden)root.scrollIntoView({block:'nearest'})}
+}
+function jiePanel(x){
+ const before=x.input-x.previous<=x.next-x.input
+ const t=before?x.previous:x.next
+ const n=new Date(t).getUTCMonth(),y=new Date(t).getUTCFullYear(),name='小寒 立春 惊蛰 清明 立夏 芒种 小暑 立秋 白露 寒露 立冬 大雪'.split(' ')[n]
+ function columns(side){
+ const year=y-4-(n===0||n===1&&side<0?1:0)
+ const index=mod(n-1+(side<0?-1:0))
+ return [gs(year),gs(year*2+2+index,2+index),...x.pillars.slice(2)]
+ }
+ const distance=Math.floor(Math.abs(t-x.input)/60000)
+ const desc=distance<1?'与交节相差不足 1 分钟':(before?'交节后 ':'交节前 ')+(distance>=1440?Math.floor(distance/1440)+' 天 ':'')+Math.floor(distance%1440/60)+' 小时 '+distance%60+' 分'
+ const row=side=>'<div class="'+((side>0)===before?'used':'')+'"><span>'+(side<0?'交节前':'交节后')+'</span>'+columns(side).map(p=>'<b>'+p+'</b>').join('')+'</div>'
+ return '<details class="termCard" '+(x.near?'open':'')+'><summary>最近交节 · '+name+'　'+timestamp(t+30000)+' 左右（北京时间）　'+desc+'</summary><p>高亮为当前采用的四柱。'+(n===1?'立春切换年柱和月柱。':'此节切换月柱。')+'日柱和时柱固定为出生值，方便单独比较节气影响。</p><div><span>口径</span><span>年柱</span><span>月柱</span><span>日柱</span><span>时柱</span></div>'+row(-1)+row(1)+'<p>交节按北京时间比较。'+(distance<2?'出生时刻非常接近交节，建议核实原始出生记录和精确历书。':'交节时刻为估算值，按分钟显示。')+'</p></details>'
+}
+function showProof(){
+ const terms='立春 惊蛰 清明 立夏 芒种 小暑 立秋 白露 寒露 立冬 大雪 小寒 立春'.split(' ')
+ const raw=lunar(c.input),d=c.l
+ const dayName=a=>a.y+'年'+a.name+a.d+'日'
+
+ const changed=[iso(c.input)!==iso(c.clock)?'跨日':'',hourLabel(c.input)!==c.hourLabel?'跨时段':''].filter(Boolean)
+ const info=[['北京时间 · '+hourLabel(c.input),timestamp(c.input)],['出生农历',dayName(raw)],['排盘时间 · '+c.hourLabel,timestamp(c.clock)],['排盘农历',dayName(d)]]
+ html('proof',monthEvidence(d,c.chartDate)+'<div class="facts">'+info.map(([label,value])=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>').join('')+'</div><p>校时 '+Math.round((c.clock-c.input)/60000)+' 分钟　'+(changed.length?'校时后'+changed.join('、')+'，按修正时刻定日与时辰。':'')+(c.roll?'晚子时按次日 '+iso(c.chartDate)+' 排盘。':'')+'紫微按正月初一换年，八字按立春换年。</p><small>出生所在节月 · '+terms[c.mi]+' '+timestamp(c.previous+30000)+' 至 '+terms[c.mi+1]+' '+timestamp(c.next+30000)+'（约，北京时间）</small>')
+}
+let transit=null
+function phase(x,y){
+ const index=Math.floor((y-x.start)/10),p=mod(x.life+index*x.dir),a=y-x.l.y+1
+ return {index,p,a,limit:gs(x.pg(p),p),annual:gs(y-4),yearPalace:mod(y-4),minor:mod(-3*(x.l.y-4)+10+(a-1)*(x.profile.sex==='男'?1:-1))}
+}
+const clockEdges=[0,1,3,5,7,9,11,13,15,17,19,21,23,24]
+function slotOf(t){return Math.floor((new Date(t).getUTCHours()+1)/2)}
+function slotStart(t,i){return t+clockEdges[i]*3600000}
+function slotText(i){return i===0?'早子':i===12?'晚子':Z[i]}
+function timeSlice(x,t,k){
+ const l=lunar(t),y=l.y,r=phase(x,y),d=Math.floor(t/D)+17,h=mod(Math.floor((new Date(t).getUTCHours()+1)/2))
+ const month=mod(r.yearPalace+x.duo+l.n-1),day=mod(month+l.d-1)
+ const base=x.start+r.index*10
+ const names=[base+'–'+Math.min(base+9,2100),y+'年',l.name,l.d+'日',hourLabel(t)]
+ const pillars=[r.limit,r.annual,gs((y-4)*2+l.n+1,l.n+1),gs(d),gs(d*2+h,h)]
+ const pos=[r.p,r.yearPalace,month,day,mod(day+h)]
+ return {...r,t,k,names,pillars,pos,target:pos[k],g:G.indexOf(pillars[k][0])}
+}
+function moveTime(x,t,k,step){
+ if(!step)return t
+ const l=lunar(t)
+ if(k===4){
+ const slot=slotOf(t)+step
+ const start=Math.floor(t/D)*D+Math.floor(slot/13)*D
+ const idx=mod(slot,13),elapsed=t-slotStart(Math.floor(t/D)*D,slotOf(t))
+ return slotStart(start,idx)+(idx===0||idx===12?mod(elapsed,3600000):elapsed)
+ }
+ if(k===3)return t+step*D
+ if(k===2){
+ const m=monthList[monthList.findIndex(a=>a.t===l.t)+step]
+ return m?m.t+(Math.min(l.d,m.len)-1)*D+mod(t,D):NaN
+ }
+ const y=l.y+step*(k===0?10:1)
+ if(y<x.start||y>x.start+119)return NaN
+ if(k===0&&y>2100&&x.start+10*Math.floor((y-x.start)/10)<=2100)return years[199][0].t
+ const ms=years[y-1901],m=ms?.find(a=>a.name===l.name)||ms?.find(a=>a.n===l.n)
+ return m?m.t+(Math.min(l.d,m.len)-1)*D+mod(t,D):NaN
+}
+function drawTransit(){
+ const root=$('transit');if(typeof dispose==='function'&&dispose.sync&&transit&&$('advanced').open)dispose.sync(transit.t,transit.k);$('jumpBox').hidden=c.start>2100
+ if(c.start>2100){root.innerHTML='此命盘起限超出历表范围';return}
+ const first=years[c.start-1901][0].t,last=years[Math.min(c.start+119,2100)-1901].at(-1),end=last.t+last.len*D
+ const now=Math.floor(Date.now()/60000)*60000+8*3600000,inside=t=>t>=first&&t<end
+ const u=transit||timeSlice(c,inside(now)?now:first+12*3600000,1)
+ const date=$('jumpDate'),clock=$('jumpClock'),mode=$('jumpMode'),hint=$('jumpHint')
+ date.min=iso(first);date.max=iso(end-D)
+ if(root.lastChart!==c||root.lastTransit!==transit){
+ root.lastChart=c;root.lastTransit=transit
+ date.value=iso(u.t);clock.value=timestamp(u.t).slice(-5);mode.selectedIndex=transit?.k??3
+ }
+ function preview(){
+ const t=Date.parse(date.value+'T'+clock.value+'Z')
+ const valid=inside(t)
+ hint.className=valid?'':'invalid'
+ if(!valid){hint.textContent='请选择 '+date.min+' 至 '+date.max+' 之间的日期和时间';return null}
+ const a=lunar(t),r=timeSlice(c,t,mode.selectedIndex)
+ hint.textContent='农历 '+gs(a.y-4)+'年 '+a.name+a.d+'日 '+r.names[4]+' · '+r.a+' 虚岁 · '+levels[r.k]+'命宫在'+Z[r.target]
+ return r
+ }
+ date.oninput=clock.oninput=mode.onchange=preview
+ $('goDate').onclick=()=>{const r=preview();if(!r)return;transit=r;selected=r.target;plate()}
+ preview()
+ const btn=(label,k,t,title,active=false)=>'<button type="button" title="'+title+'" aria-label="'+title+'" aria-pressed="'+active+'" data-step="'+k+'" data-time="'+t+'" '+(inside(t)?'':'disabled')+'>'+label+'</button>'
+ const strip=levels.map((name,k)=>'<div>'+btn('‹',k,moveTime(c,u.t,k,-1),'上一个'+name)+btn(name+'<br>'+u.names[k],k,u.t,'查看'+name+u.names[k],transit?.k===k)+btn('›',k,moveTime(c,u.t,k,1),'下一个'+name)+'</div>').join('')
+ root.innerHTML='<div class="phasebar">'+strip+'</div><div class="timeinfo">'+btn('本命',-1,u.t,'返回本命',!transit)+btn('回到现在',transit?.k??1,now,inside(now)?'北京时间':'当前日期不在起限后的历表内')+'<span>'+(transit?timestamp(u.t)+' 北京时间 · '+u.a+' 虚岁 · 小限在'+Z[u.minor]+'（'+palace(u.minor)+'）':'点选上方时段查看叠宫与四化')+'</span></div>'+(transit?'<div class="phasefacts">'+levels.slice(0,u.k+1).map((n,i)=>'<div><strong>'+n+' '+u.pillars[i]+' · '+Z[u.pos[i]]+'</strong> '+fly(G.indexOf(u.pillars[i][0]))+'</div>').join('')+'</div>':'')
+ root.onclick=e=>{
+ const b=e.target.closest('button[data-step]')
+ if(!b||b.disabled)return
+ const k=+b.dataset.step
+ transit=k<0?null:timeSlice(c,+b.dataset.time,k)
+ selected=transit?.target??c.life
+ plate()
+ }
+}
+let view='三合'
+function detailsFor(x){
+ const {life,body,yg,dir,l,hour,at,profile}=x
+ const y=mod(l.y-4),m=l.n-1,d=l.d-1,j=mod(-3*y),a=Math.floor(mod(y+1)/3)*3+2
+ const cut=8-2*(yg%5),voidStart=y-yg-2,p=y%2
+ const extra={红鸾:3-y,天喜:9-y,天刑:9+m,天姚:1+m,三台:at.左辅+d,八座:at.右弼-d,恩光:at.文昌+d-1,天贵:at.文曲+d-1,
+ 龙池:4+y,凤阁:10-y,天才:life+y,天寿:body+y,天伤:life+5,天使:life+7,台辅:6+hour,封诰:2+hour,
+ 天官:[7,4,5,2,3,9,11,9,10,6][yg],天福:[9,8,0,11,3,2,6,5,6,5][yg],天厨:[5,6,0,5,6,8,2,6,9,11][yg],
+ 天月:[10,5,4,2,7,3,11,7,2,6,10,2][m],天巫:[5,8,2,11][m%4],解神:8+2*Math.floor(m/2),阴煞:2-2*m,
+ 天空:y+1,截空:cut+p,副截:cut+1-p,旬空:voidStart+p,副旬:voidStart+1-p,天哭:6-y,天虚:6+y,
+ 咸池:j-3,孤辰:a,寡宿:a-4,蜚廉:8-3*Math.floor(y/3)+y%3,破碎:[5,1,9][y%3],华盖:j+4,劫煞:j+5,
+ 大耗:y+7-2*p,龙德:y+7,天德:y+9,月德:y+5,年解:10-y}
+ const pick=(list,i)=>list.split(' ')[mod(i)],ages=i=>range(5,k=>mod(i)+1+12*k).join(',')
+ return range(12,i=>({
+ stars:x.stars[i].concat(Object.keys(extra).filter(key=>mod(extra[key])===i)),
+ year:ages(i-y),minor:ages((i-mod(j+10))*(profile.sex==='男'?1:-1)),
+ age:x.bureau+10*mod((i-life)*dir),
+ cycle:pick('长生 沐浴 冠带 临官 帝旺 衰 病 死 墓 绝 胎 养',(i-[,,8,11,5,8,2][x.bureau])*dir),
+ doctor:pick('博士 力士 青龙 小耗 将军 奏书 飞廉 喜神 病符 大耗 伏兵 官符',(i-at.禄存)*dir),
+ general:pick('将星 攀鞍 岁驿 息神 华盖 劫煞 灾煞 天煞 指背 咸池 月煞 亡神',i-j),
+ annual:pick('岁建 晦气 丧门 贯索 官符 小耗 岁破 龙德 白虎 天德 吊客 病符',i-y)
+ }))
+}
+const originalGrades=[{"天机":"庙","左辅":"旺","擎羊":"陷","三台":"平","龙池":"旺","天才":"旺","天寿":"平"},{"紫微":"庙","破军":"旺","天喜":"陷"},{"右弼":"旺","天马":"旺","八座":"庙","凤阁":"庙","截空":"陷","天虚":"旺","年解":"庙"},{"天府":"得","天魁":"庙","恩光":"庙","副截":"平","大耗":"不"},{"太阴":"陷","文昌":"得","铃星":"陷","解神":"庙","华盖":"庙"},{"廉贞":"陷","贪狼":"陷","天钺":"旺","地劫":"不","地空":"庙","天刑":"陷","天德":"旺"},{"巨门":"旺","天福":"平"},{"天相":"得","红鸾":"陷","寡宿":"不"},{"天同":"旺","天梁":"陷","火星":"陷"},{"武曲":"利","七杀":"旺","天姚":"庙","天贵":"庙","天伤":"平","天空":"旺","咸池":"平","破碎":"平"},{"太阳":"不","文曲":"陷","陀罗":"庙","天官":"平","旬空":"陷","天哭":"平"},{"禄存":"庙","天使":"旺","副旬":"平","孤辰":"陷"}]
+// iztro STARS_INFO, 寅至丑；空位不推算。原盘已记录的星支组合优先。
+const publicGrades={
+ 紫微:'旺旺得旺庙庙旺旺得旺平庙',天机:'得旺利平庙陷得旺利平庙陷',
+ 太阳:'旺庙旺旺旺得得平不陷陷不',武曲:'得利庙平旺庙得利庙平旺庙',
+ 天同:'利平平庙陷不旺平平庙旺不',廉贞:'庙平利陷平利庙平利陷平利',
+ 天府:'庙得庙得旺庙得旺庙得庙庙',太阴:'旺陷陷陷不不利旺旺庙庙庙',
+ 贪狼:'平利庙陷旺庙平利庙陷旺庙',巨门:'庙庙陷旺旺不庙庙陷旺旺不',
+ 天相:'庙陷得得庙得庙陷得得庙庙',天梁:'庙庙庙陷庙旺陷得庙陷庙旺',
+ 七杀:'庙旺庙平旺庙庙旺庙平旺庙',破军:'得陷旺平庙旺得陷旺平庙旺',
+ 文昌:'陷利得庙陷利得庙陷利得庙',文曲:'平旺得庙陷旺得庙陷旺得庙',
+ 火星:'庙利陷得庙利陷得庙利陷得',铃星:'庙利陷得庙利陷得庙利陷得',
+ 擎羊:'·陷庙·陷庙·陷庙·陷庙',陀罗:'陷·庙陷·庙陷·庙陷·庙'
+}
+const grades=originalGrades.map((base,z)=>{
+ const row={...base}
+ for(const [name,series] of Object.entries(publicGrades)){
+ const value=series[mod(z-2)]
+ if(value&&value!=='·'&&!row[name])row[name]=value
+ }
+ return row
+})
+function gradeCell(z,name){
+ const grade=grades[z][name]
+ if(!grade)return '<small title="该组合暂无标注"></small>'
+ const original=!!originalGrades[z][name]
+ return '<small class="'+(original?'fromExample':'fromTable')+'" title="'+name+'在'+Z[z]+' · '+(original?'原盘标注':'iztro 对照表')+'">'+grade+'</small>'
+}
+function gradeMatrix(){
+ return '<table><thead><tr><th>星曜</th>'+[...Z].map(b=>'<th>'+b+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(publicGrades).map(name=>'<tr><th>'+name+'</th>'+grades.map((row,z)=>'<td class="'+(c.at[name]===z?'currentGrade':'')+'">'+(row[name]||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+const escChart=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function corePanel(){
+ const {profile:v,l,yg,life,bureau,input,hour,age}=c
+ const num='一二三四五六七八九十',day=l.d===30?'三十':l.d===20?'二十':['初','十','廿'][Math.floor((l.d-1)/10)]+num[(l.d-1)%10]
+ const date=gs(l.y-4)+'年'+(l.name.startsWith('闰')?'闰':'')+'正二三四五六七八九十冬腊'[l.n-1]+'月'+day+'日'+c.hourLabel+(c.roll?'（按次日）':'')
+ const solar=v.lon&&+v.lon>=73&&+v.lon<=136?timestamp(generate({...v,correction:1}).clock):'未填经度'
+ const ticks=Math.floor(age*360),other=[gs(l.y-4),gs(yg*2+1+l.n,l.n+1),...c.pillars.slice(2)]
+ const colored=s=>[...s].map(k=>'<span style="color:'+['#23824d','#d03927','#a05a14','#404452','#135ac6']['0011223344420021123324'[(G+Z).indexOf(k)]]+'">'+k+'</span>').join('')
+ const four=(name,arr)=>'<div>'+name+'<div class="four">'+arr.map(s=>'<span>'+colored(s)+'</span>').join('')+'</div></div>'
+ const info='<strong>'+escChart(v.nickname||'命主')+'　'+'阳阴'[yg%2]+v.sex+' · '+['','','水二','木三','金四','土五','火六'][bureau]+'局</strong><br>真太阳时 ≈ '+solar+'<br>钟表时间　'+timestamp(input)+'<br>农历　'+date+'<br>命主 '+('贪狼 巨门 禄存 文曲 廉贞 武曲 破军 武曲 廉贞 文曲 禄存 巨门'.split(' ')[life])+'　身主 '+('火星 天相 天梁 天同 文昌 天机'.split(' ')[mod(l.y-4,6)])+'　子年斗君 '+Z[c.duo]
+ const luck=c.luck.slice(0,8).map(o=>'<div><strong>'+colored(o.name)+'</strong><br>'+(+iso(o.t).slice(0,4)-l.y+1)+'岁<br>'+iso(o.t).slice(0,4)+'</div>').join('')
+ return '<div class="center"><div class="readout">'+info+'</div><div class="pair">'+four('节气四柱',c.pillars)+four('非节气四柱',other)+'</div><div>约 '+Math.floor(ticks/360)+'年'+Math.floor(ticks%360/30)+'月'+ticks%30+'天起运 · '+(c.bd>0?'顺':'逆')+'排（虚岁）</div><div class="luck8">'+luck+'</div><div>生年 '+[...'禄权科忌'].map((s,i)=>'<strong class="h'+i+'">'+s+'</strong>').join('　')+'　↓ 离心　↑ 向心</div></div>'
+}
+function renderPocket(){
+ const host=$('pocket'),rows=detailsFor(c),z=selected
+ const mains=Object.keys(c.at).slice(0,14)
+ const title=i=>palace(i)+(i===c.life?'':'宫')
+ const renderStars=arr=>arr.map(s=>{
+ const h=H[c.yg].indexOf(s)
+ return '<span>'+s+'<small>'+(grades[z][s]||'')+'</small>'+(h<0?'':'<b class="h'+h+'">'+'禄权科忌'[h]+'</b>')+'</span>'
+ }).join('')||'无'
+ const r=rows[z],pri=r.stars.filter(s=>mains.includes(s)),others=r.stars.filter(s=>!mains.includes(s))
+ const cells=[5,6,7,8,4,9,3,10,2,1,0,11].map(i=>{
+ const delta=mod(i-z),cl=delta===0?'sel':delta===6?'opposite':[4,8].includes(delta)?'related':''
+ const stars=rows[i].stars.filter(s=>mains.includes(s))
+ return '<button type="button" data-pocket="'+i+'" aria-pressed="'+(i===z)+'" class="'+cl+'"><strong>'+title(i)+'</strong><span>'+(stars.join(' ')||'空宫')+'</span><small>'+gs(c.pg(i),i)+(i===c.body?' · 身':'')+'</small></button>'
+ }).join('')
+ const mid='<div class="miniCore"><strong>'+['','','水二','木三','金四','土五','火六'][c.bureau]+'局 · '+(c.dir===1?'顺行':'逆行')+'</strong><div>命 '+Z[c.life]+'　身 '+Z[c.body]+'</div><div>'+c.pillars.slice(0,2).join('　')+'<br>'+c.pillars.slice(2).join('　')+'</div><small>'+(transit?levels[transit.k]+'命宫在'+Z[transit.target]:'点选宫位看详情')+'</small></div>'
+ const context=view==='三合'?'三合 '+palace(z+4)+'、'+palace(z+8)+'　对宫 '+palace(z+6):view==='飞星'?fly(c.pg(z)):'生年 · '+fly(c.yg)
+ const note=transit?'<div>'+levels[transit.k]+'叠宫　'+P[mod(z-transit.target)]+'　'+transit.pillars[transit.k]+'</div>':''
+ const arrows=r.stars.flatMap(s=>[z,mod(z+6)].map((idx,n)=>{const h=H[c.pg(idx)].indexOf(s);return h<0?'':s+(n?'↑':'↓')+'禄权科忌'[h]})).filter(Boolean)
+ host.innerHTML='<div class="miniGrid">'+mid+cells+'</div><div class="miniDetails" aria-live="polite"><div class="miniTop"><b>'+title(z)+' · '+gs(c.pg(z),z)+'</b><span>'+r.age+'–'+(r.age+9)+' 虚岁</span></div>'+note+'<div class="miniStars">'+(pri.length?renderStars(pri):'空宫')+'</div><div class="miniStars secondary">'+renderStars(others)+'</div><div>'+context+'</div>'+(arrows.length?'<div>自化　'+arrows.join('　')+'</div>':'')+'<div>流年　'+r.year+'<br>小限　'+r.minor+'</div><small>'+[r.cycle,r.doctor,r.general,r.annual].join(' · ')+'</small></div>'
+ host.onclick=e=>{const btn=e.target.closest('button[data-pocket]');if(btn){selected=+btn.dataset.pocket;plate();host.querySelector('[data-pocket="'+selected+'"]').focus({preventScroll:true})}}
+}
+function centerHouse(){
+ const el=$('pocket').offsetWidth?$('pocket').querySelector('[aria-pressed=true]'):$('plate').querySelector('[data-z="'+selected+'"]')
+ el?.scrollIntoView({block:'center',inline:'center'})
+}
+let huaFilter=-1
+const huaSteps=[]
+let huaChart,huaTime,huaHouse
+function syncHua(){
+ const changed=huaChart!==c||huaTime!==transit
+ if(changed||huaHouse!==selected)huaSteps.length=0
+ if(changed)huaFilter=-1
+ huaChart=c
+ huaTime=transit
+ huaHouse=selected
+}
+function huaNavigation(){
+ const prev=huaSteps.at(-1)
+ if(!prev)return ''
+ const title=palace(prev.z)+(prev.z===c.life?'':'宫')
+ return '<div class="huaNav"><button type="button" data-hback>← 返回'+title+' · '+['全部','化禄','化权','化科','化忌'][prev.filter+1]+'</button><span>已追踪 '+huaSteps.length+' 步</span><button type="button" data-hstart>回到起点</button></div>'
+}
+function incomingHua(z){
+ const house=i=>palace(i)+(i===c.life?'':'宫')
+ const entries=[]
+ function collect(source,g,from){
+  H[g].forEach((s,k)=>{
+   if(c.at[s]!==z)return
+   const kind=from===z?'离心自化':from===mod(z+6)?'对宫引动':from===c.life?'命宫飞入':''
+   entries.push({source,g,s,k,kind,from})
+  })
+ }
+ collect('生年',c.yg)
+ for(let j=0;j<12;j++){
+  const i=mod(c.life+j)
+  collect(house(i)+'（'+gs(c.pg(i),i)+'）',c.pg(i),i)
+ }
+ if(transit)transit.pillars.slice(0,transit.k+1).forEach((p,i)=>collect(levels[i]+' '+p,G.indexOf(p[0])))
+ const tabs=['全部','化禄','化权','化科','化忌'].map((label,j)=>{
+  const n=entries.filter(r=>!j||r.k===j-1).length
+  return '<button type="button" data-hfilter="'+(j-1)+'" aria-pressed="'+(huaFilter===j-1)+'">'+label+' '+n+'</button>'
+ }).join('')
+ const list=entries.filter(r=>huaFilter===-1||r.k===huaFilter).map(r=>{
+  const label=r.source+' · '+G[r.g]+'干'
+  const src=r.from==null?'<span>'+label+'</span>':'<button type="button" title="查看此宫的飞出与飞入" data-hsource="'+r.from+'">'+label+'</button>'
+  return '<div class="huaPath">'+src+'<span>→ <b class="h'+r.k+'">'+r.s+'化'+'禄权科忌'[r.k]+'</b></span><small>'+r.kind+'</small></div>'
+ }).join('')
+ return '<section class="huaIn"><strong>飞入来源 · '+house(z)+'（'+gs(c.pg(z),z)+'）</strong><div class="huaTabs">'+tabs+'</div>'+
+ (list||'<p>当前范围没有这类四化落入本宫。</p>')+
+ '<small>点来源宫可追查上一层。按生年、十二宫干和已选时段分别列出，同干重复不代表作用加倍。</small></section>'
+}
+function bindHua(){
+ const root=$('hua')
+ root.onclick=e=>{
+  const btn=e.target.closest('[data-hfilter],[data-hsource],[data-htarget],[data-hback],[data-hstart]')
+  if(!btn)return
+  const d=btn.dataset
+  if(d.hfilter!=null){
+   huaFilter=+d.hfilter
+   root.querySelector('.huaIn').outerHTML=incomingHua(selected)
+   root.querySelector('[aria-pressed=true][data-hfilter]').focus({preventScroll:true})
+   return
+  }
+  let incoming=d.hsource==null
+  if(d.hback!=null||d.hstart!=null){
+   const step=d.hstart!=null?huaSteps.splice(0)[0]:huaSteps.pop()
+   if(!step)return
+   selected=step.z
+   huaFilter=step.filter
+   incoming=step.incoming
+  }else{
+   const next=+(d.hsource??d.htarget),filter=d.htarget!=null?+d.hk:-1
+   if(next!==selected||filter!==huaFilter)huaSteps.push({z:selected,filter:huaFilter,incoming:!incoming})
+   selected=next
+   huaFilter=filter
+  }
+  huaHouse=selected
+  plate()
+  const el=incoming?root.querySelector('.huaIn'):root.querySelectorAll('.huaGroup')[1]
+  el?.querySelector('button[aria-pressed=true],button[data-htarget]')?.focus({preventScroll:true})
+  el?.scrollIntoView({block:'start'})
+ }
+}
+function huaPanel(z,age){
+ const house=i=>palace(i)+(i===c.life?'':'宫')
+ const place=i=>house(i)+'（'+gs(c.pg(i),i)+'）'
+ const group=(label,g,from,overlay)=>{
+ const cells=H[g].map((star,k)=>{
+ const i=c.at[star],same=from===i
+ const layer=overlay==null?'':P[mod(i-overlay)]+(i===overlay?'':'宫')
+ return '<button type="button" data-htarget="'+i+'" data-hk="'+k+'" title="反查落宫来源"><b class="h'+k+'">'+star+'化'+'禄权科忌'[k]+'</b> → '+place(i)+(same?' · 自化':'')+(layer?'<small>'+levels[transit.k]+'叠宫 · '+layer+'</small>':'')+'</button>'
+ }).join('')
+ return '<div class="huaGroup"><strong>'+label+' · '+G[g]+'干</strong><div class="huaGrid">'+cells+'</div></div>'
+ }
+ const power=g=>c.at[H[g][1]]
+ const natalPower=power(c.yg),mine=c.pg(c.life),dest=power(mine)
+ const child=palace(natalPower)==='子女'
+ const reading=child?'家庭里，可观察子女是否更愿意自己作决定。若按带教关系看下属，可观察谁能独立拍板、谁承担结果，再对照官禄宫与交友宫。':'可从'+house(natalPower)+'相关事务入手，观察谁作决定、谁承担责任。'
+ const check=dest===natalPower?'命宫飞权与生年权同宫，可进一步核对你是加强管理，还是把决定权交给对方。':'命宫飞权落在另一宫，不能据此认定你主动放权。'
+ return group('生年四化',c.yg)+group(place(z)+'飞化',c.pg(z),z)+
+ '<small>此宫也对应 '+age+'–'+(age+9)+' 虚岁大限，取同一宫干。括号内为本命落宫干支。</small>'+
+ (transit?group(levels[transit.k]+'四化 · '+transit.pillars[transit.k],transit.g,null,transit.target):'')+
+ incomingHua(z)+'<div class="huaNote"><strong>谁来拍板？</strong>　生年'+G[c.yg]+'干引动'+H[c.yg][1]+'化权，入'+place(natalPower)+'。'+reading+
+ '<br><strong>是否主动放权？</strong>　命宫'+G[mine]+'干使'+H[mine][1]+'化权，入'+place(dest)+'。'+check+'判断是否授权，要看对方能否不经你批准就作决定。</div>'
+}
+function plate(){
+ const z=selected,rows=detailsFor(c),order=[5,6,7,8,4,9,3,10,2,1,0,11],major=Object.keys(c.at).slice(0,14)
+ const origin=view==='飞星'?c.pg(z):(transit?.g??c.yg)
+ const arrow=(s,g,sign)=>{const k=H[g].indexOf(s);return k<0?'':'<span class="h'+k+'">'+sign+'禄权科忌'[k]+'</span>'}
+ function star(s,i){
+ const k=H[c.yg].indexOf(s),kind=major.includes(s)?'mainstar':!(s in c.at)?'tiny':/地空|地劫|火星|铃星|擎羊|陀罗/.test(s)?'bad':'good'
+ return '<span class="astro '+kind+'"><span>'+s+'</span>'+gradeCell(i,s)+(k<0?'':'<span class="h'+k+'"><em>'+'禄权科忌'[k]+'</em></span>')+arrow(s,c.pg(i),'↓')+arrow(s,c.pg(mod(i+6)),'↑')+(view==='飞星'?arrow(s,origin,'飞'):transit?arrow(s,origin,'限年月日时'[transit.k]):'')+'</span>'
+ }
+ const points=['75,100','25,100','0,100','0,75','0,25','0,0','25,0','75,0','100,0','100,25','100,75','100,100']
+ const lines=view==='三合'?'<svg class="trine" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+[0,4,8].map(n=>points[mod(z+n)]).join(' ')+'"/><polyline points="'+points[z]+' '+points[mod(z+6)]+'"/></svg>':''
+ html('plate',corePanel()+lines+order.map(i=>{
+ const r=rows[i],d=mod(i-z),focus=H[origin].some(s=>c.at[s]===i)
+ const cls=!d?'chosen':view==='三合'?(d===6?'opp':d===4||d===8?'tri':''):focus?'tri':''
+ const stars=r.stars.filter(s=>view!=='四化'||H[origin].includes(s)||H[c.yg].includes(s)||H[c.pg(i)].includes(s)||H[c.pg(mod(i+6))].includes(s))
+ return '<button type="button" data-z="'+i+'" class="'+cls+'" aria-pressed="'+(!d)+'"><span class="cluster" style="--n:'+Math.max(9,stars.length)+'">'+stars.map(s=>star(s,i)).join('')+'</span>'+(transit?'<span class="overlayname">'+levels[transit.k]+' · '+P[mod(i-transit.target)]+'</span>':'')+'<span class="ages">流年 '+r.year+'<br>小限 '+r.minor+'</span><span class="bottom"><span><span class="doctor">'+r.doctor+'</span><br>'+r.general+'<br>'+r.annual+'</span><span class="decade">'+r.age+' ~ '+(r.age+9)+'<strong>'+palace(i)+(i===c.life?'':'宫')+'</strong></span><span class="branch">'+r.cycle+'<strong>'+gs(c.pg(i),i)+'</strong></span></span><span class="sig">'+(i===c.body?'身宫':'')+(i>=2&&c.pg(i)===c.yg?' 来因':'')+'</span></button>'
+ }).join(''))
+ $('plate').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=+b.dataset.z;plate()})
+ renderPocket()
+ drawTransit()
+ html('rel',view==='三合'?'本宫 '+palace(z)+'　·　三合 '+palace(z+4)+'、'+palace(z+8)+'　·　对宫 '+palace(z+6):view==='飞星'?palace(z)+'飞化 '+fly(origin):'显示生年四化、自化与所选时段四化')
+ syncHua()
+ html('hua',huaNavigation()+huaPanel(z,rows[z].age))
+ bindHua()
+}
+function natal(){
+ const g=G.indexOf(c.pillars[2][0]),god=s=>['比肩','劫财','食神','伤官','偏财','正财','七杀','正官','偏印','正印'][2*mod(Math.floor(G.indexOf(s)/2)-Math.floor(g/2),5)+(G.indexOf(s)%2===g%2?0:1)]
+ const elements=[...c.pillars.join('')].map(s=>'木木火火土土金金水水水土木木土火火土金金土水'[(G+Z).indexOf(s)])
+ html('bazi','<h2>四柱与五行</h2><div class="pillars">'+c.pillars.map((v,i)=>'<div>'+'年月日时'[i]+'柱<b>'+v+'</b>'+(i===2?'日主':god(v[0]))+'</div>').join('')+'</div>'+[...W].map(s=>'<span class="tag">'+s+' '+elements.filter(x=>x===s).length+'</span>').join('')+'<p class="muted">表层字数，未计藏干、月令强弱。日主 '+c.pillars[2][0]+'。</p><details><summary>八字大运 · '+(c.bd===1?'顺排':'逆排')+'</summary><small>约 '+c.age.toFixed(2)+' 周岁起运，交运日为估算</small><div class="pillars" style="display:grid;grid-template-columns:repeat(5,1fr)">'+c.luck.map(x=>'<div><b>'+x.name+'</b>'+god(x.name[0])+'<small>'+iso(x.t).slice(0,7)+'</small></div>').join('')+'</div></details>')
+}
+
+function solarFrom(y,mi,d){
+ const m=years[y-1901]?.[mi]
+ if(!m||!Number.isInteger(d)||d<1||d>m.len)throw Error('请核对农历月份和日期')
+ return iso(m.t+(d-1)*D)
+}
+function compareNatal(x,raw){
+ const source=raw.replace(/\r/g,'').replaceAll('將','将').replaceAll('，',',').replaceAll('：',':')
+ const out=[],rows=detailsFor(x)
+ const norm=s=>String(s).replace(/[\s　]/g,'').replaceAll('~','–').replaceAll('～','–')
+ function field(src,key){
+ const line=src.split('\n').find(l=>l.includes(key)&&l.slice(l.indexOf(key)+key.length).trimStart().startsWith(':'))
+ return line?.slice(line.indexOf(':')+1).trim()
+ }
+ function add(place,label,a,b,z=null){
+ const status=b==null||b===''?'缺项':norm(a)===norm(b)?'一致':'差异'
+ out.push({place,label,a:String(a),b:b||'未提供',status,z})
+ }
+ const sections=[...source.matchAll(/(命\s*宫|(?:父母|福德|田宅|官禄|交友|迁移|疾厄|财帛|子女|夫妻|兄弟)宫)\s*\[([甲乙丙丁戊己庚辛壬癸])([子丑寅卯辰巳午未申酉戌亥])\]([^\n]*)/g)]
+ if(!sections.length)throw Error('未找到十二宫标题。请使用含有“命宫[甲辰]”这类标题的简体中文排盘文本。')
+ if(new Set(sections.map(m=>m[3])).size!==sections.length)throw Error('同一地支出现多次，请一次只导入一份本命盘。')
+ const head=source.slice(0,sections[0].index)
+ add('基本','性别',x.profile.sex,field(head,'性别'))
+ add('基本','钟表时间',timestamp(x.input),field(head,'钟表时间'))
+ add('基本','节气四柱',x.pillars.join(' '),field(head,'节气四柱'))
+ add('基本','五行局',['','','水二','木三','金四','土五','火六'][x.bureau]+'局',field(head,'五行局数'))
+ add('基本','身宫',Z[x.body],head.match(/身宫\s*:\s*([子丑寅卯辰巳午未申酉戌亥])/)?.[1])
+ for(let i=0;i<12;i++){
+ const j=sections.findIndex(m=>m[3]===Z[i]),m=sections[j],r=rows[i]
+ const name=P[mod(i-x.life)],place=Z[i]+' · '+name
+ const check=(k,a,b)=>add(place,k,a,b,i)
+ const block=m?source.slice(m.index,sections[j+1]?.index).split('大限流年信息')[0]:''
+ check('宫名及宫干',name+(name==='命宫'?'':'宫')+' '+gs(x.pg(i),i),m&&m[1]+' '+m[2]+m[3])
+ const list=['主星','辅星','小星'].map(k=>field(block,k))
+ const parse=t=>t==='无'?[]:t.split(',').map(s=>s.trim()).filter(Boolean)
+ const sorted=a=>a.slice().sort().join('、')||'无'
+ const major=Object.keys(x.at).slice(0,14)
+ for(let k=0;k<3;k++){
+ const ours=r.stars.filter(s=>(major.includes(s)?0:s in x.at?1:2)===k)
+ check(['主星','辅星','小星'][k],sorted(ours),list[k]?sorted(parse(list[k]).map(s=>s.split('[')[0].trim())):null)
+ }
+ for(const [key,g] of [['生年',x.yg],['↓',x.pg(i)],['↑',x.pg(mod(i+6))]]){
+ const own=H[g].flatMap((s,k)=>x.at[s]===i?[s+'禄权科忌'[k]]:[])
+ const known=list[0]&&list[1]
+ const theirs=known?list.slice(0,2).flatMap(parse).flatMap(s=>[...s.matchAll(/\[(生年|↓|↑)([禄权科忌])\]/g)].filter(a=>a[1]===key).map(a=>s.split('[')[0].trim()+a[2])):[]
+ check(key==='生年'?'生年四化':key==='↓'?'离心自化':'向心自化',sorted(own),known?sorted(theirs):null)
+ }
+ for(const [k,v] of Object.entries({'大限':r.age+'–'+(r.age+9)+'虚岁','流年':r.year+'虚岁','小限':r.minor+'虚岁','十二长生':r.cycle,'岁前星':r.annual,'将前星':r.general,'太岁煞禄':r.doctor}))check(k,v,field(block,k))
+ }
+ return out
+}
+function compareGrades(x,raw){
+ const rows=detailsFor(x),out=[]
+ const sections=[...raw.matchAll(/宫\s*\[([甲乙丙丁戊己庚辛壬癸])([子丑寅卯辰巳午未申酉戌亥])\]/g)]
+ for(const [j,m] of sections.entries()){
+ const z=Z.indexOf(m[2]),place=Z[z]+' · '+P[mod(z-x.life)]
+ const block=raw.slice(m.index,sections[j+1]?.index).split(/神煞|大限流年信息/)[0]
+ for(const line of block.split(/\r?\n/)){
+ const list=line.match(/(?:主星|辅星|小星)\s*[:：]\s*(.*)/)
+ if(!list)continue
+ for(const item of list[1].split(/[,，]/)){
+ const star=item.split('[')[0].trim(),ref=item.match(/\[([庙旺得利平不陷])\]/)?.[1]
+ if(!star||star==='无')continue
+ const present=rows[z].stars.includes(star),grade=Object.hasOwn(grades[z],star)?grades[z][star]:null
+ if(!ref&&(!present||!grade))continue
+ const status=!present?'落宫不同':!ref?'缺项':!grade?'待补录':grade===ref?'一致':'差异'
+ out.push({place,z,label:star+'庙旺',a:present?(grade||'未收录'):'本宫无此星',b:ref||'未标注',status})
+ }
+ }
+ }
+ return out
+}
+function compareCycles(x,raw){
+ const source=raw.replace(/\r/g,'').replaceAll('：',':').replaceAll('，',',').replaceAll('～','~')
+ const blocks=[...source.matchAll(/第\s*(\d+)\s*大限\s*\[(..)\]/g)]
+ if(!blocks.length)return []
+ const rows=[],seen=new Set()
+ const list=g=>H[g].map((s,i)=>s+'禄权科忌'[i]).join(',')
+ function push(place,label,a,b,y,k){
+ const value=String(b??'').trim()
+ const strip=t=>t.replace(/[\s、,]/g,'')
+ const status=!value?'缺项':strip(String(a))===strip(value)?'一致':'差异'
+ rows.push({place,label,a:String(a),b:value||'未提供',status,z:null,y,k})
+ }
+ for(let j=0;j<blocks.length;j++){
+ const m=blocks[j],n=Number(m[1])
+ if(n<1||n>12||seen.has(n))throw Error('请检查大限序号，须在 1 至 12 之间且不能重复。')
+ seen.add(n)
+ const text=source.slice(m.index,blocks[j+1]?.index)
+ const y=x.start+10*(n-1),r=phase(x,y),place='第'+n+'大限'
+ const dates=text.match(/起止年份:\s*(\d+)年\s*[（(](\d+)虚岁[)）]\s*~\s*(\d+)年\s*[（(](\d+)虚岁[)）]/)
+ const range=(a,b,c,d)=>a+'–'+c+' 年 · '+b+'–'+d+' 虚岁'
+ push(place,'大限宫干支',r.limit,m[2],y,0)
+ push(place,'起止年份与虚岁',range(y,r.a,y+9,r.a+9),dates&&range(...dates.slice(1)),y,0)
+ push(place,'大限四化',list(x.pg(r.p)),text.match(/大限四化:\s*([^\n]+)/)?.[1],y,0)
+ const marks=[...text.matchAll(/(\d{4})年\s*\[(..)\]\s*[（(](\d+)虚岁[）)]/g)]
+ const byYear=new Map()
+ for(let i=0;i<marks.length;i++){
+ const entry=marks[i],year=+entry[1]
+ if(byYear.has(year))throw Error(place+'中 '+year+' 年重复，请检查参考盘。')
+ byYear.set(year,{entry,body:text.slice(entry.index,marks[i+1]?.index)})
+ if(year<y||year>=y+10)push(place,'流年范围',y+'–'+(y+9),year,y,0)
+ }
+ for(let year=y;year<y+10;year++){
+ const {entry,body=''}=byYear.get(year)||{},p=phase(x,year),title=year+' 年'
+ push(title,'流年干支与虚岁',p.annual+' · '+p.a+' 虚岁',entry&&entry[2]+' · '+entry[3]+' 虚岁',year,1)
+ push(title,'流年命宫',gs(x.pg(p.yearPalace),p.yearPalace),body.match(/命宫干支:\s*(..)/)?.[1],year,1)
+ push(title,'流年四化',list(mod(year-4,10)),body.match(/流年四化:[ \t]*([^\n]*)/)?.[1],year,1)
+ }
+ }
+ return rows
+}
+function cycleLink(r){
+ if(!r.y||r.y>2100)return escChart(r.place)
+ return '<button type="button" data-year="'+r.y+'" data-layer="'+r.k+'" title="定位至该年正月初一">'+r.place+'</button>'
+}
+
+function compareStats(rows){
+ const groups=[["本命","basic"],["庙旺","grades"],["大限","limits"],["流年","years"]]
+ return groups.map(([label,key])=>{
+ const part=rows.filter(r=>(r.k===0?"limits":r.k===1?"years":r.label.endsWith("庙旺")?"grades":"basic")===key)
+ if(!part.length)return ""
+ const n=part.filter(r=>r.status==="一致").length
+ return '<button type="button" data-scope="'+key+'" class="'+(n===part.length?"matched":"review")+'">'+label+'<strong>'+n+" / "+part.length+"</strong>"+(n===part.length?"全部一致":(part.length-n)+" 项待核对")+"</button>"
+ }).join("")
+}
+function renderCompare(){
+ const box=$('compareResult'),input=$('compareInput')
+ box.replaceChildren()
+ if(!input.value.trim()){box.textContent='请先粘贴或选择一份参考盘。';return}
+ let rows
+ try{
+ const scope=$('compareScope').value
+ rows=scope==='cycles'||scope==='years'||scope==='limits'?[]:compareNatal(c,input.value)
+ const extra=compareGrades(c,input.value)
+ if($('compareScope').value==='grades')rows=extra
+ else if(scope==='all')rows.push(...extra)
+ if(['all','cycles','years','limits'].includes(scope)){
+ const cycles=compareCycles(c,input.value)
+ rows.push(...cycles.filter(r=>scope==='years'?r.k===1:scope==='limits'?r.k===0:true))
+ }
+ }catch(e){box.textContent=e.message;return}
+ const count=k=>rows.filter(r=>r.status===k).length
+ if(!rows.length){box.textContent='当前范围没有可核对的记录。核对岁运时请保留“第1大限[甲辰]”这类标题。';return}
+ const visible=rows.filter(r=>$('showEqual').checked||r.status!=='一致')
+ box.innerHTML='<div class="statline">'+compareStats(rows)+'</div><p>一致 '+count('一致')+'　差异 '+count('差异')+'　缺项 '+count('缺项')+'　待补录 '+count('待补录')+'　落宫不同 '+count('落宫不同')+'</p>'+(visible.length?'<div class="diffwrap"><table><thead><tr><th>宫位</th><th>项目</th><th>当前盘</th><th>参考盘</th><th>结果</th></tr></thead><tbody>'+visible.map(r=>'<tr><td>'+(r.z===null?cycleLink(r):'<button type="button" data-house="'+r.z+'">'+r.place+'</button>')+'</td><td>'+r.label+'</td><td>'+escChart(r.a)+'</td><td>'+escChart(r.b)+'</td><td class="'+(r.status==='差异'?'diff':'')+'">'+r.status+'</td></tr>').join('')+'</tbody></table></div>':'<p>已核对的项目全部一致。</p>')
+ box.querySelectorAll('button[data-scope]').forEach(b=>b.onclick=()=>{$('compareScope').value=b.dataset.scope;$('showEqual').checked=true;renderCompare()})
+ box.querySelectorAll('button[data-year]').forEach(b=>b.onclick=()=>{
+ const y=+b.dataset.year
+ transit=timeSlice(c,years[y-1901][0].t+D/2,+b.dataset.layer)
+ selected=transit.target;switchChart('三合')
+ centerHouse()
+ })
+ box.querySelectorAll('button[data-house]').forEach(b=>b.onclick=()=>{
+ selected=+b.dataset.house;transit=null;switchChart('三合')
+ centerHouse()
+ })
+}
+const form=$('form')
+const compactScreen=window.matchMedia('(max-width:1319px)')
+const deskWide=window.matchMedia('(min-width:800px)')
+const deskPanel=$('advanced')
+function updateDeskSize(){
+ deskPanel.querySelector('summary').textContent=deskPanel.open?'岁运与交互看板':'展开岁运看板'
+ $('toggleDesk').textContent=deskPanel.open?'收起看板':'展开岁运看板'
+ $('toggleDesk').setAttribute('aria-expanded',String(deskPanel.open))
+ sizePlate()
+}
+$('toggleDesk').onclick=()=>{
+ deskPanel.open=!deskPanel.open
+ if(deskPanel.open&&!deskWide.matches)requestAnimationFrame(()=>deskPanel.scrollIntoView({block:'start'}))
+}
+deskWide.addEventListener('change',()=>{if(!deskPanel.hidden&&c)deskPanel.open=deskWide.matches})
+let chosenSize=''
+function sizePlate(){
+ const mode=chosenSize||((window.innerWidth<791||compactScreen.matches&&deskPanel.open)?'short':'full')
+ $('lite').dataset.size=mode
+ $('plateChoice').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.size)))
+}
+$('plateChoice').onclick=e=>{const btn=e.target.closest('button');if(btn){chosenSize=btn.dataset.size;sizePlate()}}
+compactScreen.addEventListener('change',sizePlate)
+sizePlate()
+function setZiRule(early){
+ form.elements.ziRule.value=early?'23':'0'
+ $('ziDisplay').textContent=early?'23 点换日':'零点换日'
+ $('ziNote').textContent=early?'　晚子时按次日排盘':'　晚子时按当日排盘'
+ $('changeZi').setAttribute('aria-pressed',String(early))
+ $('changeZi').title=early?'改为零点换日':'改为 23 点换日'
+}
+$('changeZi').onclick=()=>{
+ setZiRule(form.elements.ziRule.value!=='23')
+ if(mode.value==='pillars'){showPillarMode(true);return}
+ if(!$('result').hidden)form.requestSubmit()
+}
+setZiRule(false)
+function previewHour(){
+ const out=$('birthHour'),f=form.elements
+ out.textContent=''
+ if(!f.time.value)return
+ if(!+f.correction.value){
+ out.textContent='北京时间 · '+hourLabel(Date.parse('2000-01-01T'+f.time.value+'Z'))
+ }else{
+ if(!f.birth.value||!f.lon.value){out.textContent='请补全日期和经度以判定校时后的时段';return}
+ try{
+ const a=generate({birth:f.birth.value,time:f.time.value,sex:f.sex.value,correction:1,lon:f.lon.value})
+ out.textContent='北京时间 '+hourLabel(a.input)+' → 真太阳时约 '+timestamp(a.clock)+' · '+a.hourLabel
+ }catch(e){out.textContent=e.message}
+ }
+}
+const birth=form.elements.birth,mode=$('inputMode'),ly=$('ly'),lm=$('lm'),ld=$('ld')
+const option=(v,s)=>'<option value="'+v+'">'+s+'</option>'
+ly.innerHTML=range(199,i=>option(i+1901,(i+1901)+' '+gs(i+1897))).join('')
+const birthMoment=$('birthMoment')
+birthMoment.addEventListener('input',()=>{
+ const [day='',clock='']=birthMoment.value.split('T')
+ birth.value=day
+ form.elements.time.value=clock.slice(0,5)
+ refreshBirth(birthMoment)
+ previewHour()
+})
+const pillarQuery=$('pillarQuery'),pillarResults=$('pillarResults')
+function showPillarMode(active){
+ $('pillarLabel').hidden=pillarResults.hidden=pillarQuery.disabled=!active
+ birthMoment.disabled=active||mode.value==='lunar'
+ $('solarLabel').hidden=birthMoment.disabled
+ form.querySelector('button.primary').textContent=active?'反查生辰':'生成命盘'
+ if(active)pillarResults.textContent='输入节气四柱，如 甲辰 丙寅 甲子 甲子，再点击反查生辰。'
+}
+function findBirthWindows(){
+ const key=pillarQuery.value.replace(/[\s，,、]+/g,''),v=Object.fromEntries(new FormData(form))
+ $('err').textContent=''
+ try{
+  const matches=pillarWindows(key,v)
+  pillarResults.textContent=matches.length?'找到 '+matches.length+' 个北京时间段。选择后回填时段中点，请核实分钟再生成命盘。':'1902–2099 年内没有匹配时段，请核对四柱和换日规则。'
+  for(const [a,b] of matches){
+   const btn=document.createElement('button'),mid=a+Math.floor((b-a+60000)/120000)*60000
+   btn.type='button';btn.textContent=timestamp(a)+'–'+timestamp(b).slice(-5)
+   btn.onclick=()=>{
+    mode.value='solar';birth.value=iso(mid);form.elements.time.value=timestamp(mid).slice(-5)
+    refreshBirth(null);previewHour();$('err').textContent='';birthMoment.focus()
+   }
+   pillarResults.append(btn)
+  }
+ }catch(e){pillarResults.textContent=e.message}
+}
+function refreshBirth(source){
+ const four=mode.value==='pillars'
+ showPillarMode(four)
+ if(four){
+  $('lunarFields').hidden=true;form.elements.time.required=false;birth.disabled=true
+  $('birthHour').textContent=$('dates').textContent=''
+  if(source===mode&&birth.value&&form.elements.time.value){
+   try{pillarQuery.value=generate({...Object.fromEntries(new FormData(form)),birth:birth.value}).pillars.join(' ')}catch{}
+  }
+  return
+ }
+ const isL=mode.value==='lunar'
+ $('solarLabel').hidden=isL;birthMoment.disabled=isL;form.elements.time.required=isL;$('lunarFields').hidden=!isL
+ if(isL){
+ if(source===mode||source===ly){
+ const l=source===mode&&birth.value&&birth.validity.valid?lunar(Date.parse(birth.value)):null
+ if(source===mode)ly.value=l?.y||1992
+ const ms=years[+ly.value-1901]
+ lm.innerHTML=ms.map((m,i)=>option(i,m.name+' · '+m.len+'天')).join('')
+ lm.value=l?ms.findIndex(m=>m.t===l.t):0
+ ld.innerHTML=range(ms[+lm.value].len,i=>option(i+1,(i+1)+'日')).join('')
+ ld.value=l?.d||1
+ }else if(source===lm){
+ const d=+ld.value,len=years[+ly.value-1901][+lm.value].len
+ ld.innerHTML=range(len,i=>option(i+1,(i+1)+'日')).join('')
+ ld.value=Math.min(d,len)
+ }
+ birth.value=solarFrom(+ly.value,+lm.value,+ld.value);birth.disabled=true
+ }
+ birth.disabled=isL;birth.setCustomValidity('')
+ if(!isL&&source!==birthMoment){
+  const time=form.elements.time.value
+  birthMoment.value=birth.value&&time?birth.value+'T'+time:''
+ }
+ if(!birth.value||!birth.validity.valid){$('dates').textContent=birth.value?'转换后公历须在 1902–2099 年内':'';return}
+ const l=lunar(Date.parse(birth.value))
+ $('dates').textContent='公历 '+birth.value+'　⇄　农历 '+l.y+' 年 '+gs(l.y-4)+'年 '+l.name+l.d+'日（北京时间，校时前）'
+ $('dates').insertAdjacentHTML('beforeend',monthEvidence(l,Date.parse(birth.value)))
+}
+;[mode,ly,lm,ld,birth].forEach(el=>el.addEventListener('input',()=>refreshBirth(el)))
+
+function showEntryPage(){
+ $('result').hidden=true
+ $('intro').hidden=false
+ $('err').textContent=''
+ window.scrollTo(0,0)
+ form.elements.nickname.focus({preventScroll:true})
+}
+function showChartPage(){
+ $('chartNotice').textContent=$('err').textContent
+ if(location.hash!=='#chart'){
+  try{history.pushState({chart:true},'','#chart')}catch{}
+ }
+ window.scrollTo(0,0)
+ $('editBirth').focus({preventScroll:true})
+}
+$('editBirth').onclick=()=>{
+ if(history.state?.chart&&location.hash==='#chart')history.back()
+ else showEntryPage()
+}
+window.addEventListener('popstate',()=>{
+ if(location.hash==='#chart'&&c&&$('err').textContent===''){
+  $('result').hidden=false
+  $('intro').hidden=true
+  showChartPage()
+ }else showEntryPage()
+})
+if(location.hash==='#chart')try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+for(const [id,action] of [['saveChartCase','caseSave'],['exportChartCase','caseExport']]){
+ $(id).onclick=()=>{
+  $(action).click()
+  const msg=$('caseShelf').querySelector('[role=status],[aria-live=polite],#caseMsg,#caseFeedback')
+  $('chartNotice').textContent=msg?.textContent||''
+ }
+}
+function run(v){
+ $('reportFeedback').textContent=''
+ refreshBirth(null);previewHour()
+ c=generate(v);transit=null;selected=c.life;topic=0;level=1
+ $('banner').textContent=[v.nickname||'命主',v.sex,v.place,v.ziRule==='23'?'23 点换日':'零点换日',c.roll?'按次日 '+iso(c.chartDate)+' 排盘':'',v.birth+' '+v.time,'排盘 '+new Date(c.clock).toISOString().slice(0,16).replace('T',' '),'农历 '+gs(c.l.y-4)+'年'+c.l.name+c.l.d+'日 '+c.hourLabel].filter(Boolean).join('　')
+ $('err').textContent=c.near?'出生临近交节，请复核交节时刻。':''
+ $('intro').hidden=true;$('result').hidden=false
+ if(dispose){dispose();dispose=null}
+ $('dashboard').innerHTML=''
+ $('toggleDesk').hidden=c.start>2100
+ $('advanced').open=deskWide.matches&&c.start<=2100
+ updateDeskSize()
+ $('advanced').hidden=c.start>2100;$('toCharts').parentElement.hidden=c.start>2100
+ $('luck').textContent=c.start>2100?'岁运超出历表范围，已显示出生盘。':''
+ html('termInfo',jiePanel(c));drawZiComparison();html('gradeMatrix',gradeMatrix());showProof();natal();switchChart('三合')
+ if($('compareInput').value.trim())renderCompare()
+ showChartPage()
+ const refreshDesk=()=>{
+ updateDeskSize()
+ if(!$('advanced').open||!c)return
+ if(dispose){if(transit)dispose.sync(transit.t,transit.k);return}
+ $('dashboard').innerHTML=layout
+ try{dispose=dashboard(c,v)}catch(error){$('dashboard').textContent='岁运视图加载失败 · '+error.message}
+ }
+ deskPanel.ontoggle=refreshDesk
+ if(deskPanel.open)refreshDesk()
+}
+function switchChart(name){
+ view=name
+ const opts=['飞星','三合','四化']
+ tabs('views',opts,opts.indexOf(name),i=>switchChart(opts[i]))
+ tabs('moves',['−日','−时辰','＋时辰','＋日'],-1,i=>{
+ const next=c.input+[ -24,-2,2,24 ][i]*3600000
+ if(iso(next)<'1902-01-01'||iso(next)>'2099-12-31')return
+ mode.value='solar';birth.value=iso(next);form.elements.time.value=timestamp(next).slice(-5);refreshBirth(null);form.requestSubmit()
+ })
+ plate()
+}
+function checkExample(){
+ return []
+}
+
+$('compareStart').onclick=renderCompare
+$('showEqual').onchange=renderCompare
+$('compareScope').onchange=renderCompare
+$('compareInput').oninput=()=>{$('compareResult').replaceChildren()}
+$('compareFile').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ $('compareResult').replaceChildren()
+ try{
+ const raw=await f.text()
+ if($('compareFile').files[0]!==f)return
+ $('compareInput').value=raw
+ renderCompare()
+ }catch(err){$('compareResult').textContent='文件读取失败，请粘贴 UTF-8 文本。'}
+}
+$('compareClear').onclick=()=>{$('compareInput').value='';$('compareFile').value='';$('compareResult').replaceChildren()}
+$('toCharts').onclick=()=>{
+ const panel=$('advanced')
+ if(panel.hidden)return
+ if(!panel.open)panel.open=true
+ if(dispose?.sync&&transit)dispose.sync(transit.t,transit.k)
+ panel.scrollTop=0
+ panel.scrollIntoView({block:deskWide.matches?'nearest':'start'})
+}
+$('backToPlate').onclick=()=>{
+ if(!dispose?.read)return
+ const {t,k}=dispose.read()
+ transit=timeSlice(c,t,k)
+ selected=transit.target
+ switchChart(view)
+ $('lite').scrollIntoView({block:'start'})
+}
+const caseKey='ysqx.saved.v1'
+function cleanCase(value){
+ if(!value||value.version!==1||!value.profile)throw Error('请选择本页导出的命例 JSON 文件。')
+ const p=value.profile
+ const v={}
+ for(const [key,max] of Object.entries({nickname:20,sex:1,birth:10,time:5,place:40,correction:1,lon:24,ziRule:2})){
+ const val=p[key]??''
+ if(typeof val!=='string'||val.length>max||/[\r\n]/.test(val))throw Error('命例字段格式有误。')
+ v[key]=val
+ }
+ if(!['男','女'].includes(v.sex)||!['0','1'].includes(v.correction)||!['0','23'].includes(v.ziRule)||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v.time)||!/^\d{4}-\d\d-\d\d$/.test(v.birth))throw Error('请核对出生资料和换日规则。')
+ if(v.lon!==''&&(!/^\d+(\.\d+)?$/.test(v.lon)||+v.lon<73||+v.lon>136))throw Error('经度须在 73 到 136 之间。')
+ const chart=generate(v)
+ let when=null
+ if(value.when){
+ const {t,k}=value.when
+ if(!Number.isSafeInteger(t)||!Number.isInteger(k)||k<0||k>4)throw Error('查盘时段格式错误。')
+ const y=lunar(t).y
+ if(y<chart.start||y>chart.end)throw Error('查询日期超出排盘范围。')
+ when={t,k}
+ }
+ return {version:1,profile:v,calendar:value.calendar==='lunar'?'lunar':'solar',when,house:Number.isInteger(value.house)&&value.house>=0&&value.house<12?value.house:chart.life,style:['飞星','三合','四化'].includes(value.style)?value.style:'三合'}
+}
+function activeCase(){
+ if(!c||$('result').hidden)throw Error('请先根据出生资料生成命盘。')
+ return cleanCase({version:1,profile:c.profile,calendar:mode.value,when:transit?{t:transit.t,k:transit.k}:null,house:selected,style:view})
+}
+function loadCase(data){
+ const entry=cleanCase(data)
+ mode.value='solar';birth.disabled=false
+ for(const [key,val] of Object.entries(entry.profile))form.elements[key].value=val
+ setZiRule(entry.profile.ziRule==='23')
+ mode.value=entry.calendar
+ refreshBirth(mode)
+ run(entry.profile)
+ transit=entry.when?timeSlice(c,entry.when.t,entry.when.k):null
+ selected=entry.house
+ switchChart(entry.style)
+ window.scrollTo(0,0)
+}
+function caseFile(entry){
+ const chart=generate(entry.profile)
+ const summary={排盘时间:timestamp(chart.clock),农历:chart.l.y+'年'+chart.l.name+chart.l.d+'日'+chart.hourLabel,四柱:chart.pillars,命宫:Z[chart.life],身宫:Z[chart.body],生年四化:H[chart.yg].map((star,k)=>star+'化'+'禄权科忌'[k]),十二宫:detailsFor(chart).map((r,z)=>({宫名:P[mod(z-chart.life)],干支:gs(chart.pg(z),z),星曜:r.stars,大限:r.age+'–'+(r.age+9)}))}
+ return JSON.stringify({...entry,summary},null,2)
+}
+function mergeProfiles(saved,incoming){
+ if(!Array.isArray(incoming)||!incoming.length)throw Error('备份中没有可恢复的命例。')
+ const seen=new Set(saved.map(x=>JSON.stringify(cleanCase(x))))
+ const added=[]
+ for(const [i,row] of incoming.entries()){
+ let entry
+ try{entry=cleanCase(row)}catch(e){throw Error('第 '+(i+1)+' 份命例无法读取。'+e.message)}
+ const key=JSON.stringify(entry)
+ if(!seen.has(key)){seen.add(key);added.push(entry)}
+ }
+ return {added,duplicate:incoming.length-added.length}
+}
+function profileBackup(items){
+ if(!items.length)throw Error('尚未保存命例，请先保存当前命例。')
+ return JSON.stringify({format:'ziwei-profiles',version:1,records:items.map(cleanCase)},null,2)
+}
+function backupPlan(raw){
+ const data=JSON.parse(raw)
+ if(data?.format==='ziwei-profiles'&&data.version===1&&Array.isArray(data.records))return data.records
+ if(data?.version===1&&data.profile)return [data]
+ throw Error('请导入本页导出的命例或备份文件。')
+}
+function saveJsonFile(raw,name){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
+ a.download=name
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+let pendingCases=null
+function hideRestore(){
+ pendingCases=null
+ $('restorePreview').hidden=true
+ $('restoreSummary').textContent=''
+ $('restoreList').replaceChildren()
+}
+function previewRestore(records){
+ const {added,duplicate}=mergeProfiles(readCases(),records)
+ const list=$('restoreList')
+ list.replaceChildren()
+ for(const row of added){
+ const li=document.createElement('li'),p=row.profile
+ li.textContent=(p.nickname||'命主')+' · '+p.sex+' · '+p.birth+' '+p.time+' · '+(p.ziRule==='23'?'23 点换日':'零点换日')+(row.when?' · '+levels[row.when.k]+' '+timestamp(row.when.t):'')
+ list.append(li)
+ }
+ pendingCases=records
+ $('restoreSummary').textContent='共 '+records.length+' 份，新增 '+added.length+' 份，跳过重复 '+duplicate+' 份。'
+ $('restoreCommit').disabled=!added.length
+ $('restorePreview').hidden=false
+ caseStatus('核对后点击合并。现有命例和当前排盘会保留。')
+}
+$('backupAll').onclick=()=>caseAction(()=>{
+ const items=readCases()
+ saveJsonFile(profileBackup(items),'ziwei-profiles-'+iso(Date.now()+8*3600000)+'.json')
+ caseStatus('已生成 '+items.length+' 份已保存命例的备份。')
+})
+$('restoreOpen').onclick=()=>$('restoreFile').click()
+$('restoreFile').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ hideRestore()
+ try{
+ const raw=await file.text()
+ if(e.target.files[0]!==file)return
+ previewRestore(backupPlan(raw))
+ }catch(err){caseStatus(err instanceof SyntaxError?'JSON 文件不完整或格式有误。':err.message,true)}
+ finally{if(e.target.files[0]===file)e.target.value=''}
+}
+$('restoreCancel').onclick=()=>{hideRestore();caseStatus('已取消恢复。')}
+$('restoreCommit').onclick=()=>caseAction(()=>{
+ if(!pendingCases)return
+ const saved=readCases(),{added,duplicate}=mergeProfiles(saved,pendingCases)
+ if(added.length!==$('restoreList').children.length){previewRestore(pendingCases);caseStatus('本机命例已变化，请重新核对。');return}
+ if(added.length)localStorage.setItem(caseKey,JSON.stringify([...added,...saved]))
+ hideRestore();renderCases()
+ caseStatus('已合并 '+added.length+' 份，跳过重复 '+duplicate+' 份。')
+})
+function readCases(){
+ const data=JSON.parse(localStorage.getItem(caseKey)||'[]')
+ if(!Array.isArray(data))throw Error('本地命例格式异常，未写入。')
+ return data.map(cleanCase)
+}
+function caseStatus(s,bad=false){
+ $('caseStatus').textContent=s
+ $('caseStatus').style.color=bad?'#a03325':'#17564a'
+}
+function caseAction(fn){
+ try{fn()}catch(e){caseStatus(e.name==='SecurityError'||e.name==='QuotaExceededError'?'浏览器无法保存命例，请使用导出功能。':e.message,true)}
+}
+function renderCases(){
+ const items=readCases(),list=$('caseList')
+ $('caseCount').textContent=items.length+' 份'
+ list.replaceChildren()
+ if(!items.length){list.textContent='尚未保存命例。生成命盘后可以在这里保存。';return}
+ items.forEach(entry=>{
+ const p=entry.profile,el=document.createElement('div')
+ const info=document.createElement('span')
+ info.textContent=(p.nickname||'命主')+' · '+p.sex+' · '+p.birth+' '+p.time+'　'+(p.correction==='1'?'真太阳时 '+p.lon+'°':'北京时间')+' · '+(p.ziRule==='23'?'23 点':'零点')+'换日'+(entry.when?' · '+levels[entry.when.k]+' '+timestamp(entry.when.t):'')
+ el.append(info)
+ for(const label of ['载入','删除']){
+ const btn=document.createElement('button');btn.type='button';btn.textContent=label
+ btn.onclick=()=>caseAction(()=>{
+ if(label==='载入'){loadCase(entry);caseStatus('已载入命例。');return}
+ if(!confirm('删除本机保存的这份命例？\n'+info.textContent))return
+ const latest=readCases(),idx=latest.findIndex(a=>JSON.stringify(a)===JSON.stringify(entry))
+ if(idx>=0){latest.splice(idx,1);localStorage.setItem(caseKey,JSON.stringify(latest))}
+ renderCases();caseStatus('已从本机删除。')
+ })
+ el.append(btn)
+ }
+ list.append(el)
+ })
+}
+$('caseSave').onclick=()=>caseAction(()=>{
+ const item=activeCase(),items=readCases()
+ if(items.some(a=>JSON.stringify(a)===JSON.stringify(item))){caseStatus('相同命例和查看位置已保存。');return}
+ items.unshift(item);localStorage.setItem(caseKey,JSON.stringify(items))
+ renderCases();caseStatus('已保存到当前浏览器。')
+})
+$('caseExport').onclick=()=>caseAction(()=>{
+ const item=activeCase()
+ saveJsonFile(caseFile(item),'ziwei-profile-'+item.profile.birth+'-'+item.profile.time.replace(':','')+'.json')
+ caseStatus('已生成含出生资料和十二宫的 JSON 文件。')
+})
+$('caseImport').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ try{
+ if(f.size>1024*1024)throw Error('命例文件请小于 1 MB。')
+ const data=JSON.parse(await f.text())
+ if(data?.format==='ziwei-profiles'){hideRestore();previewRestore(backupPlan(JSON.stringify(data)));return}
+ loadCase(data)
+ caseStatus('已导入并重排，点击保存可加入本机命例。')
+ }catch(err){caseStatus(err instanceof SyntaxError?'文件不是有效的 JSON。':err.message,true)}
+ e.target.value=''
+}
+$('caseOpen').onclick=()=>$('caseImport').click()
+$('caseShelf').ontoggle=()=>{if($('caseShelf').open)caseAction(renderCases)}
+window.addEventListener('storage',e=>{if(e.key===caseKey&&$('caseShelf').open)caseAction(renderCases)})
+function buildProfileReport(x,includeYears,hideIdentity,current){
+ const p=x.profile,rows=detailsFor(x),e=escChart
+ const title=hideIdentity?'紫微命盘':(p.nickname||'命主')+' · 紫微命盘'
+ const name=i=>P[mod(i-x.life)]
+ const bureau=['','','水二','木三','金四','土五','火六'][x.bureau]+'局'
+ const transformations=g=>G[g]+'干 → '+H[g].map((s,i)=>{
+ const z=x.at[s]
+ return s+'化'+'禄权科忌'[i]+'入'+name(z)+(z===x.life?'':'宫')+'（'+gs(x.pg(z),z)+'）'
+ }).join('　')
+ function table(headers,data){
+ return '<div class="scroll"><table><thead><tr>'+headers.map(k=>'<th>'+e(k)+'</th>').join('')+'</tr></thead><tbody>'+data.map(r=>'<tr>'+r.map(v=>'<td>'+e(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ }
+ const item=(label,value)=>'<div><small>'+label+'</small><strong>'+e(value)+'</strong></div>'
+ const header='<header><small>紫微斗数　/　出生盘</small><h1>'+e(title)+'</h1><p>'+e([p.sex,bureau,'命宫 '+Z[x.life],'身宫 '+Z[x.body],hideIdentity?'':p.place].filter(Boolean).join('　'))+'</p></header>'
+ const info='<div class="facts">'+item('北京时间',timestamp(x.input))+item(+p.correction?'真太阳时（约）':'排盘时间',timestamp(x.clock))+item('排盘农历',gs(x.l.y-4)+'年 '+x.l.name+x.l.d+'日 '+x.hourLabel)+item('节气四柱',x.pillars.join(' '))+item('换日规则',(p.ziRule==='23'?'23 点':'零点')+'换日'+(x.roll?' · 按次日排盘':''))+item('紫微大限',x.bureau+' 虚岁起 · '+(x.dir===1?'顺行':'逆行'))+'</div>'
+ const marks=(s,z)=>{
+ const grade=grades[z][s]||''
+ const shifts=[x.yg,x.pg(z),x.pg(mod(z+6))].map((g,n)=>{
+ const idx=H[g].indexOf(s)
+ return idx<0?'':['生年','↓','↑'][n]+'禄权科忌'[idx]
+ }).filter(Boolean)
+ return s+([grade,...shifts].filter(Boolean).length?'〔'+[grade,...shifts].filter(Boolean).join('·')+'〕':'')
+ }
+ const houses=range(12,j=>{
+ const z=mod(x.life+j),r=rows[z],main=Object.keys(x.at).slice(0,14)
+ return [name(z)+(z===x.body?' · 身':''),gs(x.pg(z),z),r.stars.filter(s=>main.includes(s)).map(s=>marks(s,z)).join('、')||'空宫',r.stars.filter(s=>!main.includes(s)).map(s=>marks(s,z)).join('、'),r.age+'–'+(r.age+9)]
+ })
+ const periods=range(12,i=>{
+ const yr=x.start+i*10,d=phase(x,yr)
+ return [yr+'–'+(yr+9),d.a+'–'+(d.a+9),name(d.p)+' '+d.limit,transformations(x.pg(d.p))]
+ })
+ const luck=x.luck.slice(0,12).map((r,j)=>[iso(r.t),r.name,iso(x.luck[j+1].t)])
+ let selection=''
+ if(current){
+ const u=timeSlice(x,current.t,current.k)
+ selection='<h2>当前查盘位置</h2><p>'+timestamp(u.t)+' 北京时间　'+u.a+' 虚岁　小限在'+name(u.minor)+'</p>'+table(['层级','干支','命宫落位','四化'],levels.slice(0,u.k+1).map((v,k)=>[v,u.pillars[k],name(u.pos[k])+' · '+Z[u.pos[k]],transformations(G.indexOf(u.pillars[k][0]))]))
+ }
+ let annual=''
+ if(includeYears)for(let i=0;i<12;i++){
+ const y=x.start+i*10
+ annual+='<section class="years"><h2>第 '+(i+1)+' 大限　'+y+'–'+(y+9)+' 年</h2>'+table(['年份','虚岁','流年','命宫','小限','流年四化'],range(10,j=>{
+ const t=y+j,d=phase(x,t)
+ return [t,d.a,d.annual,name(d.yearPalace)+' '+Z[d.yearPalace],name(d.minor),transformations(mod(t-4,10))]
+ }))+'</section>'
+ }
+ const css='*{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:24px;color:#213730;font:14px/1.55 "Microsoft YaHei",sans-serif}header{border-bottom:2px solid #1a6356;padding-bottom:9px}h1{font-size:25px;margin:5px 0;overflow-wrap:anywhere}h2{font-size:18px;color:#145748;margin:20px 0 8px;break-after:avoid}p{margin:6px 0}small{display:block;color:#55726a}button{float:right;border:none;padding:10px 15px;background:#155d51;color:white;border-radius:6px;cursor:pointer}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:14px 0}.facts div{background:#eff6f3;padding:9px;border-radius:5px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #d3e0dc}th{background:#e0eee8;color:#155346}td:first-child,td:last-child{white-space:nowrap}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f7faf9}.years{break-inside:avoid}.years:nth-child(odd){break-before:page}.note{font-size:12px;color:#48615a;margin:12px 0}footer{border-top:1px solid #ccdcd6;margin-top:16px;padding-top:8px;color:#48615a}@page{size:A4 portrait;margin:13mm 12mm 15mm;@bottom-left{content:"紫微命盘";font:9pt sans-serif;color:#54706b}@bottom-right{content:counter(page) " / " counter(pages);font:9pt sans-serif;color:#54706b}}@media print{button{display:none}body{padding:0;font-size:10pt;print-color-adjust:exact}.facts{grid-template-columns:repeat(3,1fr)}.scroll{overflow:visible}table{min-width:0;font-size:8.5pt}th,td{padding:4px}td:last-child{white-space:normal}.page{break-before:page}thead{display:table-header-group}.years h2{margin:0 0 2.5mm;padding:2.5mm;background:#e6f2ed;border-left:3px solid #1a6356}.years{padding-top:4mm}.years table{font-size:9pt}.years th,.years td{padding:1.42mm 1mm}.years td:last-child{white-space:nowrap}.page th,.page td{padding:1.18mm 1mm}footer{font-size:8pt}h2{margin:4mm 0 2mm}body>div.scroll:first-of-type td{padding:4px}body>div.scroll td:first-child{min-width:16mm}body>div.scroll td:nth-child(2){min-width:12mm}body>div.scroll td:nth-child(3){min-width:34mm}body>div.scroll td:last-child{min-width:21mm}}'
+ return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+e(title)+'</title><style>'+css+'</style></head><body><button onclick="window.print()">打印 / 另存 PDF</button>'+header+info+'<p><b>生年四化　</b>'+transformations(x.yg)+'</p><h2>本命十二宫</h2>'+table(['宫位','干支','主星','辅星及小星','大限虚岁'],houses)+'<p class="note">↓ 离心自化　↑ 向心自化。未列庙旺的星曜表示当前表中没有标注。</p><section class="page"><h2>紫微大限</h2>'+table(['农历年份','虚岁','大限命宫','大限四化'],periods)+'<h2>八字大运 · '+(x.bd>0?'顺排':'逆排')+'</h2>'+table(['交运日期（约）','大运','下次交运（约）'],luck)+'<p class="note">八字按立春和十二节分年、月，交运日期为估算。紫微按农历正月初一换年，闰月沿用同名月。</p></section>'+(selection?'<section class="page">'+selection+'</section>':'')+'<main>'+annual+'</main><footer>本报告按保存时的排盘规则生成。'+(includeYears?'流年按农历年份列示，2100 年以后的干支与四化按周期推排。':'')+'仅供传统文化研究与娱乐参考。</footer></body></html>'
+}
+function makeChartPicture(x,chosen,period,privateMode){
+ const canvas=document.createElement('canvas')
+ canvas.width=2400;canvas.height=2640
+ const ctx=canvas.getContext('2d')
+ ctx.scale(2,2)
+ const ink='#203731',green='#155e51',muted='#516963',red='#b32934',purple='#83259b'
+ const huacolors=['#087450','#822599','#215cab','#c52f2f']
+ function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+ function label(text,x,y,size,color=ink,bold=false,align='left',max=1140){
+ ctx.font=(bold?'600 ':'400 ')+size+'px "Microsoft YaHei","PingFang SC",sans-serif'
+ ctx.fillStyle=color;ctx.textBaseline='middle';ctx.textAlign=align
+ ctx.fillText(String(text),x,y,max)
+ }
+ const house=z=>P[mod(z-x.life)]
+ const profile=x.profile,rows=detailsFor(x)
+ const transformation=g=>H[g].map((s,j)=>s+'化'+'禄权科忌'[j]+' · '+house(x.at[s])).join('    ')
+ const main=Object.keys(x.at).slice(0,14)
+ const cycle=period?timeSlice(x,period.t,period.k):null
+ rect(0,0,1200,1320,'#f3f7f5')
+ rect(0,0,1200,94,green)
+ label('紫微斗数  ·  '+(cycle?levels[cycle.k]+'叠盘':'本命盘'),32,34,29,'white',true)
+ label(privateMode?'命宫 '+Z[x.life]+'    身宫 '+Z[x.body]:[profile.nickname,profile.place].filter(Boolean).join('  ')||'命主',32,71,17,'#e1f1eb',false,'left',580)
+ label(cycle?timestamp(cycle.t)+'  北京时间':'出生  '+timestamp(x.input),1168,34,20,'white',true,'right')
+ label(cycle?cycle.a+' 虚岁  ·  '+levels[cycle.k]+'命宫在'+Z[cycle.target]:'农历 '+gs(x.l.y-4)+'年 '+x.l.name+x.l.d+'日 '+x.hourLabel,1168,69,17,'#e1f1eb',false,'right')
+ const originX=28,originY=112,w=286,h=262
+ const map=[5,6,7,8,4,null,null,9,3,null,null,10,2,1,0,11]
+ rect(originX-1,originY-1,4*w+2,4*h+2,'#b6c8c1')
+ map.forEach((z,index)=>{
+ if(z===null)return
+ const left=originX+index%4*w,top=originY+Math.floor(index/4)*h
+ const r=rows[z],delta=mod(z-chosen)
+ const mode=delta===0?1:delta===6?2:delta===4||delta===8?3:0
+ rect(left,top,w-1,h-1,['#fff','#e3f5ed','#fff1dc','#eaf3ff'][mode])
+ if(mode)rect(left,top,w-1,4,['',green,'#bd7425','#4375a8'][mode])
+ label(house(z)+(z===x.life?'':'宫'),left+10,top+24,21,green,true)
+ label([z===x.body?'身宫':'',mode?['','本宫','对宫','三合'][mode]:'',cycle?levels[cycle.k]+houseLabel(z,cycle.target):''].filter(Boolean).join(' · '),left+88,top+24,14,muted,false,'left',134)
+ label(gs(x.pg(z),z),left+w-12,top+24,18,ink,true,'right')
+ const pitch=Math.min(31,(w-16)/r.stars.length)
+ r.stars.forEach((s,i)=>{
+ const cx=left+9+pitch*(i+.5)
+ const color=main.includes(s)?red:!(s in x.at)?'#215e9a':/地空|地劫|擎羊|陀罗|火星|铃星/.test(s)?ink:purple
+ for(let k=0;k<2;k++)label(s[k],cx,top+56+k*23,Math.min(21,pitch-1),color,true,'center',pitch)
+ label(grades[z][s]||'',cx,top+101,14,muted,false,'center',pitch)
+ const shifts=[x.yg,x.pg(z),x.pg(mod(z+6))]
+ let row=0
+ for(const [n,g] of shifts.entries()){
+ const k=H[g].indexOf(s)
+ if(k<0)continue
+ const y=top+122+row++*18
+ if(!n)rect(cx-9,y-9,18,18,huacolors[k])
+ label(['','↓','↑'][n]+'禄权科忌'[k],cx,y,n?13:14,n?huacolors[k]:'white',true,'center',pitch)
+ }
+ })
+ label('流年  '+r.year,left+11,top+175,15,muted)
+ label('小限  '+r.minor,left+11,top+196,15,muted)
+ label(r.cycle,left+w-11,top+185,16,green,true,'right')
+ rect(left+10,top+210,w-21,1,'#d8e3df')
+ label(r.age+'–'+(r.age+9)+' 虚岁',left+11,top+235,17,ink,true)
+ label([r.doctor,r.general,r.annual].join(' · '),left+w-11,top+235,14,muted,false,'right',151)
+ })
+ function houseLabel(z,ref){return P[mod(z-ref)]}
+ rect(originX+w,originY+h,2*w-1,2*h-1,'#fbfdfb')
+ const y0=originY+h
+ const center=(s,offset,size=18,color=ink,bold=false)=>label(s,600,y0+offset,size,color,bold,'center',526)
+ center('阳阴'[x.yg%2]+profile.sex+'   ·   '+['','','水二','木三','金四','土五','火六'][x.bureau]+'局   ·   '+(x.dir===1?'顺行':'逆行'),42,26,green,true)
+ center('钟表时间   '+timestamp(x.input),84)
+ center((+profile.correction?'真太阳时约   ':'排盘时间   ')+timestamp(x.clock),115)
+ center(gs(x.l.y-4)+'年 '+x.l.name+x.l.d+'日 '+x.hourLabel+'   ·   '+(profile.ziRule==='23'?'23 点换日':'零点换日'),146)
+ center('命宫 '+Z[x.life]+'     身宫 '+Z[x.body]+'     子年斗君 '+Z[x.duo],178)
+ rect(351,y0+201,498,1,'#d0dfd9')
+ center('节气四柱',227,16,muted)
+ center(x.pillars.join('　'),264,29,green,true)
+ center('生年四化',313,16,muted)
+ center(transformation(x.yg),345,17,ink,true)
+ const o=cycle?cycle.g:x.pg(chosen)
+ center(cycle?levels[cycle.k]+'四化 · '+cycle.pillars[cycle.k]:house(chosen)+' · '+G[o]+'干飞化',392,16,muted)
+ center(transformation(o),423,17,ink,true)
+ center('本宫 '+house(chosen)+'   /   三合 '+house(chosen+4)+'、'+house(chosen+8)+'   /   对宫 '+house(chosen+6),478,18,green,true)
+ label('大限与八字大运',30,1196,19,green,true)
+ label('色块为生年四化     ↓ 离心自化     ↑ 向心自化',1168,1196,16,muted,false,'right')
+ rect(28,1216,1144,1,'#c3d6ce')
+ label('紫微首限  '+x.start+'–'+(x.start+9)+' 年  ·  '+x.bureau+' 虚岁起',30,1244,17)
+ label('八字首运约 '+iso(x.luck[0].t)+' 起',1168,1244,17,muted,false,'right')
+ label(x.luck.slice(0,8).map(r=>iso(r.t).slice(0,4)+' '+r.name).join('     '),30,1283,19,green,true)
+ return canvas
+}
+$('saveChartImage').onclick=()=>{
+ if(!c||$('result').hidden)return
+ const canvas=makeChartPicture(c,selected,transit,$('reportPrivate').checked)
+ const preview=$('imageView')
+ preview.replaceChildren(canvas)
+ $('imageDialog').showModal()
+}
+$('closeChartImage').onclick=()=>$('imageDialog').close()
+$('imageDialog').onclose=()=>{$('imageView').replaceChildren()}
+$('downloadChartImage').onclick=()=>{
+ const canvas=$('imageView').querySelector('canvas')
+ if(!canvas)return
+ canvas.toBlob(blob=>{
+ if(!blob){$('imageError').textContent='图片生成失败，请重试。';return}
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob)
+ link.download='ziwei-chart.png'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+ },'image/png')
+}
+function exportReport(){
+ if(!c||$('result').hidden)return
+ const content=buildProfileReport(c,$('reportYears').checked,$('reportPrivate').checked,transit)
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([content],{type:'text/html;charset=utf-8'}))
+ a.download='ziwei-report-'+($('reportPrivate').checked?'chart':c.profile.birth)+'.html'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ $('reportFeedback').textContent='已生成独立网页报告，打开文件可打印或另存 PDF。'
+}
+$('reportPreview').onclick=()=>{
+ if(!c||$('result').hidden)return
+ const frame=$('reportFrame'),print=$('reportPrint')
+ print.disabled=true
+ frame.onload=()=>{print.disabled=false}
+ frame.srcdoc=buildProfileReport(c,$('reportYears').checked,$('reportPrivate').checked,transit).replace('<button onclick="window.print()">打印 / 另存 PDF</button>','')
+ $('reportDialog').showModal()
+}
+$('reportClose').onclick=()=>$('reportDialog').close()
+$('reportDialog').onclose=()=>{$('reportFrame').removeAttribute('srcdoc')}
+$('reportPrint').onclick=()=>$('reportFrame').contentWindow.print()
+$('reportSave').onclick=exportReport
+$('printChart').onclick=()=>window.print()
+form.onsubmit=e=>{e.preventDefault();if(mode.value==='pillars'){findBirthWindows();return}try{run({...Object.fromEntries(new FormData(form)),birth:birth.value})}catch(e){$('err').textContent=e.message;$('result').hidden=true}}
+form.oninput=()=>{if(mode.value==='pillars'){showPillarMode(true);$('result').hidden=true;$('err').textContent='';return}previewHour();$('result').hidden=true;$('err').textContent='资料已修改，请重新生成。'}
+form.onreset=()=>{mode.value='solar';showPillarMode(false);birthMoment.disabled=false;form.elements.time.required=false;$('solarLabel').hidden=false;$('lunarFields').hidden=true;birth.disabled=false;$('compareClear').click();setZiRule(false);$('birthHour').textContent='';mode.value="solar";birth.disabled=false;birth.required=false;$("lunarFields").hidden=true;$("solarLabel").hidden=false;$("dates").textContent="";$('err').textContent='';$('result').hidden=true;$('intro').hidden=false;c=null}
+$('sample').onclick=()=>{
+ const now=new Date(Date.now()+8*3600000).toISOString()
+ form.reset()
+ mode.value='solar'
+ birth.value=now.slice(0,10)
+ form.elements.time.value=now.slice(11,16)
+ form.elements.nickname.value='示例'
+ form.elements.correction.value='0'
+ refreshBirth(null)
+ form.requestSubmit()
+}
+
+
+function dashboard(chart,profile){
+const r=document.getElementById('ziwucycle'),q=s=>r.querySelector(s),arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),split=s=>s.split(' ')
+
+const gan=G,zhi=Z,palace=P,firstYear=chart.start,span=chart.end-firstYear+1,age0=chart.bureau,limit=i=>mod(i*chart.dir),pos=i=>mod(chart.life+i)
+const gz=arr(12,i=>gs(chart.pg(pos(i)),pos(i))),hua=H.map(row=>row.map(name=>[name,mod(chart.at[name]-chart.life)]))
+const birthPillars=chart.pillars
+const mark=(name,i)=>{const symbol=g=>['禄','权','科','忌'][H[g].indexOf(name)]||''
+const a=symbol(chart.yg),b=symbol(chart.pg(pos(i))),d=symbol(chart.pg(pos(i+6)))
+return name+a+(b?'↓'+b:'')+(d?'↑'+d:'')}
+const main=arr(12,i=>chart.stars[pos(i)].filter(x=>!['文昌','文曲','左辅','右弼','天魁','天钺','地空','地劫','火星','铃星','天马','禄存','擎羊','陀罗'].includes(x)).map(x=>mark(x,i)).join(' · ')||'空宫')
+const help=arr(12,i=>chart.stars[pos(i)].filter(s=>['天魁','天钺','地空','地劫','火星','铃星','天马','禄存','擎羊','陀罗'].includes(s)))
+const sub=arr(12,i=>chart.stars[pos(i)].filter(x=>['文昌','文曲','左辅','右弼'].includes(x)).map(x=>mark(x,i)).concat(help[i]).join(' '))
+const gods=arr(10,i=>{let g=gan.indexOf(birthPillars[2][0]);return split('比肩 劫财 食神 伤官 偏财 正财 七杀 正官 偏印 正印')[2*mod(Math.floor(i/2)-Math.floor(g/2),5)+(i%2===g%2?0:1)]})
+const labels=split('大限 流年 流月 流日 流时'),monthNames=split('正 二 三 四 五 六 七 八 九 十 十一 腊'),day=86400000
+const months=y=>years[y-1901]
+let state=[],rows=[]
+
+const topics=split('综合 事业 财富 感情 人际 身心'),targets=[[0,4,8,6],[4,0,6],[8,3,2],[10,2,6],[5,11,6],[7,2,0]]
+const actions=['兼顾工作安排、收支与外部变化','确认项目权限与交付期限','核对预算、合同与回款安排','与伴侣讨论共同安排','提前明确分工与责任','安排休息，留意生活节奏']
+
+const luck=chart.luck.map(x=>x.name)
+const star=arr(12,i=>65+help[i].reduce((n,a)=>n+(['禄存','天魁','天钺'].includes(a)?4:['天马'].includes(a)?0:-3),0)+hua[chart.yg].reduce((n,[_,p],j)=>n+(p===i?[10,6,4,-10][j]:0),0))
+const self=arr(12,i=>[i,mod(i+6)].reduce((n,z)=>n+hua[chart.pg(pos(z))].reduce((a,[_,p],j)=>a+(p===i?[5,3,2,-5][j]:0),0),0))
+const elements='水木火土金',elem=c=>'木木火火土土金金水水水土木木土火火土金金土水'[(gan+zhi).indexOf(c)]
+
+const counts=arr(5,i=>[...birthPillars.join('')].filter(v=>elem(v)===elements[i]).length),dayIndex=elements.indexOf(elem(birthPillars[2][0])),boost=mod(dayIndex-1,5)
+const strong=counts[dayIndex]+counts[boost]+([dayIndex,boost].includes(elements.indexOf(elem(birthPillars[1][1])))?1:0)>=5
+const prefs=arr(5,i=>(strong?[-10,14,9,6,-6]:[14,-6,-9,-10,12])[mod(i-dayIndex,5)])
+const value=c=>prefs[elements.indexOf(elem(c))]
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length
+const weights=[20,20,15,15,15,10,5],factors=split('五行喜忌 运支冲合 本命星情 大限四化 周期四化 三方四正 自化叠化')
+let topic=0,active=1,layer=0
+const turn=chart.luck.map(x=>Math.floor(x.t/day)*day),periods=(t,u)=>[null,...luck].map((name,i)=>({name,ratio:Math.max(0,Math.min(u,turn[i]??u)-Math.max(t,turn[i-1]??t))/(u-t)})).filter(x=>x.ratio>0)
+function evaluate(o){
+ const focus=targets[topic],target=focus[0],rel=p=>p===target?1:focus.includes(p)?.5:0
+ const fly=g=>hua[g].reduce((sum,[s,p],i)=>sum+rel(p)*[28,18,14,-32][i],0)
+ const cycles=o.chain.slice(1),ds=o.chain[0],mix=fn=>o.runs.reduce((sum,l)=>sum+(l.name?fn(l.name):0)*l.ratio,0)
+ const pair=s=>(value(s[0])+value(s[1]))/2
+ const clash=s=>birthPillars.map(v=>v[1]).reduce((n,z)=>n+(Math.abs(zhi.indexOf(s[1])-zhi.indexOf(z))===6?-9:(zhi.indexOf(s[1])+zhi.indexOf(z))%12===1?5:0),0)
+ const moved=(target+o.p)%12
+ const terms=[o.level?pair(o.pillar)*.65+mix(pair)*.35:mix(pair),mix(s=>value(s[1])+clash(s))+(o.level?clash(o.pillar):0),mean(focus.map(p=>star[p]))-65,fly(ds),cycles.length?mean(cycles.map(fly)):fly(chart.yg),mean([4,6,8].map(d=>star[(moved+d)%12]))-65,self[target]+fly(chart.yg)*.25+o.chain.slice(1).reduce((s,g,i)=>s+([chart.yg,...o.chain.slice(0,i+1)].includes(g)?fly(g)*.35:0),0)]
+ o.delta=terms.map((x,i)=>Math.min(35,Math.max(-65,x))*weights[i]/100)
+ o.v=Math.round(65+o.delta.reduce((x,y)=>x+y,0))
+ o.moved=moved
+ return o
+}
+function build(state,rows){
+ const [a,b,c,d]=state,year=firstYear+a*10+b
+ const init=(name,tick,p,pillar,t,u,parent)=>evaluate({name,tick,p,pillar,t,u,g:gan.indexOf(pillar[0]),chain:[...(parent?.chain||[]),gan.indexOf(pillar[0])],level:parent?.chain.length||0,runs:periods(t,u)})
+ const first=y=>months(y)[0].t
+ const end=y=>{let last=months(y).at(-1);return last.t+last.len*day}
+
+ rows[0]=arr(Math.ceil(span/10),i=>init((age0+i*10)+'–'+Math.min(age0+9+i*10,age0+span-1)+'虚岁 '+gz[limit(i)],age0+10*i,limit(i),gz[limit(i)],first(firstYear+10*i),end(Math.min(chart.end,firstYear+9+10*i))))
+ rows[1]=arr(Math.min(10,span-10*a),i=>{let y=firstYear+a*10+i;return init(y+' '+gs(y-4),y,mod(y-4-chart.life),gs(y-4),first(y),end(y),rows[0][a])})
+ const ms=months(year),yr=rows[1][b]
+ state[2]=Math.min(c,ms.length-1)
+ rows[2]=ms.map(m=>init(m.name,m.name.replace('月',''),mod(yr.p+chart.duo+m.n-1),gan[(yr.g*2+m.n+1)%10]+zhi[(m.n+1)%12],m.t,m.t+m.len*day,yr))
+ const mo=rows[2][state[2]],m=ms[state[2]]
+ state[3]=Math.min(d,m.len-1)
+ rows[3]=arr(m.len,i=>{let t=m.t+i*day,n=(t/day+17+60000)%60;return init('农历'+(i+1)+'日 · '+iso(t),i+1,(mo.p+i)%12,gan[n%10]+zhi[n%12],t,t+day,mo)})
+ const dt=rows[3][state[3]]
+ rows[4]=arr(13,i=>{
+ const j=i%12,hm=n=>String(clockEdges[n]).padStart(2,'0')+':00'
+ return init(slotText(i)+'时 '+hm(i)+'–'+hm(i+1),slotText(i),(dt.p+j)%12,gan[(dt.g*2+j)%10]+zhi[j],slotStart(dt.t,i),slotStart(dt.t,i+1),dt)
+ })
+}
+function data(){build(state,rows)}
+function tabs(id,names,current,cb){
+ let box=q(id);box.innerHTML=names.map((s,i)=>'<button type="button" aria-pressed="'+(current===i)+'">'+s+'</button>').join('')
+ box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>cb(i))
+}
+
+function wxPlot(id,values,labels){
+ const colors=['#226da3','#177960','#bf4937','#906342','#a57a20'],max=Math.max(...values,4)
+ const pt=(i,v)=>[95+Math.sin(i*2*Math.PI/5)*v,86-Math.cos(i*2*Math.PI/5)*v]
+ const pts=a=>a.map((v,i)=>pt(i,v*57/max).join(',')).join(' ')
+ q(id).innerHTML='<div class="wxpair">'+['<svg viewBox="0 0 225 170">'+values.map((v,i)=>'<g transform="translate('+(i*44+22)+' 0)" text-anchor="middle" fill="'+colors[i]+'"><rect y="'+(115-v*88/max)+'" x="-11" width="22" height="'+v*88/max+'" rx="3"/><text y="'+(108-v*88/max)+'" font-size="12">'+Number(v.toFixed(1))+'</text><text y="135">'+elements[i]+'</text><text y="155" font-size="11">'+labels[i]+'</text></g>').join(''),'<svg viewBox="0 0 190 170">'+arr(4,i=>'<polygon points="'+pts(Array(5).fill(max*(i+1)/4))+'" fill="none" stroke="#cddbd7"/>').join('')+'<polygon points="'+pts(values)+'" fill="#22796822" stroke="#147364" stroke-width="2"/>'+values.map((v,i)=>{let [x,y]=pt(i,74);return '<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="'+colors[i]+'">'+elements[i]+'</text>'}).join('')].map(x=>x+'</svg>').join('')+'</div>'
+}
+function showWx(o){
+ tabs('#layers',['原局','叠加大运','再叠流年'],layer,i=>{layer=i;showWx(o)})
+ const vals=counts.slice(),year=rows[1][state[1]]
+ if(layer)year.runs.forEach(l=>{if(l.name)for(const c of l.name)vals[elements.indexOf(elem(c))]+=l.ratio})
+ if(layer===2)for(const c of year.pillar)vals[elements.indexOf(elem(c))]++
+ wxPlot('#dynamicwx',vals,vals.map(v=>v?'权重':'未见'))
+ wxPlot('#preference',prefs.map(v=>v>10?4:v>0?3:v>-9?2:1),prefs.map(x=>x>10?'偏喜':x>0?'可用':x>-9?'少用':'慎增'))
+ q('#dayinfo').textContent=birthPillars[2][0]+'日主 · '+(strong?'扶助较多':'扶助较少')
+}
+const birthNames=['年柱','月柱','日柱','时柱']
+let allLinks=false
+function links(run,extra){
+ const cols=birthPillars.map((v,i)=>[birthNames[i],v])
+ if(run)cols.push(['大运',run])
+ extra.forEach((v,i)=>cols.push([labels[i+1],v]))
+ const out=[],branches=cols.map(x=>x[1][1]),stems=cols.map(x=>x[1][0])
+ const add=(kind,name,idx,note='')=>out.push({kind,name,idx,note,latest:Math.max(...idx)})
+ const ids=(s,arr=branches)=>[...s].flatMap(c=>arr.flatMap((v,i)=>v===c?[i]:[]))
+ const present=s=>[...s].every(c=>branches.includes(c))
+ for(const [label,patterns] of [['三合','申子辰水 寅午戌火 亥卯未木 巳酉丑金'],['三会','亥子丑水 寅卯辰木 巳午未火 申酉戌金'],['三刑','寅巳申 丑未戌']]){
+ for(const item of split(patterns)){
+ const s=item.slice(0,3),e=item.slice(3)
+ if(present(s))add(label,s+(e?' · '+e:''),ids(s))
+ else if(label==='三合'&&branches.includes(s[1])){
+ const two=[...s].filter(c=>branches.includes(c)).join('')
+ if(two.length===2)add('半合',two+' · '+e,ids(two),'缺'+[...s].find(c=>!branches.includes(c)))
+ }
+ }}
+ for(const [tag,seq] of [['天干五合','甲己 乙庚 丙辛 丁壬 戊癸'],['六合','子丑 寅亥 卯戌 辰酉 巳申 午未'],['六冲','子午 丑未 寅申 卯酉 辰戌 巳亥'],['六害','子未 丑午 寅巳 卯辰 申亥 酉戌'],['六破','子酉 丑辰 寅亥 卯午 巳申 未戌'],['相刑','子卯'],['暗合','寅丑 午亥 卯申']]){
+ const arr=tag==='天干五合'?stems:branches
+ for(const s of split(seq))if([...s].every(c=>arr.includes(c)))add(tag,s,ids(s,arr),tag==='暗合'?({'寅丑':'甲己','午亥':'丁壬','卯申':'乙庚'})[s]+'本气相合':'')
+ }
+ for(const z of zhi){
+ const idx=ids(z),opp=zhi[(zhi.indexOf(z)+6)%12]
+ if(idx.length>=2&&'辰午酉亥'.includes(z))add('自刑',z+z,idx)
+ if(idx.length>=2&&!branches.includes(opp))add('暗冲候选',z+' → '+opp,idx,'对支未见')
+ }
+ if(run&&extra[0]===run)add('岁运并临',run,[4,5])
+ for(let i=4;i<cols.length;i++)for(let j=0;j<Math.min(4,i);j++)if(cols[i][1]===cols[j][1])add('伏吟',cols[i][1],[j,i])
+ return {cols,out:out.sort((a,b)=>b.latest-a.latest)}
+}
+
+function diagram(cols,relations){
+ if(!relations.length)return ''
+ const w=cols.length*57,x=i=>i*57+28.5
+ const nodes=cols.map(([name,v],i)=>'<g><rect x="'+(i*57+3)+'" y="3" width="51" height="50" rx="7" fill="'+(i<4?'#eef4f2':'#fff1db')+'"/><text x="'+x(i)+'" y="21" font-size="12">'+name+'</text><text x="'+x(i)+'" y="43" font-weight="bold" font-size="17">'+v+'</text></g>').join('')
+ const paths=relations.map((it,j)=>{
+ const ids=[...it.idx].sort((a,b)=>a-b),color=/合|会/.test(it.kind)?'#087966':/冲|刑|破|害/.test(it.kind)?'#b44e30':'#6155a6'
+ return '<g data-wire="'+j+'" stroke="'+color+'" stroke-width="2" fill="'+color+'" '+(j?'hidden="" style="display:none"':'')+'><path d="M'+x(ids[0])+' 75H'+x(ids.at(-1))+'" '+(it.kind.includes('暗')?'stroke-dasharray="4 3"':'')+'/>'+ids.map(i=>'<path d="M'+x(i)+' 54V75"/><circle cx="'+x(i)+'" cy="75" r="3"/>').join('')+'</g>'
+ }).join('')
+ return '<div class="wires"><svg width="100%" style="max-height:112px" viewBox="0 0 '+w+' 84" text-anchor="middle" fill="#25433d" aria-label="参与关系的干支连线">'+nodes+paths+'</svg><div class="wiretabs">'+relations.map((it,i)=>'<button aria-pressed="'+(!i)+'" data-wirepick="'+i+'">'+it.kind+' '+it.name+'</button>').join('')+'</div><div class="nums" aria-live="polite">'+relations.map((it,i)=>'<div data-info="'+i+'" '+(i?'hidden':'')+'>'+it.idx.map(k=>cols[k].join(' ')).join(' × ')+(it.note?' · '+it.note:'')+'</div>').join('')+'</div></div>'
+}
+const tagMemo=new Map()
+function yearTags(j){
+ if(tagMemo.has(j))return tagMemo.get(j)
+ const y=firstYear+j,ms=months(y),runs=periods(ms[0].t,ms.at(-1).t+ms.at(-1).len*day)
+ const tags=new Set(runs.length>1?['交运']:[])
+ for(const l of runs){
+ const {cols,out}=links(l.name,[gan[(y-4)%10]+zhi[(y-4)%12]])
+ out.filter(t=>t.latest===cols.length-1&&['岁运并临','三合','三会','三刑','伏吟'].includes(t.kind)).forEach(t=>tags.add(t.kind))
+ }
+ const result=[...tags].join('、');tagMemo.set(j,result);return result
+}
+function showLinks(){
+ const level=Math.max(1,active),yr=rows[1][state[1]],o=rows[level][state[level]],extra=rows.slice(1,level+1).map((list,i)=>list[state[i+1]].pillar)
+ 
+ const box=q('#sybox')
+ const groups=o.runs.map(run=>{
+ const {cols,out}=links(run.name,extra)
+ const start=run.name?turn[luck.indexOf(run.name)]:o.t,end=turn[luck.indexOf(run.name)+1]??o.u
+ const line=it=>'<div class="syrow"><b>'+it.kind+'</b><div>'+it.name+'<small>'+it.idx.map(i=>cols[i].join(' ')).join(' × ')+(it.note?' · '+it.note:'')+'</small></div></div>'
+ const fresh=out.filter(t=>t.latest===cols.length-1),old=out.filter(t=>t.latest!==cols.length-1)
+ return '<div style="margin-top:10px"><strong>'+(run.name||'起运前')+(run.name?'大运':'')+'</strong>　<span class="nums">'+iso(Math.max(o.t,start))+' 至 '+iso(Math.min(end,o.u)-day)+'</span></div><div class="sygrid">'+cols.map(([name,v],i)=>'<div class="'+(i>=4?'added':'')+'">'+name+'<b>'+v+'</b>'+(i===2?'日主':gods[gan.indexOf(v[0])])+'</div>').join('')+'</div>'+diagram(cols,allLinks?out:fresh)+(fresh.length?'':'<div class="nums">本期未命中所列关系</div>')+(allLinks?'<div class="nums">原局及上层已有关系</div>'+old.length+' 项已加入连线选项':'')
+ }).join('')
+ box.innerHTML='<div class="rowline"><strong>岁运关系 · '+yr.name+'</strong><button id="linkfilter">'+(allLinks?'只看'+labels[level]+'参与':'展开原局与上层')+'</button></div><div class="nums">紫微 '+rows[0][state[0]].pillar+'大限　·　按'+labels[level]+'查看　·　柱下为天干十神</div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px">'+rows[1].map((x,i)=>'<button data-sy="'+i+'" aria-pressed="'+(i===state[1])+'">'+x.name+'</button>').join('')+'</div>'+groups+'<details><summary>取法与分数的关系</summary><div class="nums">沿用看板农历年、月和约定交运日。三合、三会须三支齐全，只列组合，不判合化。半合须有子午卯酉中的旺支。暗合限寅丑、午亥、卯申。暗冲候选为同支出现至少两次且对支未见，仅作观察。多柱同支并列显示。新增关系不额外加减分，原评分已简化计入部分六合与六冲。</div></details>'
+ box.querySelectorAll('.wires').forEach(group=>{
+ group.querySelectorAll('[data-wirepick]').forEach(btn=>btn.onclick=()=>{
+ const index=btn.dataset.wirepick
+ group.querySelectorAll('[data-wire]').forEach(g=>{g.removeAttribute('hidden');g.style.display=g.dataset.wire===index?'':'none'})
+ group.querySelectorAll('[data-info]').forEach(el=>el.hidden=el.dataset.info!==index)
+ group.querySelectorAll('[data-wirepick]').forEach(el=>el.setAttribute('aria-pressed',el===btn))
+ })
+ })
+ q('#linkfilter').onclick=()=>{allLinks=!allLinks;showLinks()}
+ box.querySelectorAll('[data-sy]').forEach(btn=>btn.onclick=()=>{panels[current].k=1;choose(1,+btn.dataset.sy)})
+}
+function show(){
+ const o=rows[active][state[active]],focus=targets[topic],run=o.runs.map(l=>(l.name||'起运前')+(o.runs.length>1?' '+(100*l.ratio).toFixed(1)+'%':'')).join(' → ')
+ const lines=[o.level?o.pillar+'属'+[...o.pillar].map(elem).join('、'):'按大运干支加权',run,focus.map(i=>palace[i]+star[i]).join(' · '),gz[limit(state[0])]+'大限',o.level?o.chain.slice(1).map(i=>gan[i]).join('、')+'干':'生年'+gan[chart.yg]+'干',[4,6,8].map(k=>palace[(o.moved+k)%12]).join('、'),palace[focus[0]]+' · 生年及重复引动']
+ const span=iso(o.t)+(o.u-o.t>day?' 至 '+iso(o.u-day):'')
+ q('#explain').innerHTML='<div class="rowline"><strong>'+topics[topic]+' · '+labels[active]+' '+o.pillar+'　'+o.v+' 分</strong><span class="nums">'+span+'</span></div><p>八字大运　'+run+'　·　紫微落'+palace[o.p]+'</p>'+factors.map((s,i)=>'<div class="factor"><span>'+s+' '+weights[i]+'%</span><span class="nums">'+lines[i]+'</span><b style="color:'+(o.delta[i]>=0?'#086963':'#a25030')+'">'+(o.delta[i]>0?'+':'')+o.delta[i].toFixed(2)+'</b></div>').join('')+'<p>基准 65 分 · '+actions[topic]+'</p><details open><summary>各层四化 · 本命落宫</summary>'+[chart.yg,...o.chain].map((g,i)=>'<div class="nums">'+(i?labels[i-1]:'生年')+' '+gan[g]+'　'+hua[g].map(([s,p],j)=>s+'禄权科忌'[j]+'入'+palace[p]).join(' · ')+'</div>').join('')+'</details>'
+ showWx(o)
+}
+
+const panels=[{k:1,type:1}]
+let current=0
+function activate(i){current=i;active=panels[i].k;paint()}
+function addChart(){
+ const k=(active+1)%5
+ panels.push({k,type:1})
+ activate(panels.length-1)
+ q('#fig'+current).scrollIntoView({block:'nearest'})
+}
+function removeChart(i){
+ if(panels.length===1)return
+ panels.splice(i,1)
+ activate(current>i?current-1:Math.min(current,panels.length-1))
+}
+
+const calendarIndex=arr(span,i=>months(firstYear+i).map((m,j)=>({...m,y:i,j}))).flat()
+const epoch=calendarIndex[0].t,lastMonth=calendarIndex.at(-1),days=(lastMonth.t-epoch)/day+lastMonth.len
+const totals=[Math.ceil(span/10),span,calendarIndex.length,days,days*13]
+const dayMap=new Uint16Array(days)
+calendarIndex.forEach((m,i)=>dayMap.fill(i,(m.t-epoch)/day,(m.t-epoch)/day+m.len))
+function locate(k,i){
+ const d=k===4?Math.floor(i/13):i,month=k===2?i:dayMap[d],m=calendarIndex[month]
+ const y=k===0?i*10:k===1?i:m.y
+ return [Math.floor(y/10),y%10,k<2?0:m.j,k<3?0:d-(m.t-epoch)/day,k===4?i%13:6]
+}
+function absIndex(k){
+ const d=(rows[3][state[3]].t-epoch)/day
+ return [state[0],state[0]*10+state[1],dayMap[d],d,d*13+state[4]][k]
+}
+function stamp(k,i){
+ if(k===0)return rows[0][i].name
+ if(k===1)return String(firstYear+i)
+ if(k===2){const m=calendarIndex[i];return (firstYear+m.y)+'年'+m.name}
+ return iso(epoch+Math.floor(i/(k===4?13:1))*day)+(k===4?' '+slotText(i%13)+'时':'')
+}
+let cachedTopic=-1
+const cache=totals.map(n=>new Uint8Array(n))
+function ensureScores(k,start,end){
+ if(cachedTopic!==topic){cache.forEach(a=>a.fill(255));cachedTopic=topic}
+ const scores=cache[k]
+ if(k<4){
+ for(let i=start;i<end;){
+ if(scores[i]!==255){i++;continue}
+ const c=locate(k,i),s=[];build(c,s)
+ const base=i-c[k]
+ s[k].forEach((v,j)=>scores[base+j]=v.v)
+ i=base+s[k].length
+ }
+ return scores
+ }
+
+ for(let i=start;i<end;){
+ if(scores[i]!==255){i++;continue}
+ const d=Math.floor(i/13),m=calendarIndex[dayMap[d]],t=epoch+d*day
+ const yr=firstYear+m.y,mg=(((yr-4)%10)*2+m.n+1)%10
+ const n=(t/day+17+60000)%60,chain=[chart.pg(pos(limit(Math.floor(m.y/10)))),(yr-4)%10,mg,n%10],runs=periods(t,t+day)
+ const hourPos=mod(yr-4-chart.life+chart.duo+m.n-1+(t-m.t)/day)
+ for(let slot=0;slot<13;slot++){
+ const j=slot%12,g=(n*2+j)%10
+ scores[d*13+slot]=evaluate({chain:[...chain,g],runs:periods(slotStart(t,slot),slotStart(t,slot+1)),level:4,pillar:gan[g]+zhi[j],p:(hourPos+j)%12}).v
+ }
+ i=d*13+13
+ }
+ return scores
+}
+function childEdge(k,i){
+ if(i===totals[k])return totals[k+1]
+ if(k===0)return i*10
+ if(k===1)return dayMap[(months(firstYear+i)[0].t-epoch)/day]
+ if(k===2)return (calendarIndex[i].t-epoch)/day
+ return i*13
+}
+function plot(g){
+ const p=panels[g],{k,type}=p,host=q('#chart'+g),total=totals[k],sel=absIndex(k)
+ const local=sel-state[k],size=rows[k].length
+ if(p.key!==k){p.key=k;p.start=local;p.count=size;p.sel=sel}
+ if(p.sel!==sel&&(sel<p.start||sel>=p.start+p.count))p.start=Math.max(0,Math.min(total-p.count,sel-Math.floor(p.count/2)))
+ p.sel=sel
+ const start=p.start,count=p.count,end=start+count,w=Math.max(210,host.clientWidth||320)
+ const n=Math.min(count,Math.floor((w-44)/(type?4:6))),pitch=(w-44)/n,x=i=>33+pitch*(i+.5),body=pitch*.79
+ const edge=j=>start+Math.floor(count*j/n),index=sel<start||sel>=end?-2:Math.ceil((sel-start+1)*n/count)-1
+ const child=!type&&k<4,at=i=>child?childEdge(k,i):i
+ const scores=ensureScores(child?k+1:k,Math.max(0,at(start)-1),at(end))
+ const vals=[],bars=[],list=[]
+ for(let j=0;j<n;j++){
+ const left=edge(j),right=edge(j+1),a=at(left),b=at(right)
+ let open=scores[!type&&k===4&&a?a-1:a],high=open,low=open,sum=0
+ for(let t=a;t<b;t++){let v=scores[t];sum+=v;high=Math.max(high,v);low=Math.min(low,v)}
+ bars.push([open,high,low,scores[b-1]])
+ vals.push(type?+(sum/(b-a)).toFixed(1):(high+low)/2)
+ const label=stamp(k,left),tick=k===0?age0+left*10:k===2?(count>24?label.slice(0,4):calendarIndex[left].name):k>=3?(count>(k===4?4745:365)?label.slice(0,7):k===4&&count<=13?slotText(left%13):k===4&&count<60?label.slice(8):label.slice(5,10)):label
+ list.push({name:label+(right>left+1?' 至 '+stamp(k,right-1):''),tick})
+ }
+ if(type)bars.length=0
+ const domain=type?vals:bars.flat(),lo=Math.max(0,Math.floor((Math.min(60,...domain)-3)/5)*5),hi=Math.min(100,Math.ceil((Math.max(60,...domain)+3)/5)*5)
+ const y=v=>16+151*(hi-v)/(hi-lo),step=Math.ceil((k===0?22:k===1?38:55)/pitch)
+ const desc=i=>list[i].name+'　'+(type?vals[i]+' 分':bars[i].map((v,b)=>'开高低收'[b]+' '+v).join('　')+'　中点 '+vals[i])
+ const events=k===1?arr(n,j=>arr(edge(j+1)-edge(j),t=>edge(j)+t).filter(v=>yearTags(v))):[]
+ const pins=events.map((years,j)=>years.length?'<path fill="#8b5412" d="M'+x(j)+' 1l4 5 -4 5 -4 -5Z"/>':'').join('')
+ if(k===1){
+ const strip=q('#years'+g)
+
+ const nearby=events.flat(),every=arr(span,i=>i).filter(i=>yearTags(i))
+ strip.innerHTML='<div class="rowline"><span class="nums" aria-live="polite"></span><button type="button" class="zoomreset" aria-controls="yearlist'+g+'"></button></div><div class="eventstrip" id="yearlist'+g+'"></div>'
+ const toggle=strip.querySelector('button'),listBox=strip.querySelector('.eventstrip'),title=strip.querySelector('span')
+ function syncYears(){
+  const years=p.expanded?every:nearby
+  title.textContent='◆ 关键年份 · '+(p.expanded?firstYear+'–'+chart.end:'当前范围')+' · '+years.length+' 个'
+  toggle.setAttribute('aria-expanded',String(!!p.expanded))
+  toggle.textContent=p.expanded?'收起':'展开全部（'+every.length+'）'
+  listBox.style.maxHeight=p.expanded?'none':'105px'
+  listBox.style.overflow=p.expanded?'visible':'auto'
+  listBox.innerHTML=years.map(j=>'<button type="button" data-jump="'+j+'" aria-pressed="'+(j===sel)+'">'+(firstYear+j)+' '+yearTags(j)+'</button>').join('')||'<span class="nums">当前范围暂无关键年份</span>'
+  listBox.scrollTop=0
+  listBox.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>{
+   const j=Number(btn.dataset.jump)
+   current=g
+   if(j<start||j>=end)p.key=null
+   state=locate(1,j)
+   choose(1,state[1])
+  })
+ }
+ toggle.onclick=()=>{p.expanded=!p.expanded;syncYears()}
+ syncYears()
+ }
+ const grid=arr(5,i=>{let v=Math.round(lo+(hi-lo)*i/4);if(Math.abs(y(v)-y(60))<14)return '';return '<text y="'+(y(v)+4)+'">'+v+'</text><path stroke="#dfe7e6" d="M29 '+y(v)+'H'+w+'"/>'}).join('')
+ const support='<g transform="translate(0 '+y(60)+')" pointer-events="none"><text x="0" y="4" font-size="11" font-weight="bold" fill="#994c08">60分</text><path d="M30 0H'+w+'" stroke="white" stroke-width="3" stroke-dasharray="6 4"/><path d="M30 0H'+w+'" stroke="#b35c0a" stroke-width="1.6" stroke-dasharray="6 4"/></g>'
+ const candles=bars.map(([o,h,l,c],j)=>{
+ const color=c>o?'#c44743':c<o?'#15846a':'#7c8995'
+ return '<path d="M'+x(j)+' '+y(h)+'V'+y(l)+'" stroke="'+color+'" stroke-width="1.6"/><rect x="'+(x(j)-body/2)+'" width="'+body+'" y="'+(y(Math.max(o,c))-(o===c?1:0))+'" height="'+Math.max(2,Math.abs(y(o)-y(c)))+'" fill="'+color+'" rx="1.2"/>'
+ }).join('')
+ const pts=vals.map((v,j)=>x(j)+','+y(v)).join(' '),color=type?'#126b5f':'#3547ae'
+ const line='<polyline points="'+pts+'" fill="none" stroke="white" stroke-opacity=".85" stroke-width="4"/><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linejoin="round"/>'
+ host.innerHTML='<svg width="100%" height="196" role="img" aria-label="'+labels[k]+(type?'评分折线':'蜡烛与高低中点')+'" font-size="11" fill="#425954"><rect x="'+(x(index)-pitch/2)+'" width="'+pitch+'" height="194" rx="4" fill="#e2f1ed"/>'+bands(k,start,end,w)+grid+pins+candles+line+support+vals.map((v,j)=>'<circle cx="'+x(j)+'" cy="'+y(v)+'" r="'+(j===index?4.5:2.6)+'" stroke="white" fill="'+color+'"/>'+(j%step===0&&x(j)<w-21?'<text x="'+x(j)+'" y="185" text-anchor="middle">'+list[j].tick+'</text>':'')).join('')+vals.map((_,j)=>'<rect fill="transparent" x="'+(x(j)-pitch/2)+'" width="'+pitch+'" height="196"><title>'+desc(j)+'</title></rect>').join('')+'</svg>'
+ const svg=host.querySelector('svg')
+ svg.insertAdjacentHTML('beforeend','<path class="cross" pointer-events="none" stroke="#1c4748" stroke-dasharray="4 3" fill="none"/>')
+ const cross=svg.querySelector('.cross')
+ const pos=e=>Math.max(0,Math.min(n-1,Math.floor((e.clientX-host.getBoundingClientRect().left-33)/pitch)))
+ const read=j=>{
+ const t=timeEdge(k,edge(j)),u=timeEdge(k,edge(j+1))
+ q('#read'+g).textContent=desc(j)+' · '+periods(t,u).map(l=>l.name||'起运前').join(' → ')
+ }
+ read(index>=0&&index<n?index:Math.floor(n/2))
+ p.track=t=>{
+ const i=cursorIndex(k,t)
+ if(i<start||i>=end){cross.removeAttribute('d');read(index>=0&&index<n?index:Math.floor(n/2));return}
+ const j=Math.ceil((i-start+1)*n/count)-1
+ cross.setAttribute('d','M'+x(j)+' 10V167M30 '+y(vals[j])+'H'+(w-11));read(j)
+ }
+ host.onpointermove=e=>{
+ const i=Math.max(start,Math.min(end-1,start+Math.floor(count*(e.clientX-host.getBoundingClientRect().left-33)/(w-44))))
+ const other=absIndex(4),t=Math.min(timeEdge(k,i+1)-1,Math.max(timeEdge(k,i),timeEdge(4,other)))
+ panels.forEach(obj=>obj.track?.(t))
+ }
+
+ host.onpointerleave=()=>panels.forEach(obj=>obj.track?.(-Infinity))
+
+ host.onclick=e=>{
+ current=g
+ const t=Math.min(end-1,Math.max(start,start+Math.floor((e.clientX-host.getBoundingClientRect().left-33)*count/(w-44))))
+ const c=locate(k,t)
+ state=c;choose(k,c[k])
+ }
+ q('#nowstatus'+g).textContent=''
+ const reset=q('#reset'+g),full=q('#full'+g),slider=q('#slider'+g)
+ reset.disabled=count===size&&start===local
+ reset.onclick=()=>{p.key=null;plot(g)}
+ full.disabled=count===total
+ full.onclick=()=>{p.start=0;p.count=total;plot(g)}
+ slider.max=total-count;slider.value=start;slider.disabled=count===total
+ slider.oninput=()=>{p.start=+slider.value;plot(g)}
+ q('#range'+g).textContent=stamp(k,start)+' — '+stamp(k,end-1)+' · '+count+' 期'+(n<count?(type?' · 分段均值':' · 分段开高低收'):'')
+ host.onwheel=e=>{
+ if(e.ctrlKey||e.metaKey||!e.deltaY)return
+ const n=p.count,count=Math.min(total,Math.max(3,Math.round(n*(e.deltaY>0?1.55:.65))))
+ if(count===n)return
+ e.preventDefault()
+ const ratio=Math.max(0,Math.min(.999999,(e.clientX-host.getBoundingClientRect().left-33)/(w-44)))
+ p.start=Math.max(0,Math.min(total-count,start+Math.floor(ratio*n)-Math.floor(ratio*count)))
+ p.count=count
+ plot(g)
+ host.onpointermove(e)
+ }
+}
+
+function returnNow(g,now=Date.now()){
+ const bj=new Date(now+8*3600000)
+ const d=Math.floor((bj.getTime()-epoch)/day)
+ if(d<0||d>=days){alert('当前日期超出命盘范围');return}
+ const hour=slotOf(bj)
+ state=locate(4,d*13+hour)
+ current=g
+ active=panels[g].k
+ data()
+ panels.forEach(p=>{
+   const idx=absIndex(p.k)
+   p.sel=idx
+   p.start=Math.max(0,Math.min(totals[p.k]-p.count,idx-Math.floor(p.count/2)))
+ })
+ paint()
+ const time=iso(epoch+d*day)+' '+bj.toISOString().slice(11,16)+' · '+slotText(hour)+'时'
+ panels.forEach((_,i)=>{q('#nowstatus'+i).textContent='已定位至北京时间 '+time})
+}
+async function exportTrend(g,button){
+ const host=q('#chart'+g),svg=host.querySelector('svg'),p=panels[g]
+ const status=q('#nowstatus'+g)
+ if(!svg){status.textContent='请先展开图表。';return}
+ button.disabled=true
+ try{
+ const copy=svg.cloneNode(true),box=svg.viewBox.baseVal
+ const w=box.width||svg.getBoundingClientRect().width,h=box.height||svg.getBoundingClientRect().height
+ copy.setAttribute('width',w);copy.setAttribute('height',h)
+ const originals=[svg,...svg.querySelectorAll('*')]
+ ;[copy,...copy.querySelectorAll('*')].forEach((el,i)=>{
+ const rule=getComputedStyle(originals[i])
+ for(const key of ['fill','stroke','stroke-width','stroke-dasharray','stroke-linejoin','stroke-linecap','font-family','font-size','font-weight','text-anchor','opacity','visibility','display'])el.style.setProperty(key,rule.getPropertyValue(key))
+ })
+ const a=stamp(p.k,p.start),b=stamp(p.k,p.start+p.count-1)
+ const title=topics[topic]+' · '+labels[p.k]+'走势',kind=p.type?'折线图':'蜡烛图'
+ const filename='ziwei-trend-'+['decade','year','month','day','hour'][p.k]+'-'+(g+1)+'.png'
+ const img=new Image()
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy))
+ await img.decode()
+ const canvas=document.createElement('canvas'),width=Math.max(680,Math.ceil(w)+48),height=Math.round(h*(width-48)/w)
+ const scale=Math.min(3,Math.max(2,2000/width))
+ canvas.width=Math.ceil(width*scale);canvas.height=Math.ceil((height+168)*scale)
+ const ctx=canvas.getContext('2d')
+ ctx.scale(scale,scale);ctx.fillStyle='white';ctx.fillRect(0,0,width,height+168)
+ ctx.fillStyle='#12594d';ctx.fillRect(0,0,width,90)
+ ctx.fillStyle='white';ctx.font='bold 23px "Microsoft YaHei", sans-serif'
+ ctx.fillText(title,24,36)
+ ctx.textAlign='right';ctx.font='16px "Microsoft YaHei", sans-serif';ctx.fillText(kind,width-24,35)
+ ctx.textAlign='left';ctx.fillText(a+' 至 '+b+'   ·   '+p.count+' 期',24,68,width-48)
+ ctx.drawImage(img,24,105,width-48,height)
+ ctx.fillStyle='#edf5f2';ctx.fillRect(0,height+120,width,48)
+ ctx.fillStyle='#235548';ctx.font='14px "Microsoft YaHei", sans-serif'
+ ctx.fillText('60 分参考虚线'+(kind==='蜡烛图'?'     ·     高低中点连线':'')+'     ·     评分为自定义示意',24,height+150)
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+ if(!blob)throw Error('PNG 生成失败')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob);link.download=filename;link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+ status.textContent='已生成 '+filename
+ }catch(err){status.textContent='图片导出失败 · '+err.message}
+ finally{button.disabled=false}
+}
+function renderCharts(){
+ q('#zwgraphs').innerHTML=panels.map(({k,type},g)=>'<section id="fig'+g+'" class="figure '+(g===current?'using':'')+'"><div class="rowline"><strong>图 '+(g+1)+' · '+topics[topic]+'</strong><div class="periods" id="type'+g+'"></div>'+(panels.length>1?'<button class="del" id="del'+g+'">移除</button>':'')+'</div><div class="periods cycles" id="cycle'+g+'"></div><div class="nums">'+(k?rows.slice(0,k).map((s,j)=>s[state[j]].name).join(' / '):'大限起始虚岁')+'</div><div class="rowline"><select aria-label="图 '+(g+1)+' 时段" id="pick'+g+'">'+rows[k].map((o,j)=>'<option value="'+j+'">'+o.name+'</option>').join('')+'</select><span class="points">'+rows[k][state[k]].v+' 分</span></div><div class="nums" id="read'+g+'"></div><div class="rowline nums"><span id="range'+g+'"></span><button class="zoomreset" id="full'+g+'">全部</button><button class="zoomreset" id="reset'+g+'">还原</button><button type="button" class="zoomreset" style="background:#11695f;color:white" id="now'+g+'">回到现在</button><button type="button" class="zoomreset" id="trend'+g+'">保存 PNG</button></div><div class="nums" aria-live="polite" id="nowstatus'+g+'"></div><input aria-label="平移时间轴" style="width:100%;accent-color:#167165" type="range" min="0" id="slider'+g+'"><div class="cursor-interaction" id="chart'+g+'"></div><div class="yearsection" id="years'+g+'"></div><div class="nums">'+(type?'各期独立评分':'<span style="color:#3547ae">● 高低中点线</span>　'+(k===4?'按连续时辰评分连接，首期以自身起算。':'按'+labels[k+1]+'汇总 · 中点 =（最高 + 最低）÷ 2'))+'</div></section>').join('')
+ panels.forEach((p,g)=>{
+ tabs('#cycle'+g,labels,p.k,v=>{p.k=v;activate(g)})
+ tabs('#type'+g,['蜡烛图','折线图'],p.type,v=>{p.type=v;activate(g)})
+ q('#trend'+g).onclick=e=>exportTrend(g,e.currentTarget)
+ q('#now'+g).onclick=()=>returnNow(g)
+ const pick=q('#pick'+g);pick.value=state[p.k];pick.onchange=()=>{current=g;p.key=null;choose(p.k,+pick.value)}
+ if(panels.length>1)q('#del'+g).onclick=()=>removeChart(g)
+ plot(g)
+ })
+ q('#addGraph').onclick=addChart
+}
+function tenView(){
+ const names=gods
+ const hidden=split('癸 己癸辛 甲丙戊 乙 戊乙癸 丙庚戊 丁己 己丁乙 庚壬戊 辛 戊辛丁 壬甲')
+ let v=Array(10).fill(0)
+ function add(s,w=1,skip=false){
+ if(!s)return
+ if(!skip)v[gan.indexOf(s[0])]+=w
+ const bag=hidden[zhi.indexOf(s[1])]
+ for(const c of bag)v[gan.indexOf(c)]+=w/bag.length
+ }
+ birthPillars.forEach((s,i)=>add(s,1,i===2))
+ const sets=[v.slice()],yr=rows[1][state[1]]
+ yr.runs.forEach(l=>add(l.name,l.ratio));sets.push(v.slice());add(yr.pillar);sets.push(v)
+ const max=Math.max(3,Math.ceil(Math.max(...v))),colors=['#748685','#c48028','#096f62']
+ const pt=(i,f)=>[117+Math.sin(i*Math.PI/5)*f,116-Math.cos(i*Math.PI/5)*f]
+ const poly=vs=>vs.map((x,i)=>pt(i,x*78/max).join(',')).join(' ')
+ const svg='<svg viewBox="0 0 234 232" role="img" aria-label="原局、叠大运和叠流年十神对照">'+arr(max,i=>'<polygon points="'+poly(Array(10).fill(i+1))+'" stroke="#dbe5e3" fill="none"/>').join('')+names.map((s,i)=>{const [x,y]=pt(i,98);return '<path d="M117 116L'+pt(i,78).join(' ')+'" stroke="#dbe5e3"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="13" fill="#324c48">'+s+'</text>'}).join('')+sets.map((vs,i)=>'<polygon points="'+poly(vs)+'" stroke="'+colors[i]+'" stroke-width="'+(i===2?2.3:1.7)+'" fill="'+colors[i]+'0a" stroke-dasharray="'+['3 3','7 3','none'][i]+'"/>').join('')+'</svg>'
+ q('#gods').innerHTML='<div class="rowline"><strong>十神分布</strong><span class="nums">'+yr.name+' · '+yr.runs.map(l=>l.name||'起运前').join(' → ')+'</span></div><div class="nums">'+['原局','叠加大运','再叠流年'].map((s,i)=>'<span style="color:'+colors[i]+'">● '+s+'</span>').join('　')+'</div><div class="godgrid">'+svg+'<div>'+names.map((s,i)=>'<div class="godbar"><span>'+s+'</span><i style="width:'+v[i]*100/max+'%"></i><span>'+Number(v[i].toFixed(1))+'</span></div>').join('')+'</div></div><div class="nums">柱条为叠流年值。日干为参照，其他天干各计 1，地支各计 1 并均分至藏干。交运年按天数折算，仅表示分布。</div>'
+}
+function compareView(){
+ const k=active,n=absIndex(k),box=q('#compare'),o=rows[k][state[k]]
+ if(!n){box.textContent='当前为首期，暂无上期分数。';return}
+ const older=[],prev=locate(k,n-1);build(prev,older)
+ const last=older[k][prev[k]],diff=o.delta.map((v,i)=>v-last.delta[i]),max=Math.max(.01,...diff.map(Math.abs))
+ const sign=v=>(v>0?'+':'')+Number(v.toFixed(2))
+ box.innerHTML='<div class="rowline"><strong>'+topics[topic]+' · 较上期 '+sign(o.v-last.v)+' 分</strong><span>'+last.v+' → '+o.v+'</span></div><div class="nums">'+stamp(k,n-1)+' → '+stamp(k,n)+'</div>'+diff.map((v,i)=>({v,i})).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).map(({v,i})=>{
+ const width=Math.abs(v)*50/max
+ return '<div class="deltaRow"><span>'+factors[i]+'</span><div><i style="left:'+(v>=0?50:50-width)+'%;width:'+width+'%;background:'+(v<0?'#be623c':'#10796a')+'"></i></div><span>'+sign(v)+'</span></div>'
+ }).join('')+'<div class="nums">各项为加权贡献之差，总分取整后比较。</div>'
+}
+function timeEdge(k,i){
+ if(k===4)return slotStart(epoch+Math.floor(i/13)*day,i%13)
+ if(k===3)return epoch+i*day
+ if(i>=totals[k])return epoch+days*day
+ if(k===2)return calendarIndex[i].t
+ return months(firstYear+i*(k?1:10))[0].t
+}
+function cursorIndex(k,t){
+ if(t>=epoch+days*day||t<epoch)return -1
+ let l=0,h=totals[k]
+ while(l+1<h){let m=(l+h)>>1;if(timeEdge(k,m)<=t)l=m;else h=m}
+ return l
+}
+function bands(k,start,end,w){
+ const offset=t=>{
+ const ix=cursorIndex(k,t)
+ if(ix<0)return t<epoch?33:w-11
+ const n=ix+(t-timeEdge(k,ix))/(timeEdge(k,ix+1)-timeEdge(k,ix))
+ return 33+(w-44)*Math.min(1,Math.max(0,(n-start)/(end-start)))
+ }
+ return [epoch,...turn].map((t,i)=>{
+ const x=offset(t),width=offset(turn[i]||epoch+days*day)-x
+ if(width<=0)return ''
+ const name=luck[i-1]||'起运前'
+ return '<rect x="'+x+'" y="14" width="'+width+'" height="153" fill="'+(i%2?'#e1efeb':'#f8eddc')+'" opacity=".58"/>'+(t>=timeEdge(k,start)?'<path d="M'+x+' 14v153" stroke="#947442" stroke-dasharray="2 4"/>':'')+(width>42?'<text x="'+(x+width/2)+'" y="26" text-anchor="middle" fill="#6d6049">'+name+'</text>':'')
+ }).join('')
+}
+
+const deskMain=q('main'),deskNav=q('#deskNav'),deskPages=[],deskLabels=['运势总览','五行十神','评分明细']
+function mountDesk(){
+ const right=q('#rightside'),bar=q('.toolbar'),add=q('#addGraph'),legend=q('.legend')
+ const make=(cls)=>{const el=document.createElement('div');el.className=cls;return el}
+ const foot=make('deskFoot'),sy=q('#sybox')
+ const wx=[q('#wxstrength'),q('#wuxing'),q('#gods')]
+ wx.forEach(el=>el.classList.add('surface'))
+ deskLabels.forEach((name,i)=>{
+ const section=make(i?'deskPage':'deskHome')
+ section.id='workspace'+i
+ section.hidden=i!==0
+ const b=document.createElement('button')
+ b.textContent=name;b.type='button';b.setAttribute('aria-controls',section.id)
+ b.setAttribute('aria-pressed',String(!i))
+ b.onclick=()=>switchDesk(i)
+ deskNav.append(b);deskPages.push(section)
+ })
+ deskPages[1].append(...wx)
+ deskPages[2].append(q('#compare'),q('#explain'))
+ right.replaceChildren(q('#topics'),bar,q('#zwgraphs'),foot)
+ bar.append(add)
+ foot.textContent=''
+ foot.append(legend)
+ deskPages[0].append(right,sy)
+ deskMain.replaceChildren(...deskPages)
+ deskPages[0].style.gridTemplateColumns='minmax(0,1fr)'
+ sy.style.gridColumn='1 / -1'
+ sy.style.gridRow='auto'
+}
+function switchDesk(i){
+ deskPages.forEach((el,j)=>{el.hidden=i!==j;deskNav.children[j].setAttribute('aria-pressed',String(i===j))})
+ if(!i)panels.forEach((p,g)=>plot(g))
+}
+function updateDesk(){
+ const o=rows[active][state[active]],parts=[[topics[topic]+' · '+labels[active],o.name],['紫微大限',gz[limit(state[0])]+' · '+(age0+state[0]*10)+'–'+(age0+9+state[0]*10)+'岁'],['八字大运',o.runs.map(l=>l.name||'起运前').join(' → ')],['示意评分',o.v+' 分']]
+ const strip=q('#deskStrip')
+ strip.innerHTML=parts.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'<button type="button">回到现在</button>'
+ strip.querySelector('button').onclick=()=>returnNow(current)
+}
+mountDesk()
+function paint(){
+ tabs("#topics",topics,topic,i=>{topic=i;paint()})
+data()
+
+show();showLinks();tenView();compareView();updateDesk()
+renderCharts()
+ const instant=timeEdge(4,absIndex(4))
+ const focus=timeSlice(chart,instant,active)
+ const house=P[mod(focus.target-chart.life)]
+ $('backToPlate').nextElementSibling.textContent=labels[active]+' · '+focus.names[active]+'　命宫落本命'+house+(house==='命宫'?'':'宫')+'（'+Z[focus.target]+'）'
+}
+function choose(k,v){active=k;state[k]=v;for(let j=k+1;j<5;j++)state[j]=j===4?6:0;paint();window.openai?.setWidgetState?.({modelContent:{cycle:[...state],selection:rows.map((x,i)=>x[state[i]].name)},privateContent:null})?.catch(()=>{})}
+
+const today=Date.now()+8*3600000
+state=today<epoch||today>=epoch+days*day?[0,0,0,0,6]:locate(4,Math.floor((today-epoch)/day)*13+slotOf(today))
+paint()
+let lastWidth=r.clientWidth
+const observer=new ResizeObserver(()=>{if(lastWidth!==r.clientWidth){lastWidth=r.clientWidth;panels.forEach((_,i)=>plot(i))}});observer.observe(r)
+function closeDashboard(){observer.disconnect()}
+closeDashboard.sync=(t,k)=>{
+ if(t<epoch||t>=epoch+days*day)return
+ if(active===k&&panels[current]?.k===k&&absIndex(4)===Math.floor((t-epoch)/day)*13+slotOf(t)&&panels[current].count)return
+ state=locate(4,Math.floor((t-epoch)/day)*13+slotOf(t))
+ active=k
+ if(panels[current]){
+ const p=panels[current]
+ p.k=k
+ p.key=null
+ }
+ paint()
+}
+closeDashboard.read=()=>{const i=absIndex(4),t=timeEdge(4,i);return {t:transit&&transit.t>=t&&transit.t<timeEdge(4,i+1)?transit.t:t,k:active}}
+if(transit)closeDashboard.sync(transit.t,transit.k)
+return closeDashboard
+}
+</script></html>
