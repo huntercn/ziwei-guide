@@ -37,3 +37,12 @@ $('sample').onclick=()=>{
 }
 
 
+
+function openCaseShelf(){
+ if(location.hash==='#caseShelf'){
+  $('caseShelf').open=true
+  $('caseShelf').scrollIntoView({block:'start'})
+ }
+}
+window.addEventListener('hashchange',openCaseShelf)
+openCaseShelf()
