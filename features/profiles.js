@@ -19,7 +19,7 @@ function cleanCase(value){
  if(y<chart.start||y>chart.end)throw Error('查询日期超出排盘范围。')
  when={t,k}
  }
- return {version:1,profile:v,calendar:value.calendar==='lunar'?'lunar':'solar',when,house:Number.isInteger(value.house)&&value.house>=0&&value.house<12?value.house:chart.life,style:['飞星','三合','四化'].includes(value.style)?value.style:'三合'}
+ return {...(typeof value.group==='string'&&value.group.trim()&&value.group.length<=20?{group:value.group.trim()}:{}),version:1,profile:v,calendar:value.calendar==='lunar'?'lunar':'solar',when,house:Number.isInteger(value.house)&&value.house>=0&&value.house<12?value.house:chart.life,style:['飞星','三合','四化'].includes(value.style)?value.style:'三合'}
 }
 function activeCase(){
  if(!c||$('result').hidden)throw Error('请先根据出生资料生成命盘。')
@@ -43,14 +43,15 @@ function caseFile(entry){
  const summary={排盘时间:timestamp(chart.clock),农历:chart.l.y+'年'+chart.l.name+chart.l.d+'日'+chart.hourLabel,四柱:chart.pillars,命宫:Z[chart.life],身宫:Z[chart.body],生年四化:H[chart.yg].map((star,k)=>star+'化'+'禄权科忌'[k]),十二宫:detailsFor(chart).map((r,z)=>({宫名:P[mod(z-chart.life)],干支:gs(chart.pg(z),z),星曜:r.stars,大限:r.age+'–'+(r.age+9)}))}
  return JSON.stringify({...entry,summary},null,2)
 }
+function sameProfileKey({group,...data}){return JSON.stringify(data)}
 function mergeProfiles(saved,incoming){
  if(!Array.isArray(incoming)||!incoming.length)throw Error('备份中没有可恢复的命例。')
- const seen=new Set(saved.map(x=>JSON.stringify(cleanCase(x))))
+ const seen=new Set(saved.map(x=>sameProfileKey(cleanCase(x))))
  const added=[]
  for(const [i,row] of incoming.entries()){
  let entry
  try{entry=cleanCase(row)}catch(e){throw Error('第 '+(i+1)+' 份命例无法读取。'+e.message)}
- const key=JSON.stringify(entry)
+ const key=sameProfileKey(entry)
  if(!seen.has(key)){seen.add(key);added.push(entry)}
  }
  return {added,duplicate:incoming.length-added.length}
@@ -165,27 +166,82 @@ function caseStatus(s,bad=false){
 function caseAction(fn){
  try{fn()}catch(e){caseStatus(e.name==='SecurityError'||e.name==='QuotaExceededError'?'浏览器无法保存命例，请使用导出功能。':e.message,true)}
 }
+const groupStorage='ysqx.groups.v1'
+function availableGroups(items){
+ const names=JSON.parse(localStorage.getItem(groupStorage)||'[]')
+ return [...new Set([...names,...items.map(item=>item.group)].filter(Boolean))]
+}
+function groupDialog(entry=null){
+ const dialog=document.createElement('dialog')
+ dialog.className='groupDialog'
+ dialog.innerHTML='<form><strong></strong><select aria-label="选择分组"><option value="">未分组</option></select><input aria-label="分组名称" maxlength="20" placeholder="输入分组名称" required><small role="alert"></small><footer><button type="button">取消</button><button type="submit">确定</button></footer></form>'
+ const field=dialog.querySelector('input'),select=dialog.querySelector('select')
+ dialog.querySelector('strong').textContent=entry?'移动到分组':'添加分组'
+ select.hidden=!entry;field.hidden=field.disabled=!!entry
+ if(entry){for(const name of availableGroups(readCases()))select.add(new Option(name,name));select.value=entry.group||''}
+ dialog.querySelector('button').onclick=()=>dialog.close()
+ dialog.onclose=()=>dialog.remove()
+ dialog.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  try{
+   const items=readCases(),names=availableGroups(items)
+   if(entry){
+    const item=items.find(x=>JSON.stringify(x)===JSON.stringify(entry))
+    if(!item)throw Error('命例已更新，请重新打开。')
+    if(select.value)item.group=select.value;else delete item.group
+    localStorage.setItem(caseKey,JSON.stringify(items))
+   }else{
+    const name=field.value.trim()
+    if(!name||['全部','未分组',...names].includes(name))throw Error('请输入有效且未使用的分组名称。')
+    localStorage.setItem(groupStorage,JSON.stringify([...names,name]))
+   }
+   dialog.close();renderCases()
+  }catch(error){dialog.querySelector('small').textContent=error.message}
+ }
+ document.body.append(dialog);dialog.showModal()
+}
+document.addEventListener('click',event=>{
+ if(event.target.closest('#addGroup'))caseAction(()=>groupDialog())
+ const opened=event.target.closest('.recordMenu')
+ document.querySelectorAll('.recordMenu[open]').forEach(menu=>{if(menu!==opened)menu.open=false})
+})
 function renderCases(){
  const items=readCases(),list=$('caseList')
  $('caseCount').textContent=items.length+' 份'
+ list.dispatchEvent(new CustomEvent('casesupdated',{detail:items}))
  list.replaceChildren()
+ list.dataset.groups=JSON.stringify(availableGroups(items))
  if(!items.length){list.textContent='尚未保存命例。生成命盘后可以在这里保存。';return}
  items.forEach(entry=>{
  const p=entry.profile,el=document.createElement('div')
- const info=document.createElement('span')
- info.textContent=caseDescription(entry)
- el.append(info)
- for(const label of ['载入','修改','删除']){
+ const chart=generate(p),name=p.nickname||'匿名',animal='鼠牛虎兔龙蛇马羊猴鸡狗猪'[(chart.l.y-4)%12]
+ el.className='recordCard';el.dataset.sex=p.sex;el.dataset.group=entry.group||'';el.dataset.name=name
+ el.dataset.search=[caseDescription(entry),p.place,entry.group,animal,...chart.pillars].join(' ')
+ el.innerHTML='<button type="button" class="recordOpen"><span class="recordInfo"><b></b><i></i><small></small><small></small></span><span class="recordPillars"></span><span class="recordAnimal"></span></button><details class="recordMenu"><summary aria-label="更多操作">⋮</summary><div></div></details>'
+ const open=el.querySelector('button'),menu=el.querySelector('details')
+ open.title='载入 '+caseDescription(entry);open.onclick=()=>caseAction(()=>loadCase(entry))
+ open.querySelector('b').textContent=name;open.querySelector('i').textContent=p.sex
+ open.querySelector('small').textContent='公历 '+p.birth+' '+p.time
+ open.querySelector('small:last-child').textContent=[entry.group,p.correction==='1'?'真太阳时':'北京时间',p.ziRule==='23'?'子初换日':'零点换日'].filter(Boolean).join(' · ')
+ open.querySelector('.recordAnimal').textContent=animal
+ const grid=open.querySelector('.recordPillars');grid.title='年柱 · 月柱 · 日柱 · 时柱'
+ for(const pillar of chart.pillars)for(const char of pillar){
+  const glyph=document.createElement('span');glyph.textContent=char
+  glyph.dataset.element=['甲乙寅卯','丙丁巳午','戊己辰戌丑未','庚辛申酉','壬癸子亥'].findIndex(chars=>chars.includes(char));grid.append(glyph)
+ }
+ for(const label of ['修改','移动分组','删除']){
  const btn=document.createElement('button');btn.type='button';btn.textContent=label
  btn.onclick=()=>caseAction(()=>{
+ menu.open=false
+ if(label==='移动分组'){groupDialog(entry);return}
  if(label==='修改'){editSavedCase(entry);return}
  if(label==='载入'){loadCase(entry);caseStatus('已载入命例。');return}
- if(!confirm('删除本机保存的这份命例？\n'+info.textContent))return
+ if(!confirm('删除本机保存的这份命例？\n'+caseDescription(entry)))return
  const latest=readCases(),idx=latest.findIndex(a=>JSON.stringify(a)===JSON.stringify(entry))
  if(idx>=0){latest.splice(idx,1);localStorage.setItem(caseKey,JSON.stringify(latest))}
  renderCases();caseStatus('已从本机删除。')
  })
- el.append(btn)
+ menu.querySelector('div').append(btn)
  }
  list.append(el)
  })
@@ -193,7 +249,7 @@ function renderCases(){
 function saveCurrentChart(){
  caseAction(()=>{
  const item=activeCase(),items=readCases()
- if(items.some(a=>JSON.stringify(a)===JSON.stringify(item))){caseStatus('相同命例和查看位置已保存。');return}
+ if(items.some(a=>sameProfileKey(a)===sameProfileKey(item))){caseStatus('相同命例和查看位置已保存。');return}
  items.unshift(item);localStorage.setItem(caseKey,JSON.stringify(items))
  renderCases();caseStatus('已保存到当前浏览器。')
 })
@@ -204,7 +260,7 @@ function exportCurrentChart(){caseAction(()=>{
  caseStatus('已生成含出生资料和十二宫的 JSON 文件。')
 })}
 $('caseShelf').ontoggle=()=>{if($('caseShelf').open)caseAction(renderCases)}
-window.addEventListener('storage',e=>{if(e.key===caseKey&&$('caseShelf').open)caseAction(renderCases)})
+window.addEventListener('storage',e=>{if(e.key===groupStorage||e.key===caseKey||e.key===null)caseAction(renderCases)})
 
 function editSavedCase(entry){
  const dialog=document.createElement('dialog')
@@ -226,7 +282,7 @@ function editSavedCase(entry){
    const updated=cleanCase({...entry,profile:{...values,birth,time}})
    const items=readCases(),index=items.findIndex(item=>JSON.stringify(item)===JSON.stringify(entry))
    if(index<0)throw Error('原命例已被修改或删除，请取消后重新打开。')
-   if(items.some((item,i)=>i!==index&&JSON.stringify(item)===JSON.stringify(updated)))throw Error('已有相同命例，请核对资料。')
+   if(items.some((item,i)=>i!==index&&sameProfileKey(item)===sameProfileKey(updated)))throw Error('已有相同命例，请核对资料。')
    items[index]=updated
    localStorage.setItem(caseKey,JSON.stringify(items))
    dialog.close()

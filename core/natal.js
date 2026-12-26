@@ -1,6 +1,5 @@
-function birthClock(v,t,y){
- const B=360*((t-Date.UTC(y,0,1))/D-80)/365
- const clock=t+(+v.correction?4*(Number(v.lon)-120)+9.87*sin(2*B)-7.53*sin(90+B)-1.5*sin(B):0)*60000
+function birthClock(v,t){
+ const clock=t+(+v.correction?solarCorrection(t-8*3600000,v.lon).totalSeconds*1000:0)
  const roll=v.ziRule==='23'&&new Date(clock).getUTCHours()===23
  const chartDate=clock+(roll?D:0)
  return {clock,roll,chartDate}
@@ -9,7 +8,7 @@ function generate(v){
  const t=Date.parse(v.birth+'T'+v.time+'Z'),y=new Date(t).getUTCFullYear()
  if(!Number.isFinite(t)||iso(t)!==v.birth||y<1902||y>2099)throw Error('请检查公历生日和出生时间')
  if(+v.correction&&(!v.lon||!Number.isFinite(+v.lon)||+v.lon<73||+v.lon>136))throw Error('真太阳时模式请填写出生地经度')
- const {clock,roll,chartDate}=birthClock(v,t,y)
+ const {clock,roll,chartDate}=birthClock(v,t)
  const l=lunar(chartDate),hour=mod(Math.floor((new Date(clock).getUTCHours()+1)/2)),yg=mod(l.y-4,10),life=mod(l.n+1-hour),body=mod(l.n+1+hour),dir=(yg%2===0)===(v.sex==='男')?1:-1
  const pg=z=>mod(yg*2+2+mod(z-2),10),bureau=[4,2,6,5,3][mod(Math.floor(pg(life)/2)+Math.floor(life/2)%3,5)]
  const q=Math.ceil(l.d/bureau),r=q*bureau-l.d,zi=mod(q+1+(r%2?-r:r)),fu=mod(4-zi),stars=range(12,()=>[]),at={}
@@ -41,9 +40,9 @@ function pillarWindows(key,v){
   const start=Math.max(Date.UTC(1902,0,1),jie(y,mi+1)),end=Math.min(Date.UTC(2100,0,1),jie(y,mi+2))
   for(let d=Math.floor(start/D);d*D<end;d++){
    if(![-1,0,1].some(n=>gs(d+17+n)===day))continue
-   const cy=new Date(d*D).getUTCFullYear()
+
    for(let t=Math.ceil(Math.max(start,d*D)/60000)*60000;t<Math.min(end,(d+1)*D);t+=60000){
-    const {clock,chartDate}=birthClock(v,t,cy),di=Math.floor(chartDate/D)+17,h=mod(Math.floor((new Date(clock).getUTCHours()+1)/2))
+    const {clock,chartDate}=birthClock(v,t),di=Math.floor(chartDate/D)+17,h=mod(Math.floor((new Date(clock).getUTCHours()+1)/2))
     if(gs(di)!==day||gs(di*2+h,h)!==hour)continue
     const prev=windows.at(-1)
     if(prev&&prev[1]+60000===t&&t%D!==0)prev[1]=t

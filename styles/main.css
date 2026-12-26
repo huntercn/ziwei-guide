@@ -84,7 +84,7 @@ body:has(#result:not([hidden]))>#entryPage,body:has(#result:not([hidden]))>detai
 
 #chartWorkspace,#chartWorkspace>*{min-width:0}
 #advanced{padding:12px;background:white;border:1px solid #d7e3df;border-radius:14px;margin:0 0 14px;box-sizing:border-box}
-#advanced>summary{font-size:16px;font-weight:650;cursor:pointer;color:#134d44}
+#advanced #deskTitle{font-size:16px;font-weight:650;color:#134d44;margin:0 0 10px}
 #advanced>.bridge{font-size:12px;gap:6px;margin:10px 0}
 #advanced #dashboard{padding:0;margin:0;max-width:100%;background:transparent;min-width:0;font:14px/1.5 system-ui;overflow-wrap:anywhere}
 #dashboard #ziwucycle header{display:none}
@@ -102,32 +102,23 @@ body:has(#result:not([hidden]))>#entryPage,body:has(#result:not([hidden]))>detai
 #dashboard #workspace0[hidden]{display:none!important}
 @media screen and (min-width:800px){
  body:has(#result:not([hidden])){max-width:1680px;padding:12px;box-sizing:border-box}
- #chartWorkspace:has(#advanced[open]:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,37%,640px);align-items:start;gap:12px}
- #advanced[open]{position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow:auto;scrollbar-width:thin}
- #advanced:not([open]){display:none}
- #advanced>summary{position:sticky;top:-12px;background:white;z-index:5;padding:10px 0;margin-top:-10px}
- #advanced>summary:after{content:'收起';float:right;font-size:13px;color:#147468}
+ #chartWorkspace:has(#advanced:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,min(40%,max(320px,100% - 812px)),37%);align-items:start;gap:12px}
+ #advanced:not([hidden]){position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow:auto;scrollbar-width:thin}
+ #advanced #deskTitle{position:sticky;top:-12px;background:var(--surface,white);z-index:5;padding:10px 0;margin-top:-10px}
  #lite .proofhead{flex-wrap:wrap}
  #lite .phasebar{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
  #lite #jumpBox{flex-wrap:wrap}
  #lite #jumpBox input,#lite #jumpBox select{max-width:100%;min-width:0}
 }
 @media screen and (min-width:800px) and (max-width:1199px){#lite{padding:10px}#advanced{padding:9px}#lite .miniGrid{grid-template-columns:repeat(4,minmax(0,1fr))}#lite .miniGrid button{padding:4px 2px;min-width:0}}
-@media print{#toggleDesk,#advanced{display:none!important}}
+@media print{#advanced{display:none!important}}
 
 #chartWorkspace #lite{min-width:0;max-width:100%;box-sizing:border-box;margin-top:0}
 #chartWorkspace .scrollchart{max-width:100%;overflow-x:auto;min-width:0}
 #chartWorkspace #advanced{margin-top:0}
 @media screen and (min-width:800px) and (max-width:1319px){#chartWorkspace #lite{padding:10px}#chartWorkspace #lite .miniGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-@media screen and (min-width:800px){
- #chartWorkspace:has(#advanced:not([open]):not([hidden])){display:flex;flex-direction:column}
- #advanced:not([open]):not([hidden]){display:block;order:-1;position:sticky;top:6px;z-index:9;align-self:flex-end;margin:0 0 8px;padding:0;border:0}
- #advanced:not([open])>summary{display:block;position:static;margin:0;padding:9px 14px;border-radius:9px;background:#12675d;color:white;font-size:14px}
- #advanced:not([open])>summary:after{content:''}
- #advanced:not([open])>summary:before{content:'◀  '}
- #chartWorkspace:has(#advanced:not([open])) #toggleDesk{display:none}
-}
+@media screen{#chartWorkspace #lite{width:100%}}
 
 #caseEditor{box-sizing:border-box;width:min(460px,94vw);max-height:92dvh;padding:20px;border:1px solid #c7ded8;border-radius:16px;color:#174940;background:white}#caseEditor::backdrop{background:#092f2a77}#caseEditor form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;margin:0;border:0}#caseEditor label{display:grid;gap:5px;min-width:0;font-size:14px}#caseEditor :is(input,select){box-sizing:border-box;min-width:0;width:100%;padding:8px}#caseEditor :is(.wide,strong,div){grid-column:1/-1}#caseEditor strong{font-size:19px}#caseEditor [role=alert]{color:#992e22;font-size:14px}#caseEditor [role=alert]:empty{display:none}#caseEditor div:last-child{text-align:right}#caseEditor .primary{background:#126357;color:white}
 

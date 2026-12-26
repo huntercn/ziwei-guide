@@ -1,5 +1,5 @@
 function drawTransit(){
- const root=$('transit');if(typeof dispose==='function'&&dispose.sync&&transit&&$('advanced').open)dispose.sync(transit.t,transit.k);$('jumpBox').hidden=c.start>2100
+ const root=$('transit');if(typeof dispose==='function'&&dispose.sync&&transit&&!$('advanced').hidden)dispose.sync(transit.t,transit.k);$('jumpBox').hidden=c.start>2100
  if(c.start>2100){root.innerHTML='此命盘起限超出历表范围';return}
  const first=years[c.start-1901][0].t,last=years[Math.min(c.start+119,2100)-1901].at(-1),end=last.t+last.len*D
  const now=Math.floor(Date.now()/60000)*60000+8*3600000,inside=t=>t>=first&&t<end

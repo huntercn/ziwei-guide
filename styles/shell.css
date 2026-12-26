@@ -8,8 +8,8 @@ html[data-theme=night] body{--tone:#f6cf8b;--wash:#283c53;--text:#f4f6fb;--paper
 .appRail .siteHome span{display:inline}
 .appRail .siteNav a:hover,.appRail .siteNav a[aria-current]{color:var(--tone);background:var(--wash)}
 .appRail .siteNav a[aria-current]{justify-content:center;font-weight:600;margin-bottom:12px}
-.appRail .siteNav a:nth-of-type(3):before{content:'▤'}
-.appRail .siteNav a:nth-of-type(4):before{content:'◎'}
+
+
 .appRail .themePicker{margin:24px auto 0 8px}
 .appRail .siteNav>button{position:absolute;right:12px;top:20px;padding:4px 8px;background:transparent;color:var(--sub);border:1px solid var(--line)}
 body #pendingNotice[hidden]{display:none!important}
@@ -74,7 +74,14 @@ body .appRail .siteNav .themePicker{position:absolute;top:6px;right:8px;margin:0
  html body .appRail .siteNav a:not(.siteHome),html body .appRail .siteNav button[data-pending]{flex:0 0 auto!important;width:auto!important;font-size:14px;padding:8px}
 }
 
-.siteNav .railIcon{display:none}
+.siteNav .railIcon{display:block;flex:none;width:18px;height:18px}
+@media(min-width:901px){
+ :is(#entryPage,body) .appRail:not(.compact) .siteNav{align-items:stretch;text-align:left;padding:16px 12px;margin:0}
+ :is(#entryPage,body) .appRail:not(.compact) .siteNav>:is(a,button[data-pending]){justify-content:flex-start;text-align:left;gap:10px;padding:11px 12px;margin:0;width:100%}
+ :is(#entryPage,body) .appRail:not(.compact) .siteNav>a.siteHome{padding:0 0 14px 4px;gap:8px;margin-bottom:6px;font-size:18px}
+ :is(#entryPage,body) .appRail:not(.compact) .siteNav .railLabel{padding:12px 12px 4px;text-align:left}
+ :is(#entryPage,body) .appRail:not(.compact) .siteNav .themePicker{align-self:flex-start;margin:14px 0 0 12px}
+}
 
 /* Shared dropdown artwork */
 :root{--dropdown-icon:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAD5SURBVFiF7ZTPEoIgEId/y4tFUx3690zaMyl6UEd6MbaDWY2JQnap2e/EDMvywS4AgiAIgvDb0NSkMU3KxCsCaTAux+MmXbJZVlaamJI+n1POnvc7+xqjZnS7xfdxXtTtpzLGNKli1b7mI6ZkGOcVyspKv/uRNkXDxjRprAwIb5sT0zVY6LzfWTAuo5OEJEQqKyudF3U7JuNjsocA/+kAgMH2dNiuY9cBgCO3HvZPkFBI8mHDf3qIYKGevKifTTki5ZSzj1fkiZl7qVFCQMBtefCVaLFQrNRcib4i1DNZws4m+jNdJAT4byu0RF8XGkrFlkgQBEEQ/o0bAtl/TCLFfDQAAAAASUVORK5CYII=')}

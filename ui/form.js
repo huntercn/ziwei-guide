@@ -1,26 +1,14 @@
 const form=$('form')
-const compactScreen=window.matchMedia('(max-width:1319px)')
-const deskWide=window.matchMedia('(min-width:800px)')
+
 const deskPanel=$('advanced')
-function updateDeskSize(){
- deskPanel.querySelector('summary').textContent=deskPanel.open?'岁运与交互看板':'展开岁运看板'
- $('toggleDesk').textContent=deskPanel.open?'收起看板':'展开岁运看板'
- $('toggleDesk').setAttribute('aria-expanded',String(deskPanel.open))
- sizePlate()
-}
-$('toggleDesk').onclick=()=>{
- deskPanel.open=!deskPanel.open
- if(deskPanel.open&&!deskWide.matches)requestAnimationFrame(()=>deskPanel.scrollIntoView({block:'start'}))
-}
-deskWide.addEventListener('change',()=>{if(!deskPanel.hidden&&c)deskPanel.open=deskWide.matches})
 let chosenSize=''
 function sizePlate(){
- const mode=chosenSize||((window.innerWidth<791||compactScreen.matches&&deskPanel.open)?'short':'full')
+ const mode=chosenSize||(($('lite').clientWidth||window.innerWidth)<800?'short':'full')
  $('lite').dataset.size=mode
  $('plateChoice').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.size)))
 }
 $('plateChoice').onclick=e=>{const btn=e.target.closest('button');if(btn){chosenSize=btn.dataset.size;sizePlate()}}
-compactScreen.addEventListener('change',sizePlate)
+new ResizeObserver(sizePlate).observe($('lite'))
 sizePlate()
 function setZiRule(early){
  form.elements.ziRule.value=early?'23':'0'
@@ -174,28 +162,21 @@ function run(v){
  $('reportFeedback').textContent=''
  refreshBirth(null);previewHour()
  c=generate(v);transit=null;selected=c.life;topic=0;level=1
- $('banner').textContent=[v.nickname||'命主',v.sex,v.place,v.ziRule==='23'?'23 点换日':'零点换日',c.roll?'按次日 '+iso(c.chartDate)+' 排盘':'',v.birth+' '+v.time,'排盘 '+new Date(c.clock).toISOString().slice(0,16).replace('T',' '),'农历 '+gs(c.l.y-4)+'年'+c.l.name+c.l.d+'日 '+c.hourLabel].filter(Boolean).join('　')
+ $('banner').textContent=[v.nickname||'命主',v.sex,v.place,v.ziRule==='23'?'23 点换日':'零点换日',c.roll?'按次日 '+iso(c.chartDate)+' 排盘':'',v.birth+' '+v.time,(+v.correction?'真太阳时排盘 ':'排盘 ')+new Date(c.clock).toISOString().slice(0,+v.correction?19:16).replace('T',' '),'农历 '+gs(c.l.y-4)+'年'+c.l.name+c.l.d+'日 '+c.hourLabel].filter(Boolean).join('　')
  $('err').textContent=c.near?'出生临近交节，请复核交节时刻。':''
  $('intro').hidden=true;$('result').hidden=false
  if(dispose){dispose();dispose=null}
  $('dashboard').innerHTML=''
- $('toggleDesk').hidden=c.start>2100
- $('advanced').open=deskWide.matches&&c.start<=2100
- updateDeskSize()
+ sizePlate()
  $('advanced').hidden=c.start>2100;$('toCharts').parentElement.hidden=c.start>2100
  $('luck').textContent=c.start>2100?'岁运超出历表范围，已显示出生盘。':''
  html('termInfo',jiePanel(c));drawZiComparison();html('gradeMatrix',gradeMatrix());showProof();natal();switchChart('三合')
  if($('compareInput').value.trim())renderCompare()
  showChartPage()
- const refreshDesk=()=>{
- updateDeskSize()
- if(!$('advanced').open||!c)return
- if(dispose){if(transit)dispose.sync(transit.t,transit.k);return}
- $('dashboard').innerHTML=layout
- try{dispose=dashboard(c,v)}catch(error){$('dashboard').textContent='岁运视图加载失败 · '+error.message}
+ if(!deskPanel.hidden){
+  $('dashboard').innerHTML=layout
+  try{dispose=dashboard(c,v)}catch(error){$('dashboard').textContent='岁运视图加载失败 · '+error.message}
  }
- deskPanel.ontoggle=refreshDesk
- if(deskPanel.open)refreshDesk()
 }
 function switchChart(name){
  view=name
@@ -231,10 +212,9 @@ $('compareClear').onclick=()=>{$('compareInput').value='';$('compareFile').value
 $('toCharts').onclick=()=>{
  const panel=$('advanced')
  if(panel.hidden)return
- if(!panel.open)panel.open=true
  if(dispose?.sync&&transit)dispose.sync(transit.t,transit.k)
  panel.scrollTop=0
- panel.scrollIntoView({block:deskWide.matches?'nearest':'start'})
+ panel.scrollIntoView({block:window.matchMedia('(min-width:800px)').matches?'nearest':'start'})
 }
 $('backToPlate').onclick=()=>{
  if(!dispose?.read)return
