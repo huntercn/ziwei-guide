@@ -14,7 +14,7 @@
  function label(s){if(!s)return '';const [d,t]=s.split('T');return (isMoon()?'农历 '+lunarName(Date.parse(d)):'公历 '+d.replace('-','年').replace('-','月')+'日')+' '+t.replace(':','时')+'分'}
  function sync(){if(!panel.hidden)return;text.value=isFour()?q.value:label(stamp());text.placeholder=isFour()?'输入年柱 月柱 日柱 时柱':isMoon()?'选择农历日期和时间':'请输入/选择时间(格式:199303270255)按回车查询';text.inputMode=isFour()?'text':'numeric';text.enterKeyHint=isFour()?'done':'search';arrow.setAttribute('aria-expanded','false')}
  function close(){panel.hidden=true;dirty=false;sync()}
- function commit(s){mode.value='solar';moment.disabled=false;moment.value=s;moment.dispatchEvent(new Event('input',{bubbles:true}));if(dateMode==='lunar'&&s){mode.value='lunar'}mode.dispatchEvent(new Event('change',{bubbles:true}));close()}
+ function commit(s){mode.value='solar';moment.disabled=false;moment.value=s;moment.dispatchEvent(new Event('input',{bubbles:true}));if(dateMode==='lunar'&&s){mode.value='lunar';refreshBirth(mode)}mode.dispatchEvent(new Event('change',{bubbles:true}));close()}
  let dateMode
  const opts=(items,i)=>items.map((v,j)=>`<option value="${j}" ${j===i?'selected':''}>${v}</option>`).join('')
  const rangeN=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))

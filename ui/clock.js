@@ -30,13 +30,13 @@
  }
  function render(){
    const key=query.value.trim().replace(/市$/,'')
-   const list=cities.filter(c=>c!==station&&(key?c.name.includes(key):scope.value==='all'||featured.has(c.name)||c.name===city.value))
-   if(order.selectedIndex!==2)list.sort((a,b)=>(a.lon-b.lon)*(order.selectedIndex?-1:1))
+   const list=cities.filter(c=>c===station||(key?c.name.includes(key):scope.value==='all'||featured.has(c.name)||c.name===city.value))
+   if(order.selectedIndex!==2)list.sort((a,b)=>(a.relative-b.relative||a.lon-b.lon)*(order.selectedIndex?-1:1))
    el('empty').hidden=!!list.length||!key||'西安市临潼区国家授时中心西安·临潼'.includes(key)
-   list.unshift(station)
+   
    body.replaceChildren();el('count').textContent=list.length+' 个地点'
    rows=list.map(c=>{
-     const tr=body.insertRow();tr.innerHTML='<td><button type="button"></button></td><td></td><td></td><td></td><td></td><td></td><td></td>'
+     const tr=body.insertRow();if(c===station)tr.classList.add("station");tr.innerHTML='<td><button type="button"></button></td><td></td><td></td><td></td><td></td><td></td><td></td>'
      const btn=tr.querySelector('button');btn.textContent=c.name;btn.title='设为对比城市';btn.setAttribute('aria-pressed',String(c.name===city.value));btn.onclick=()=>{city.value=c.name;select()}
      if(c.name===center)btn.insertAdjacentHTML('afterend','<small style="display:block;color:var(--sub)">国家授时中心所在地</small>')
      tr.cells[1].textContent=c.lon.toFixed(4)+'°';tr.cells[2].textContent=offset(c.relative);return {c,cells:tr.cells}

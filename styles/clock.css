@@ -4,5 +4,5 @@
 @media(max-width:1050px){tr>:nth-child(2){display:none}}
 @media(max-width:720px){tr>:nth-child(7){display:none}.focus,.sky>div:first-child{display:flex;flex-direction:column;justify-content:flex-end}.sky small{min-height:3em}.live{height:auto;margin-bottom:6px}#city{align-self:flex-start}tr>:nth-child(4){width:26%}}
 #city{max-width:100%;width:8em}#query{min-width:110px}#empty{color:var(--sub)}
-tbody tr:first-child small{font-weight:600;font-size:12px}tbody tr:first-child{background:var(--wash)}
+tbody tr.station small{font-weight:600;font-size:12px}tbody tr.station{background:var(--wash)}
 @media(max-width:720px){.tools{gap:6px}.tools select{font-size:13px}#query{order:3;flex-basis:100%}#city{font-size:13px;margin:0}.focus{gap:3px}.sky>div{min-width:0}#basis{height:27px}#city,#basis{width:100%;padding-left:4px}}

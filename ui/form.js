@@ -87,9 +87,11 @@ function refreshBirth(source){
  const isL=mode.value==='lunar'
  $('solarLabel').hidden=isL;birthMoment.disabled=isL;form.elements.time.required=isL;$('lunarFields').hidden=!isL
  if(isL){
- if(source===mode||source===ly){
- const l=source===mode&&birth.value&&birth.validity.valid?lunar(Date.parse(birth.value)):null
- if(source===mode)ly.value=l?.y||1992
+ // Rebuild hidden lunar controls from the resolved birth date on load and submit.
+ const fromBirth=source===mode||(!source&&!!birth.value)
+ if(fromBirth||source===ly){
+ const l=fromBirth&&birth.value&&birth.validity.valid?lunar(Date.parse(birth.value)):null
+ if(fromBirth)ly.value=l?.y||1992
  const ms=years[+ly.value-1901]
  lm.innerHTML=ms.map((m,i)=>option(i,m.name+' · '+m.len+'天')).join('')
  lm.value=l?ms.findIndex(m=>m.t===l.t):0
