@@ -133,7 +133,17 @@ function showEntryPage(){
  window.scrollTo(0,0)
  form.elements.nickname.focus({preventScroll:true})
 }
+// Only the active chart summary is shared with same-origin zodiac tabs.
+const chartChannel=(()=>{try{return new BroadcastChannel('ziwei.chart.zodiac.v2')}catch{return null}})()
+function shareYear(){
+ if(!chartChannel||!c||$('result').hidden)return
+ chartChannel.postMessage({type:'year',name:c.profile.nickname||'命主',year:gs(c.l.y-4),solar:c.profile.birth+'T'+c.profile.time,pillars:c.pillars,palaces:Array.from({length:12},(_,i)=>P[mod(i-c.life)]),at:activeChartTime})
+}
+let activeChartTime=0
+if(chartChannel)chartChannel.onmessage=e=>{if(e.data?.type==='request')shareYear()}
 function showChartPage(){
+ activeChartTime=Date.now()
+ shareYear()
  $('chartNotice').textContent=$('err').textContent
  if(location.hash!=='#chart'){
   try{history.pushState({chart:true},'','#chart')}catch{}
@@ -153,9 +163,9 @@ window.addEventListener('popstate',()=>{
  }else showEntryPage()
 })
 if(location.hash==='#chart')try{history.replaceState(null,'',location.pathname+location.search)}catch{}
-for(const [id,action] of [['saveChartCase','caseSave'],['exportChartCase','caseExport']]){
+for(const [id,action] of [['saveChartCase',()=>saveCurrentChart()],['exportChartCase',()=>exportCurrentChart()]]){
  $(id).onclick=()=>{
-  $(action).click()
+  action()
   const msg=$('caseShelf').querySelector('[role=status],[aria-live=polite],#caseMsg,#caseFeedback')
   $('chartNotice').textContent=msg?.textContent||''
  }

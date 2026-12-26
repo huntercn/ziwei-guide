@@ -92,12 +92,45 @@ function previewRestore(records){
  $('restoreSummary').textContent='共 '+records.length+' 份，新增 '+added.length+' 份，跳过重复 '+duplicate+' 份。'
  $('restoreCommit').disabled=!added.length
  $('restorePreview').hidden=false
- caseStatus('核对后点击合并。现有命例和当前排盘会保留。')
+ caseStatus('核对后点击「合并新增命例」。现有命例和当前排盘会保留。')
 }
-$('backupAll').onclick=()=>caseAction(()=>{
+function caseDescription(entry){
+ const p=entry.profile
+ return (p.nickname||'命主')+' · '+p.sex+' · '+p.birth+' '+p.time+'　'+(p.correction==='1'?'真太阳时 '+p.lon+'°':'北京时间')+' · '+(p.ziRule==='23'?'23 点':'零点')+'换日'+(entry.when?' · '+levels[entry.when.k]+' '+timestamp(entry.when.t):'')
+}
+$('backupOpen').onclick=()=>caseAction(()=>{
  const items=readCases()
- saveJsonFile(profileBackup(items),'ziwei-profiles-'+iso(Date.now()+8*3600000)+'.json')
- caseStatus('已生成 '+items.length+' 份已保存命例的备份。')
+ if(!items.length){caseStatus('请先保存命例，再导出备份。');return}
+ const dialog=$('backupPicker'),list=$('pickList'),all=$('pickAll'),submit=$('pickExport')
+ list.replaceChildren()
+ const boxes=items.map(entry=>{
+  const label=document.createElement('label'),box=document.createElement('input')
+  box.type='checkbox'
+  label.append(box,caseDescription(entry))
+  list.append(label)
+  return box
+ })
+ function update(){
+  const n=boxes.filter(box=>box.checked).length
+  all.checked=n===items.length
+  all.indeterminate=n>0&&!all.checked
+  submit.disabled=!n
+  $('pickCount').textContent='已选 '+n+' / '+items.length+' 份'
+ }
+ list.onchange=update
+ all.onchange=()=>{for(const box of boxes)box.checked=all.checked;update()}
+ $('pickCancel').onclick=()=>dialog.close()
+ submit.onclick=()=>caseAction(()=>{
+  const selected=items.filter((_,i)=>boxes[i].checked)
+  if(!selected.length)return
+  dialog.close()
+  if(JSON.stringify(items)!==JSON.stringify(readCases())){caseStatus('命例列表已更新，请重新选择备份。',true);return}
+  saveJsonFile(profileBackup(selected),'ziwei-profiles-'+iso(Date.now()+8*3600000)+'.json')
+  caseStatus('已生成备份，共 '+selected.length+' 份命例。')
+ })
+ update()
+ dialog.showModal()
+ list.scrollTop=0
 })
 $('restoreOpen').onclick=()=>$('restoreFile').click()
 $('restoreFile').onchange=async e=>{
@@ -111,7 +144,7 @@ $('restoreFile').onchange=async e=>{
  }catch(err){caseStatus(err instanceof SyntaxError?'JSON 文件不完整或格式有误。':err.message,true)}
  finally{if(e.target.files[0]===file)e.target.value=''}
 }
-$('restoreCancel').onclick=()=>{hideRestore();caseStatus('已取消恢复。')}
+$('restoreCancel').onclick=()=>{hideRestore();caseStatus('已取消导入。')}
 $('restoreCommit').onclick=()=>caseAction(()=>{
  if(!pendingCases)return
  const saved=readCases(),{added,duplicate}=mergeProfiles(saved,pendingCases)
@@ -140,11 +173,12 @@ function renderCases(){
  items.forEach(entry=>{
  const p=entry.profile,el=document.createElement('div')
  const info=document.createElement('span')
- info.textContent=(p.nickname||'命主')+' · '+p.sex+' · '+p.birth+' '+p.time+'　'+(p.correction==='1'?'真太阳时 '+p.lon+'°':'北京时间')+' · '+(p.ziRule==='23'?'23 点':'零点')+'换日'+(entry.when?' · '+levels[entry.when.k]+' '+timestamp(entry.when.t):'')
+ info.textContent=caseDescription(entry)
  el.append(info)
- for(const label of ['载入','删除']){
+ for(const label of ['载入','修改','删除']){
  const btn=document.createElement('button');btn.type='button';btn.textContent=label
  btn.onclick=()=>caseAction(()=>{
+ if(label==='修改'){editSavedCase(entry);return}
  if(label==='载入'){loadCase(entry);caseStatus('已载入命例。');return}
  if(!confirm('删除本机保存的这份命例？\n'+info.textContent))return
  const latest=readCases(),idx=latest.findIndex(a=>JSON.stringify(a)===JSON.stringify(entry))
@@ -156,29 +190,50 @@ function renderCases(){
  list.append(el)
  })
 }
-$('caseSave').onclick=()=>caseAction(()=>{
+function saveCurrentChart(){
+ caseAction(()=>{
  const item=activeCase(),items=readCases()
  if(items.some(a=>JSON.stringify(a)===JSON.stringify(item))){caseStatus('相同命例和查看位置已保存。');return}
  items.unshift(item);localStorage.setItem(caseKey,JSON.stringify(items))
  renderCases();caseStatus('已保存到当前浏览器。')
 })
-$('caseExport').onclick=()=>caseAction(()=>{
+}
+function exportCurrentChart(){caseAction(()=>{
  const item=activeCase()
  saveJsonFile(caseFile(item),'ziwei-profile-'+item.profile.birth+'-'+item.profile.time.replace(':','')+'.json')
  caseStatus('已生成含出生资料和十二宫的 JSON 文件。')
-})
-$('caseImport').onchange=async e=>{
- const f=e.target.files[0]
- if(!f)return
- try{
- if(f.size>1024*1024)throw Error('命例文件请小于 1 MB。')
- const data=JSON.parse(await f.text())
- if(data?.format==='ziwei-profiles'){hideRestore();previewRestore(backupPlan(JSON.stringify(data)));return}
- loadCase(data)
- caseStatus('已导入并重排，点击保存可加入本机命例。')
- }catch(err){caseStatus(err instanceof SyntaxError?'文件不是有效的 JSON。':err.message,true)}
- e.target.value=''
-}
-$('caseOpen').onclick=()=>$('caseImport').click()
+})}
 $('caseShelf').ontoggle=()=>{if($('caseShelf').open)caseAction(renderCases)}
 window.addEventListener('storage',e=>{if(e.key===caseKey&&$('caseShelf').open)caseAction(renderCases)})
+
+function editSavedCase(entry){
+ const dialog=document.createElement('dialog')
+ dialog.id='caseEditor'
+ dialog.setAttribute('aria-labelledby','caseEditTitle')
+ dialog.innerHTML='<form><strong id="caseEditTitle">修改命例</strong><label>命主<input name="nickname" maxlength="20" placeholder="命主"></label><label>性别<select name="sex"><option>男</option><option>女</option></select></label><label class="wide">公历生辰 · 北京时间<input type="datetime-local" name="moment" required min="1902-01-01T00:00" max="2099-12-31T23:59"></label><label class="wide">出生地<input name="place" maxlength="40"></label><label>校时<select name="correction"><option value="0">北京时间</option><option value="1">真太阳时（近似）</option></select></label><label>东经<input name="lon" type="number" min="73" max="136" step="any" placeholder="校时必填"></label><label class="wide">换日规则<select name="ziRule"><option value="0">零点换日</option><option value="23">23 点换日</option></select></label><div role="alert"></div><div><button type="button">取消</button> <button class="primary" type="submit">保存修改</button></div></form>'
+ const editor=dialog.querySelector('form'),fields=editor.elements,p=entry.profile
+ for(const key of ['nickname','sex','place','correction','lon','ziRule'])fields[key].value=p[key]
+ fields.moment.value=p.birth+'T'+p.time
+ fields.correction.onchange=()=>{fields.lon.required=fields.correction.value==='1'}
+ fields.correction.onchange()
+ dialog.onclose=()=>dialog.remove()
+ editor.querySelector('button').onclick=()=>dialog.close()
+ editor.onsubmit=e=>{
+  e.preventDefault()
+  try{
+   const {moment,...values}=Object.fromEntries(new FormData(editor))
+   const [birth,time]=moment.split('T')
+   const updated=cleanCase({...entry,profile:{...values,birth,time}})
+   const items=readCases(),index=items.findIndex(item=>JSON.stringify(item)===JSON.stringify(entry))
+   if(index<0)throw Error('原命例已被修改或删除，请取消后重新打开。')
+   if(items.some((item,i)=>i!==index&&JSON.stringify(item)===JSON.stringify(updated)))throw Error('已有相同命例，请核对资料。')
+   items[index]=updated
+   localStorage.setItem(caseKey,JSON.stringify(items))
+   dialog.close()
+   renderCases()
+   caseStatus('已保存修改。点击「载入」查看更新后的命盘。')
+  }catch(err){editor.querySelector('[role=alert]').textContent=err.message}
+ }
+ document.body.append(dialog)
+ dialog.showModal()
+}

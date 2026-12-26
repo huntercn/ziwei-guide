@@ -9,21 +9,18 @@ const zodiacGuide=(()=>{
  ['六破','子酉 丑辰 寅亥 卯午 巳申 未戌','传统上象征约定或计划受到扰动。各家取法有别，本页列常用六对。'],
  ['三刑','寅巳申 丑戌未 子卯 辰辰 午午 酉酉 亥亥','前两组按箭头循环，子卯互刑。另列四种自刑，需在同一命局或岁运中核对重复地支。']
  ].map(([name,text,note])=>({name,groups:text.split(' '),note}))
- function match(a,b){
-  const hits=[]
-  for(const {name,groups,note} of rules)for(const [i,g] of groups.entries()){
-   if(!g.includes(a)||!g.includes(b)||(a===b&&g!==a+b))continue
-   let title=name,body=note
-   if(g.length===3){
-    const missing=label([...g].find(z=>z!==a&&z!==b))
-    if(name==='三合'){title='三合同组';body=g+'为'+ '水火金木'[i]+'局，尚缺'+missing+'。这里只见两支。'}
-    else{title='三刑同组';const [x,y]=(g+g).includes(a+b)?[a,b]:[b,a];body='按传统顺序为'+label(x)+'刑'+label(y)+'，尚缺'+missing+'，三支未齐。'}
-   }else if(a===b){title='自刑对照';body='两人同属'+label(a)+'，各自只有一个年支，不能据此认定任何一方自刑。'}
-   else if(name==='三刑'){title='子卯互刑';body='子鼠与卯兔按两支互刑查表，不需要再找第三支。'}
-   hits.push({title,body,g})
-  }
-  return hits
+ function analyze(year,pillars){
+  const anchor=year[1]
+  return rules.map(({name,groups,note})=>{
+   const i=groups.findIndex(g=>g.includes(anchor)),group=groups[i]
+   const targets=[...group.replace(anchor,'')]
+   const hits=targets.map(z=>({z,positions:pillars.flatMap((p,k)=>k&&p[1]===z?['年月日时'[k]+'支']:[])}))
+   const missing=hits.filter(h=>!h.positions.length).map(h=>h.z)
+   const kind=name==='三刑'?(['无恩之刑','恃势之刑','无礼之刑'][i]||'自刑'):name==='三合'?'水火金木'[i]+'局':''
+   const sequence=name!=='三刑'?[...group].map(label).join(' · '):i<2?[...group,group[0]].map(label).join(' → '):i===2?'子鼠 ↔ 卯兔':label(anchor)+' 重见'
+   return {name:name==='三刑'?'相刑':name,kind,sequence,group,hits,missing,note}
+  })
  }
- return {branches,label,rules,match}
+ return {branches,label,rules,analyze}
 })()
 if(typeof module!=='undefined')module.exports=zodiacGuide
