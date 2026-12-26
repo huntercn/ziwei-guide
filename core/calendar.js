@@ -1,7 +1,11 @@
 const mod=(i,n=12)=>(i%n+n)%n,gs=(g,z=g)=>G[mod(g,10)]+Z[mod(z)],range=(n,f)=>Array.from({length:n},(_,i)=>f(i)),iso=t=>new Date(t).toISOString().slice(0,10),$=id=>document.getElementById(id),html=(id,v)=>$(id).innerHTML=v
-const years=table.map((line,i)=>{let [date,leap,lens]=line.split(','),t=Date.parse(date);return [...lens].map((v,j)=>{let n=j+1-(+leap&&j+1>=+leap?1:0),m={y:i+1901,n,t,len:29+Number(v),name:(+leap===j+1?'闰':'')+n+'月'};t+=m.len*D;return m})})
+// Historic extension from ICU Chinese calendar. Preserve the 1901 index of the original table.
+function decodeYear(line,i){let [date,leap,lens]=line.split(','),t=Date.parse(date);return [...lens].map((v,j)=>{let n=j+1-(+leap&&j+1>=+leap?1:0),m={y:i+1901,n,t,len:29+Number(v),name:(+leap===j+1?'闰':'')+n+'月'};t+=m.len*D;return m})}
+const years=table.map(decodeYear)
+const earlierYears='1892-01-30,7,0010010110111 1893-02-17,0,001001010111 1894-02-06,0,010100101011 1895-01-26,6,1010100101011 1896-02-14,0,011010010101 1897-02-02,0,011011001010 1898-01-22,4,1010110101010 1899-02-10,0,101010110101 1900-01-31,9,0100101101101'.split(' ').map((line,i)=>decodeYear(line,i-9))
+earlierYears.forEach((months,i)=>{years[i-9]=months})
 
-const monthList=years.flat()
+const monthList=earlierYears.concat(years).flat()
 function lunar(t){let a=0,b=monthList.length;while(a<b){const mid=(a+b)>>1;if(monthList[mid].t<=t)a=mid+1;else b=mid}
 let m=monthList[a-1];if(m&&t>=m.t+m.len*D)m=null;if(!m)throw Error('日期超出农历表');return {...m,d:Math.floor((t-m.t)/D)+1}}
 const sin=x=>Math.sin(x*Math.PI/180)

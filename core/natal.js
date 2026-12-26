@@ -6,7 +6,7 @@ function birthClock(v,t){
 }
 function generate(v){
  const t=Date.parse(v.birth+'T'+v.time+'Z'),y=new Date(t).getUTCFullYear()
- if(!Number.isFinite(t)||iso(t)!==v.birth||y<1902||y>2099)throw Error('请检查公历生日和出生时间')
+ if(!Number.isFinite(t)||iso(t)!==v.birth||y<1893||y>2099)throw Error('请检查公历生日和出生时间')
  if(+v.correction&&(!v.lon||!Number.isFinite(+v.lon)||+v.lon<73||+v.lon>136))throw Error('校时模式请填写出生地经度')
  const {clock,roll,chartDate}=birthClock(v,t)
  const l=lunar(chartDate),hour=mod(Math.floor((new Date(clock).getUTCHours()+1)/2)),yg=mod(l.y-4,10),life=mod(l.n+1-hour),body=mod(l.n+1+hour),dir=(yg%2===0)===(v.sex==='男')?1:-1
@@ -35,9 +35,9 @@ function pillarWindows(key,v){
  if(key.length!==8||!parts||!parts.every(p=>cycle.includes(p)))throw Error('请按年月日时顺序输入四组有效干支，如 甲辰 丙寅 甲子 甲子')
  if(+v.correction&&(!v.lon||!(+v.lon>=73&&+v.lon<=136)))throw Error('请先填写校时校正所需的东经')
  const [year,month,day,hour]=parts,mi=mod(Z.indexOf(month[1])-2),windows=[]
- for(let y=1901;y<=2099;y++){
+ for(let y=1892;y<=2099;y++){
   if(gs(y-4)!==year||gs(mod(y-4,10)*2+2+mi,mi+2)!==month)continue
-  const start=Math.max(Date.UTC(1902,0,1),jie(y,mi+1)),end=Math.min(Date.UTC(2100,0,1),jie(y,mi+2))
+  const start=Math.max(Date.UTC(1893,0,1),jie(y,mi+1)),end=Math.min(Date.UTC(2100,0,1),jie(y,mi+2))
   for(let d=Math.floor(start/D);d*D<end;d++){
    if(![-1,0,1].some(n=>gs(d+17+n)===day))continue
 

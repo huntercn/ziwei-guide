@@ -39,7 +39,7 @@ function previewHour(){
 }
 const birth=form.elements.birth,mode=$('inputMode'),ly=$('ly'),lm=$('lm'),ld=$('ld')
 const option=(v,s)=>'<option value="'+v+'">'+s+'</option>'
-ly.innerHTML=range(199,i=>option(i+1901,(i+1901)+' '+gs(i+1897))).join('')
+ly.innerHTML=range(208,i=>option(i+1892,(i+1892)+' '+gs(i+1888))).join('')
 const birthMoment=$('birthMoment')
 birthMoment.addEventListener('input',()=>{
  const [day='',clock='']=birthMoment.value.split('T')
@@ -61,7 +61,7 @@ function findBirthWindows(){
  $('err').textContent=''
  try{
   const matches=pillarWindows(key,v)
-  pillarResults.textContent=matches.length?'找到 '+matches.length+' 个北京时间段。选择后回填时段中点，请核实分钟再生成命盘。':'1902–2099 年内没有匹配时段，请核对四柱和换日规则。'
+  pillarResults.textContent=matches.length?'找到 '+matches.length+' 个北京时间段。选择后回填时段中点，请核实分钟再生成命盘。':'1893–2099 年内没有匹配时段，请核对四柱和换日规则。'
   for(const [a,b] of matches){
    const btn=document.createElement('button'),mid=a+Math.floor((b-a+60000)/120000)*60000
    btn.type='button';btn.textContent=timestamp(a)+'–'+timestamp(b).slice(-5)
@@ -109,7 +109,7 @@ function refreshBirth(source){
   const time=form.elements.time.value
   birthMoment.value=birth.value&&time?birth.value+'T'+time:''
  }
- if(!birth.value||!birth.validity.valid){$('dates').textContent=birth.value?'转换后公历须在 1902–2099 年内':'';return}
+ if(!birth.value||!birth.validity.valid){$('dates').textContent=birth.value?'转换后公历须在 1893–2099 年内':'';return}
  const l=lunar(Date.parse(birth.value))
  $('dates').textContent='公历 '+birth.value+'　⇄　农历 '+l.y+' 年 '+gs(l.y-4)+'年 '+l.name+l.d+'日（北京时间，校时前）'
  $('dates').insertAdjacentHTML('beforeend',monthEvidence(l,Date.parse(birth.value)))
@@ -186,7 +186,7 @@ function switchChart(name){
  tabs('views',opts,opts.indexOf(name),i=>switchChart(opts[i]))
  tabs('moves',['−日','−时辰','＋时辰','＋日'],-1,i=>{
  const next=c.input+[ -24,-2,2,24 ][i]*3600000
- if(iso(next)<'1902-01-01'||iso(next)>'2099-12-31')return
+ if(iso(next)<'1893-01-01'||iso(next)>'2099-12-31')return
  mode.value='solar';birth.value=iso(next);form.elements.time.value=timestamp(next).slice(-5);refreshBirth(null);form.requestSubmit()
  })
  plate()

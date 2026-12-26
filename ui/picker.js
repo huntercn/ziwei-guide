@@ -20,7 +20,7 @@
  const rangeN=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))
  function months(y){return isMoon()?years[y-1901]:rangeN(12,i=>({t:Date.UTC(y,i,1),len:new Date(Date.UTC(y,i+1,0)).getUTCDate(),name:(i+1)+'月'}))}
  function calendar(){
- const l=isMoon()?lunar(date):null,d=new Date(date),y=l?l.y:d.getUTCFullYear(),ms=months(y),i=l?ms.findIndex(m=>m.t===l.t):d.getUTCMonth(),m=ms[i],n=l?l.d:d.getUTCDate(),start=isMoon()?1901:1902
+ const l=isMoon()?lunar(date):null,d=new Date(date),y=l?l.y:d.getUTCFullYear(),ms=months(y),i=l?ms.findIndex(m=>m.t===l.t):d.getUTCMonth(),m=ms[i],n=l?l.d:d.getUTCDate(),start=isMoon()?1892:1893
  const offset=(new Date(m.t).getUTCDay()+6)%7
  const cells=rangeN(Math.ceil((offset+m.len)/7)*7,j=>{
    const t=m.t+(j-offset)*D,other=j<offset||j>=offset+m.len
@@ -37,7 +37,7 @@
    error.textContent=time.includes('未知')?'排盘需要完整时间，请选择小时和分钟。':''
  }
  displayClock()
- function go(year,index){if(year<start||year>2099)return;const list=months(year),a=list[Math.min(index,list.length-1)];date=Math.max(Date.UTC(1902,0,1),Math.min(Date.UTC(2099,11,31),a.t+(Math.min(n,a.len)-1)*D));update()}
+ function go(year,index){if(year<start||year>2099)return;const list=months(year),a=list[Math.min(index,list.length-1)];date=Math.max(Date.UTC(1893,0,1),Math.min(Date.UTC(2099,11,31),a.t+(Math.min(n,a.len)-1)*D));update()}
  function update(){text.value=label(iso(date)+'T'+time);dirty=false;error.textContent='';calendar()}
  const [yy,mm]=body.querySelectorAll('select');yy.onchange=()=>go(start+ +yy.value,l?Math.max(0,months(start+ +yy.value).findIndex(a=>a.name===m.name||a.n===m.n&&!a.name.startsWith('闰'))):i);mm.onchange=()=>go(y,+mm.value)
  const [prevY,prev,next,nextY]=body.querySelectorAll('.monthNav button');prevY.onclick=()=>go(y-1,i);nextY.onclick=()=>go(y+1,i);prev.onclick=()=>i?go(y,i-1):y>start&&go(y-1,13);next.onclick=()=>i+1<ms.length?go(y,i+1):go(y+1,0)
@@ -53,12 +53,31 @@
    }
  })
  }
- function valid(t){return t>=Date.UTC(1902,0,1)&&t<Date.UTC(2100,0,1)}
+ function valid(t){return t>=Date.UTC(1893,0,1)&&t<Date.UTC(2100,0,1)}
  const stems='甲乙丙丁戊己庚辛壬癸',branches='子丑寅卯辰巳午未申酉戌亥',key=()=>text.value.replace(/[\s，,、]+/g,'')
- function pillars(){choice=null;error.textContent='';const k=key();body.innerHTML='<div class="fourCols">'+[...'年月日时'].map((v,i)=>`<div>${v}柱${[stems,branches].map((chars,j)=>`<select aria-label="${v}柱${j?'地支':'天干'}"><option value="">—</option>${[...chars].map(a=>`<option ${a===k[2*i+j]?'selected':''}>${a}</option>`).join('')}</select>`).join('')}</div>`).join('')+'</div><div class="windowList">查找范围　1902–2099 年</div>'
+ function pillars(){choice=null;error.textContent='';const k=key();body.innerHTML='<div class="fourCols">'+[...'年月日时'].map((v,i)=>`<div>${v}柱${[stems,branches].map((chars,j)=>`<select aria-label="${v}柱${j?'地支':'天干'}"><option value="">—</option>${[...chars].map(a=>`<option ${a===k[2*i+j]?'selected':''}>${a}</option>`).join('')}</select>`).join('')}</div>`).join('')+'</div><div class="windowList">查找范围　1893–2099 年</div>'
  const selects=[...body.querySelectorAll('select')];selects.forEach(s=>{s.style.color=['#a37835','#278d67','#c95046','#427bd1','#957345'][['庚辛申酉','甲乙寅卯','丙丁巳午','壬癸子亥','戊己辰戌丑未'].findIndex(a=>s.value&&a.includes(s.value))]||'';s.onchange=()=>{text.value=selects.map(a=>a.value||'—').join('').match(/../g).join(' ');pillars()}})
  if(k.length!==8||k.includes('—'))return
  try{const windows=pillarWindows(k,Object.fromEntries(new FormData(form))),list=body.lastElementChild;if(!windows.length)error.textContent='没有匹配时段，请核对四柱与换日规则。';for(const [a,b] of windows){const btn=document.createElement('button');btn.type='button';btn.textContent=timestamp(a)+' – '+timestamp(b).slice(-5)+' · 农历 '+lunarName(Date.parse(iso(a)));btn.onclick=()=>{list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));const old=Date.parse(stamp()+'Z');choice=old>=a&&old<=b?old:a+Math.floor((b-a+60000)/120000)*60000;error.textContent='回填 '+timestamp(choice)+'，请核实分钟'};list.append(btn)}}catch(e){error.textContent=e.message}}
+
+ // Accept a missing month or day zero only when the date is unambiguous.
+ text.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||event.isComposing||isMoon()||isFour())return
+  const digits=text.value.trim()
+  if(!/^\d{10,11}$/.test(digits))return
+  const year=digits.slice(0,4),md=digits.slice(4,-4),clock=digits.slice(-4)
+  const dates=new Set()
+  for(let split=1;split<=2;split++){
+   const month=md.slice(0,split),day=md.slice(split)
+   if(!day||day.length>2)continue
+   const candidate=year+'-'+month.padStart(2,'0')+'-'+day.padStart(2,'0')
+   const stamp=Date.parse(candidate)
+   if(valid(stamp)&&new Date(stamp).toISOString().slice(0,10)===candidate)dates.add(candidate)
+  }
+  if(dates.size===1){text.value=[...dates][0].replaceAll('-','')+clock;return}
+  event.preventDefault();event.stopImmediatePropagation();open()
+  error.textContent=dates.size?'日期有两种可能，请补零后输入 12 位年月日时分。':'日期无效，请核对年月日，或输入 12 位年月日时分。'
+ },true)
  function open(){if(!panel.hidden)return;dateMode=mode.value;panel.hidden=false;arrow.setAttribute('aria-expanded','true');error.textContent='';date=Date.parse(fields.birth.value||(dateMode==='solar'?'1990-01-01':now().slice(0,10)));time=fields.time.value.slice(0,5)||'00:00';if(isFour()){pillars()}else calendar()}
  text.onclick=()=>{if(panel.hidden){open();if(dateMode==='solar'){if(stamp()===moment.defaultValue)text.value='';else text.select()}}}
  arrow.onclick=()=>panel.hidden?open():close()
