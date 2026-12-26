@@ -205,6 +205,34 @@ document.addEventListener('click',event=>{
  const opened=event.target.closest('.recordMenu')
  document.querySelectorAll('.recordMenu[open]').forEach(menu=>{if(menu!==opened)menu.open=false})
 })
+// Compact two-tone zodiac portraits for saved profiles.
+function recordPortrait(animal){
+ const ink='var(--z-ink,#342936)',cream='var(--z-light,#fff5dc)',pink='var(--z-pink,#f08f88)'
+ const oval=(x,y,a,b,color)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+color+'"/>'
+ const shape=(d,color)=>'<path d="'+d+'" fill="'+color+'"/>'
+ const pair=part=>part+'<g transform="translate(48 0) scale(-1 1)">'+part+'</g>'
+ const ears=(x,y,r,color)=>pair(oval(x,y,r,r,color)+oval(x,y,r*.57,r*.57,pink))
+ const eyes=(x,y)=>pair(oval(x,y,1.85,2.5,ink)+oval(x-.4,y-.9,.55,.65,'white'))
+ const muzzle=oval(24,32,8,5.5,cream)+shape('M20 30Q24 28 28 30Q24 37 20 30',ink)
+ const snout=oval(24,33,9,5.7,pink)+pair(oval(21,33,1.3,2,'var(--z-dark,#883e4e)'))
+ const horns=pair(shape('M16 18Q3 17 5 4Q8 12 18 9Z','var(--z-horn,#ce8e36)'))
+ const faces={
+ 鼠:['#ebeafb','var(--z-cool,#9394b9)',ears(11,13,9,'var(--z-cool,#9394b9)'),oval(24,32,10,7,cream)+oval(24,32,3,2,ink)+pair(shape('M15 31L3 29L14 33M15 34L5 38L16 36',ink))],
+ 牛:['#f3ead6','var(--z-light,#fffaf0)',horns+pair(oval(8,20,7,4,'var(--z-warm,#985842)')),shape('M10 20Q15 9 24 12Q21 30 10 25Z','#c38454')+snout],
+ 虎:['#ffedd0','var(--z-gold,#f9a638)',ears(12,13,6,'var(--z-dark,#a55630)'),pair(shape('M14 14L19 12L19 20ZM7 25L14 28L8 30ZM9 33L16 32L12 36Z',ink))+shape('M21 11H27L24 20Z',ink)+muzzle],
+ 兔:['#f9dfeb','var(--z-light,#fffaf9)',pair(oval(16,14,5.5,13,'var(--z-light,#fffaf9)')+oval(16,12,2.6,8,pink)),oval(24,32,2.5,1.8,pink)+pair(oval(13,30,3,1.7,'var(--z-pink,#ffc4c1)'))],
+ 龙:['#d9f3ea','var(--z-mid,#40aa89)',pair(shape('M14 17L6 6L11 8L13 2L19 15Z','var(--z-horn,#db9130)')+shape('M13 18L1 14L6 23L2 29L14 35Z','var(--z-deep,#177c70)')),shape('M17 13L24 4L31 13L24 18Z','var(--z-gold,#f8bc46)')+oval(24,33,10,6,'var(--z-milk,#c0ecc4)')+pair(oval(21,32,1.4,1.8,ink)+shape('M16 33Q5 28 2 39Q8 32 16 36Z','var(--z-horn,#d59b33)'))],
+ 蛇:['#e4f2d4','var(--z-mid,#85bc4a)',shape('M20 38Q43 39 38 21Q49 43 20 44Z','var(--z-deep,#458b43)'),oval(24,32,11,5,'var(--z-milk,#dbed96)')+shape('M22 34H26V40L30 44L24 42L18 44L22 40Z','var(--z-red,#d74251)')+shape('M19 15L24 11L29 15L24 20Z','var(--z-deep,#458b43)')],
+ 马:['#f6e8d8','var(--z-warm,#bf7149)',pair(shape('M10 19L10 4L20 13Z','var(--z-dark,#904128)')),shape('M10 21Q15 3 35 11L27 14L30 17L20 21L22 16Z','var(--z-dark,#632f2b)')+oval(24,33,10,6,'var(--z-milk,#f4c598)')+pair(oval(20,33,1.4,1.7,ink))],
+ 羊:['#fbebcf','var(--z-warm,#e2ae72)',pair(oval(11,20,10,11,'var(--z-warm,#a45a36)')+oval(11,20,7,8,'var(--z-horn,#e8a85b)')+oval(11,20,4,5,'var(--z-dark,#995032)')),pair(oval(13,16,6,6,cream)+oval(19,12,7,7,cream))+oval(24,16,6,6,cream)+muzzle],
+ 猴:['#f7e5cd','var(--z-warm,#9a542e)',ears(8,24,6,'var(--z-warm,#9a542e)'),pair(oval(18,25,8,8,'var(--z-milk,#ffcf96)'))+oval(24,32,10,7,'var(--z-milk,#ffcf96)')+shape('M19 32Q24 35 29 32Q24 40 19 32',ink)],
+ 鸡:['#ffedcb','var(--z-light,#fffcf2)',oval(20,11,5,7,'var(--z-red,#d93436)')+oval(27,10,5,8,'var(--z-red,#e94537)')+oval(33,13,4,6,'var(--z-red,#d93436)')+oval(24,38,5,6,'var(--z-red,#db3832)'),shape('M16 31L24 26L32 31L24 37Z','var(--z-gold,#fa9b18)')],
+ 狗:['#f8ead5','var(--z-gold,#edb258)','',pair(shape('M17 13Q4 8 3 29Q9 36 17 13Z','var(--z-dark,#814429)'))+muzzle],
+ 猪:['#fce4e6','var(--z-rose,#ffaca9)',pair(shape('M9 23Q0 3 18 12L17 19Z','var(--z-pink,#df667e)')),oval(24,33,10,6,'var(--z-milk,#ffe0cc)')+pair(oval(21,33,1.5,2.4,'var(--z-dark,#ae5060)'))]
+ }
+ const [bg,fur,back,front]=faces[animal]
+ return '<svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">'+oval(24,24,24,24,'var(--z-ring,'+bg+')')+oval(24,24,22.6,22.6,'var(--z-bg,'+bg+')')+back+oval(24,26,animal==='马'?14:16.5,animal==='蛇'?12:14.5,fur)+front+eyes(17,25)+'</svg>'
+}
 function renderCases(){
  const items=readCases(),list=$('caseList')
  $('caseCount').textContent=items.length+' 份'
@@ -220,10 +248,13 @@ function renderCases(){
  el.innerHTML='<button type="button" class="recordOpen"><span class="recordInfo"><b></b><i></i><small></small><small></small></span><span class="recordPillars"></span><span class="recordAnimal"></span></button><details class="recordMenu"><summary aria-label="更多操作">⋮</summary><div></div></details>'
  const open=el.querySelector('button'),menu=el.querySelector('details')
  open.title='载入 '+caseDescription(entry);open.onclick=()=>caseAction(()=>loadCase(entry))
- open.querySelector('b').textContent=name;open.querySelector('i').textContent=p.sex
+ open.querySelector('b').textContent=name;const icon=open.querySelector('i')
+ icon.dataset.sex=p.sex;icon.title=p.sex;icon.setAttribute('role','img');icon.setAttribute('aria-label',p.sex)
+ icon.innerHTML='<svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true">'+(p.sex==='男'?'<circle cx="7.5" cy="12.5" r="5.5"/><path d="M12 8L18 2M12 2H18V8"/>':'<circle cx="10" cy="7" r="5.5"/><path d="M10 13V19M6.5 16H13.5"/>')+'</svg>'
  open.querySelector('small').textContent='公历 '+p.birth+' '+p.time
  open.querySelector('small:last-child').textContent=[entry.group,correctionLabel(p.correction),p.ziRule==='23'?'子初换日':'零点换日'].filter(Boolean).join(' · ')
- open.querySelector('.recordAnimal').textContent=animal
+ const badge=open.querySelector('.recordAnimal')
+ badge.innerHTML=recordPortrait(animal);badge.title='属'+animal;badge.setAttribute('role','img');badge.setAttribute('aria-label',badge.title)
  const grid=open.querySelector('.recordPillars');grid.title='年柱 · 月柱 · 日柱 · 时柱'
  for(const pillar of chart.pillars)for(const char of pillar){
   const glyph=document.createElement('span');glyph.textContent=char
