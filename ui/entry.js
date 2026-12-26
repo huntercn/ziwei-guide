@@ -1,6 +1,6 @@
 (()=>{
  const root=document.getElementById('entryPage'),find=q=>root.querySelector(q),form=find('#form'),nav=find('.siteNav');
- const links=nav.querySelectorAll('a');links[1].textContent='＋ 开始排盘';links[1].onclick=e=>{e.preventDefault();form.scrollIntoView({block:'start'});form.elements.nickname.focus({preventScroll:true})};
+ const links=nav.querySelectorAll('a');links[1].onclick=e=>{e.preventDefault();form.scrollIntoView({block:'start'});form.elements.nickname.focus({preventScroll:true})};
  const shelf=find('#caseShelf');
  const grid=root.querySelector('.entryGrid');
  const homeTitle=document.title;
@@ -44,7 +44,7 @@
    (active?startLink:userLink).removeAttribute('aria-current');
    (active?userLink:startLink).setAttribute('aria-current','page');
    document.title=active?'用户列表 · 云笈万象':homeTitle;
-   if(active){shelf.open=true;refreshList();users.querySelector('h1').focus({preventScroll:true})}
+   if(active){shelf.open=true;caseAction(renderCases);refreshList();users.querySelector('h1').focus({preventScroll:true})}
  }
  function routeUsers(){viewUsers(location.hash==='#caseShelf')}
  userLink.onclick=e=>{e.preventDefault();history.pushState(null,'','#caseShelf');viewUsers(true);window.scrollTo(0,0)};
@@ -59,11 +59,42 @@
  // Keep unfinished actions outside the calculation and storage flows.
  const pending=window.pendingButton;
  find('#inputMode').parentElement.nextElementSibling.insertAdjacentHTML('afterend','<div class="todayAction">'+pending('今')+'</div>');
- form.elements.place.closest('label').insertAdjacentHTML('beforebegin','<div class="extraRow"><span>出生地区</span><div><span class="regionCurrent">国内</span>'+pending('海外')+pending('自动夏令时')+'</div></div>');
- form.elements.lon.closest('label').insertAdjacentHTML('afterend','<div class="extraRow"><span>分类</span><div class="categoryChoice">'+pending('全部')+'</div></div>');
- find('#form .row').insertAdjacentHTML('beforeend','<div class="saveOption">'+pending('保存案例到记录')+'</div>');
- find('.entrySide').insertAdjacentHTML('afterbegin','<div class="caseShortcuts">'+['名人案例','最近案例'].map(title=>'<div><h2>'+title+'</h2>'+pending('更多案例 ›')+'</div>').join('')+'</div>');
- const recent=grid.querySelector('.caseShortcuts>div:last-child button');
- if(recent){recent.removeAttribute('data-pending');recent.textContent='用户列表 ›';recent.onclick=()=>userLink.click()}
+ form.elements.place.closest('label').insertAdjacentHTML('beforebegin','<div class="extraRow"><span>出生地点</span><div><span class="regionCurrent">国内</span>'+pending('海外')+'<label class="dstOption" title="仅供勾选，暂不调整排盘时间"><input type="checkbox">自动夏令时<span aria-hidden="true">ⓘ</span></label>'+'</div></div>');
+ form.elements.place.closest('label').insertAdjacentHTML('afterend','<div class="extraRow"><span>分类</span><div class="categoryChoice">'+pending('全部')+'</div></div>');
+ find('#form .row').insertAdjacentHTML('beforeend','<div class="saveOption">'+'<label><input type="checkbox" id="rememberBirth">保存案例到记录</label>'+'</div>');
+ find('.entrySide').insertAdjacentHTML('afterbegin','<div class="caseShortcuts"><div><h2>最近案例</h2><button type="button">用户列表 ›</button></div></div>')
+ grid.querySelector('.caseShortcuts button').onclick=()=>userLink.click()
  const clock=()=>{const d=new Date(),zone={timeZone:'Asia/Shanghai'},t=d.toLocaleTimeString('zh-CN',{...zone,hourCycle:'h23',hour:'2-digit',minute:'2-digit'});find('#nowTime').textContent='子丑寅卯辰巳午未申酉戌亥'[Math.floor((Number(t.slice(0,2))+1)/2)%12]+'时  '+t;find('#nowDate').textContent='北京时间 · '+d.toLocaleDateString('zh-CN',{...zone,dateStyle:'long'});find('#nowLunar').textContent='农历 · '+d.toLocaleDateString('zh-CN-u-ca-chinese',{...zone,year:'numeric',month:'long',day:'numeric'})};clock();setInterval(clock,15000);
 })();
+;(()=>{
+ const id=s=>document.getElementById(s),form=id('form'),fields=form.elements,place=fields.place,wrap=place.parentElement
+ place.autocomplete='off'
+ wrap.insertAdjacentHTML('afterend',`<div class="geoInfo"><div><div>真太阳时　<span id="solarPreview">—</span></div><button type="button" id="editGeo" aria-expanded="false">地址经纬　<span id="geoText"></span> </button></div><label title="按经度和均时差近似校正"><input type="checkbox" id="solarCheck">真太阳时 ⓘ</label></div><div class="geoFields" hidden><label>北纬<input type="number" min="0" max="90" step="any" placeholder="可选"></label><label>东经<input type="number" min="73" max="136" step="any" placeholder="73–136"></label></div>`)
+ const coords=new Map([['北京',[39.90,116.40]],['上海',[31.23,121.47]],['广州',[23.13,113.26]],['深圳',[22.54,114.06]],['西安',[34.26,116.40]],['成都',[30.57,104.07]],['重庆',[29.56,106.55]],['杭州',[30.27,120.16]],['武汉',[30.59,114.31]],['南京',[32.06,118.80]],['天津',[39.09,117.20]],['郑州',[34.75,113.62]]]);
+ mountRegions(place,coords)
+ const panel=form.querySelector('.geoFields'),[lat,lon]=panel.querySelectorAll('input'),check=id('solarCheck'),edit=id('editGeo'),save=id('rememberBirth'),submit=form.querySelector('button.primary')
+ function expand(on){panel.hidden=!on;edit.setAttribute('aria-expanded',String(on))}
+ edit.onclick=()=>expand(panel.hidden)
+ function city(){return coords.get(place.value.trim())||coords.get(place.value.trim().replace(/市$/,''))}
+ function preview(){
+   const x=fields.lon.value, y=lat.value
+   id('geoText').textContent=(y?'北纬'+Number(y).toFixed(2)+'° ':'')+(x?'东经'+Number(x).toFixed(2)+'°':'未设置')
+   let text='—';if(fields.birth.value&&fields.time.value){text='请选择地点或填写经度';if(x){try{text='约 '+timestamp(generate({birth:fields.birth.value,time:fields.time.value,sex:fields.sex.value,correction:1,lon:x,ziRule:fields.ziRule.value}).clock)}catch{ text='请检查日期和经度' }}}
+   id('solarPreview').textContent=text
+   if(id('inputMode').value!=='pillars')submit.textContent='确认排盘'
+ }
+ function apply(){fields.lon.value=lon.validity.valid?lon.value:'';fields.correction.value=check.checked?'1':'0';lon.required=check.checked;if(check.checked&&!fields.lon.value)expand(true);fields.correction.dispatchEvent(new Event('change',{bubbles:true}));previewHour();preview()}
+ place.addEventListener('input',()=>{if(place.value===place.defaultValue)check.checked=false;const pair=city();lat.value=pair?.[0]??'';lon.value=pair?.[1]??'';apply()});lon.oninput=apply;lat.oninput=preview;check.onchange=apply
+ function sync(){check.checked=fields.correction.value==='1';lon.value=fields.lon.value;lon.required=check.checked;const pair=city();if(!lon.value&&pair){lon.value=pair[1];fields.lon.value=lon.value}if(pair&&+lon.value===pair[1])lat.value=pair[0];else if(!lon.value)lat.value='';if(check.checked&&!lon.value)expand(true);preview()}
+ document.addEventListener('click',e=>{if(!panel.contains(e.target))setTimeout(sync,0)})
+ form.addEventListener('reset',()=>setTimeout(()=>{fields.lon.value=lat.value=lon.value='';fields.correction.value='0';expand(false);sync()},0));form.addEventListener('change',()=>setTimeout(preview,0))
+ form.addEventListener('submit',event=>{
+   if(event.submitter!==submit||!save.checked||id('inputMode').value==='pillars')return
+   setTimeout(()=>{
+     if(id('result').hidden)return
+     save.checked=false
+     id('saveChartCase').click()
+   },0)
+ },true)
+ sync()
+})()

@@ -1,7 +1,7 @@
 ;(()=>{
  const el=id=>document.getElementById(id),mode=el('inputMode'),form=el('form'),moment=el('birthMoment'),q=el('pillarQuery'),fields=form.elements
  const box=document.createElement('div');box.id='timePicker';el('solarLabel').before(box)
- box.innerHTML=`<div class="pickBar"><input autocomplete="off" aria-label="出生时间" id="pickText"><button type="button" aria-label="展开选择器"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button></div><div class="pickPanel" hidden><div class="pickBody"></div><div class="pickError" role="alert"></div><div class="pickFoot"><button type="button">清空</button><button type="button">确定</button></div></div>`
+ box.innerHTML=`<div class="pickBar"><input autocomplete="off" aria-label="出生时间" id="pickText"><button type="button" aria-label="展开选择器"></button></div><div class="pickPanel" hidden><div class="pickBody"></div><div class="pickError" role="alert"></div><div class="pickFoot"><button type="button">清空</button><button type="button">确定</button></div></div>`
  const [text,arrow,panel,body,error,clear,ok]=['input','button','.pickPanel','.pickBody','.pickError','.pickFoot button','.pickFoot button:last-child'].map(s=>box.querySelector(s))
  const pad=n=>String(n).padStart(2,'0'),now=()=>new Date(Date.now()+28800000).toISOString().slice(0,16)
  const names='正 二 三 四 五 六 七 八 九 十 冬 腊'.split(' '),digits='一二三四五六七八九十'

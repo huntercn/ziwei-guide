@@ -13,7 +13,6 @@ html[data-theme=night] body{--tone:#f6cf8b;--wash:#283c53;--text:#f4f6fb;--paper
 .appRail .themePicker{margin:24px auto 0 8px}
 .appRail .siteNav>button{position:absolute;right:12px;top:20px;padding:4px 8px;background:transparent;color:var(--sub);border:1px solid var(--line)}
 body #pendingNotice[hidden]{display:none!important}
-body .contactAction button{padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--tone);background:var(--paper);cursor:pointer}
 body .appRail{background:var(--paper);font:15px/1.6 system-ui;color:var(--text);border-radius:18px;min-width:0}
 body .appRail .siteNav{justify-content:flex-start;gap:4px;min-height:0;box-sizing:border-box;max-height:100dvh;overflow-y:auto;flex-wrap:nowrap;width:100%}
 body .appRail .siteNav>*{flex:none;box-sizing:border-box;cursor:pointer}
@@ -31,7 +30,14 @@ body.appView main button,#result.appView .chartNav button{border-radius:10px}
 #result.appView .chartNav{display:flex;flex-wrap:wrap;gap:10px;background:var(--paper);padding:10px 0;margin:0 0 15px}
 #result.appView .chartNav button{background:var(--wash);color:var(--tone);border:1px solid var(--line);padding:9px 16px}
 #result.appView #chartWorkspace>*{min-width:0}
-@media(min-width:901px){body:has(.appView:not([hidden])>.compact),body.appView:has(>.compact){--rail:68px}#entryPage.appView{grid-template-columns:var(--rail) minmax(0,1fr)}body .appRail.compact .siteNav>:not(:first-child),#entryPage .appRail.compact .siteNav>:not(:first-child){display:none!important}}
+@media(min-width:901px){body:has(.appView:not([hidden])>.compact),body.appView:has(>.compact){--rail:68px}#entryPage.appView{grid-template-columns:var(--rail) minmax(0,1fr)}
+.appRail.compact .siteNav>:is(small,.themePicker,.railLabel),.appRail.compact .siteNav :is(a,button)>:not(.railIcon,img){display:none!important}
+:is(#entryPage,body) .appRail.compact .siteNav{padding:12px 0;align-items:center;overflow-x:hidden;scrollbar-width:thin}
+:is(#entryPage,body) .appRail.compact .siteNav>:is(a,button){position:static;display:flex;align-items:center;justify-content:center;padding:0;margin:0;gap:0;width:42px;height:42px;min-height:42px;border-radius:10px}
+:is(#entryPage,body) .appRail.compact .siteNav>:is(a,button[data-pending]){font-size:0!important;letter-spacing:0;border:0}
+:is(#entryPage,body) .appRail.compact .siteNav>:is(a,button)::before,:is(#entryPage,body) .appRail.compact .siteNav>:is(a,button)::after{content:none!important}
+.appRail.compact .siteNav .railIcon{display:block;width:21px;height:21px;color:inherit}
+}
 @media(max-width:900px){
 .appRail .siteNav{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px;gap:6px}
 .appRail .siteNav a,.appRail .siteNav a[aria-current],.appRail .themePicker{margin:0;padding:8px}
@@ -47,8 +53,6 @@ body #pendingNotice{position:fixed;inset:24px 0 auto;z-index:10000;margin:auto;w
 .appRail .siteNav button[data-pending]{position:static;display:flex;gap:10px;align-items:center;text-align:left;padding:11px 15px;background:transparent;color:var(--text);font:inherit;border:0;border-radius:10px;white-space:nowrap}
 .appRail .railLabel{padding:12px 15px 4px}
 #entryPage button[data-pending]:hover,.appRail .siteNav button[data-pending]:hover{background:var(--wash);color:var(--tone)}
-body .contactAction{position:fixed;bottom:16px;right:16px;z-index:5}
-body .contactAction button{display:flex;align-items:center;gap:6px;box-shadow:0 3px 12px #0001}
 .appRail .siteNav{max-height:100vh;overflow-y:auto;box-sizing:border-box}
 .appRail .railLabel{display:none}
 .appRail .siteNav button[data-pending]{padding:8px;font-size:14px;gap:5px}
@@ -69,3 +73,24 @@ body .appRail .siteNav .themePicker{position:absolute;top:6px;right:8px;margin:0
  html body .appRail .siteNav .themePicker select{position:static;max-width:130px}
  html body .appRail .siteNav a:not(.siteHome),html body .appRail .siteNav button[data-pending]{flex:0 0 auto!important;width:auto!important;font-size:14px;padding:8px}
 }
+
+.siteNav .railIcon{display:none}
+
+/* Shared dropdown artwork */
+:root{--dropdown-icon:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAD5SURBVFiF7ZTPEoIgEId/y4tFUx3690zaMyl6UEd6MbaDWY2JQnap2e/EDMvywS4AgiAIgvDb0NSkMU3KxCsCaTAux+MmXbJZVlaamJI+n1POnvc7+xqjZnS7xfdxXtTtpzLGNKli1b7mI6ZkGOcVyspKv/uRNkXDxjRprAwIb5sT0zVY6LzfWTAuo5OEJEQqKyudF3U7JuNjsocA/+kAgMH2dNiuY9cBgCO3HvZPkFBI8mHDf3qIYKGevKifTTki5ZSzj1fkiZl7qVFCQMBtefCVaLFQrNRcib4i1DNZws4m+jNdJAT4byu0RF8XGkrFlkgQBEEQ/o0bAtl/TCLFfDQAAAAASUVORK5CYII=')}
+#entryPage :is(.pickBar button,.regionBox>button,#editGeo)::after,details>summary::before{
+ content:'';display:inline-block;width:18px;height:18px;flex:none;vertical-align:middle;
+ background-color:currentColor;mask:var(--dropdown-icon) center/contain no-repeat;pointer-events:none
+}
+#entryPage :is(.pickBar button,.regionBox>button,#editGeo)[aria-expanded=true]::after{transform:rotate(180deg)}
+#entryPage #form .regionBox>button{display:grid;place-items:center;padding:0}
+details>summary{list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{margin-right:5px}
+details[open]>summary::before{transform:rotate(180deg)}
+select:not([multiple]):not([size]){
+ appearance:none!important;background-image:var(--dropdown-icon)!important;background-repeat:no-repeat!important;
+ background-position:right 7px center!important;background-size:16px 16px!important;padding-inline-end:27px!important
+}
+#entryPage #form #timePicker .monthNav select{width:5.2em;background-position:right center!important;padding-inline-end:16px!important}
+#entryPage #form #timePicker .fourCols select{padding-inline:0!important;padding-bottom:8px;background-position:center bottom 2px!important;background-size:13px!important;text-align:center}

@@ -49,8 +49,7 @@ body:has(#entryPage:not([hidden])){max-width:none!important;margin:0!important;p
 #entryPage .categoryChoice button{width:100%;text-align:left;padding:11px 14px}
 #entryPage #form .row{grid-template-columns:1fr;justify-items:stretch}#entryPage .saveOption{justify-content:center}
 #entryPage .saveOption button,#entryPage .caseShortcuts button{border:0;color:var(--sub)}
-.caseShortcuts{border:1px solid var(--line);border-radius:20px;padding:8px 24px}.caseShortcuts>div{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:4px;flex-wrap:wrap}.caseShortcuts>div+div{border-top:1px solid var(--line)}
-#entryPage .contactAction{position:fixed;bottom:16px;right:16px;z-index:5}#entryPage .contactAction button{display:flex;align-items:center;gap:6px;box-shadow:0 3px 12px #0001}
+.caseShortcuts{border:1px solid var(--line);border-radius:20px;padding:8px 24px}.caseShortcuts>div{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:4px;flex-wrap:wrap}
 @media(min-width:901px){#entryPage.compact .siteNav>button[data-pending]{display:none}#entryPage .siteNav{max-height:100vh;overflow-y:auto;box-sizing:border-box}}
 @media(max-width:900px){#entryPage .railLabel{display:none}#entryPage .siteNav button[data-pending]{padding:8px;font-size:14px;gap:5px}#entryPage .entryGrid{padding-bottom:76px}}
 @media(max-width:680px){.extraRow,#entryPage #form .segments:has(.todayAction){grid-template-columns:1fr;gap:6px;text-align:left}#entryPage #form .segments:has(.todayAction){grid-template-columns:1fr auto}#form .segments:has(.todayAction)>label{grid-column:1/-1}#entryPage #form .segments:has(.todayAction) button{padding:8px 10px}.extraRow>div{gap:6px}}
@@ -83,7 +82,7 @@ body:has(#entryPage:not([hidden])){max-width:none!important;margin:0!important;p
 #entryPage #form :is(#solarLabel,#lunarFields,#pillarLabel,#pillarResults){display:none!important}
 #timePicker{position:relative;margin-left:132px;min-width:0;color:var(--text);font-size:14px}
 .pickBar{position:relative}.pickBar button{position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;padding:0;line-height:1;border:none;background:none;color:var(--sub)}
-.pickBar button[aria-expanded=true] svg{transform:rotate(180deg)}
+
 #entryPage #form #pickText{padding-right:40px}
 .pickPanel{position:absolute;top:calc(100% + 8px);left:0;z-index:45;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #12253921;padding:12px;width:min(560px,100%);box-sizing:border-box;max-height:70vh;overflow:auto}
 .pickFoot{display:flex;justify-content:flex-end;gap:12px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
@@ -116,9 +115,41 @@ body:has(#entryPage:not([hidden])){max-width:none!important;margin:0!important;p
 @media(max-width:680px){#timePicker .pickPanel:has(.calGrid){left:50%;transform:translateX(-50%)}}
 @container(max-width:420px){.clockList{padding-inline:1px}.clockCols{padding-inline:1px}.days{padding-inline:1px}#timePicker .days button{font-size:12px}}
 
-#entryPage #form label:has(>select[name=correction]),#entryPage #form .categoryChoice{position:relative}
-#entryPage #form select[name=correction],#entryPage #form .categoryChoice button{appearance:none;padding-right:40px;height:44px;box-sizing:border-box;cursor:pointer}
-#entryPage #form label:has(>select[name=correction])::after,#entryPage #form .categoryChoice::after{
+#entryPage #form .categoryChoice{position:relative}
+#entryPage #form .categoryChoice button{appearance:none;padding-right:40px;height:44px;box-sizing:border-box;cursor:pointer}
+#entryPage #form .categoryChoice::after{
  content:'';position:absolute;right:11px;bottom:13px;width:18px;height:18px;pointer-events:none;
- background:var(--text);mask:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAD5SURBVFiF7ZTPEoIgEId/y4tFUx3690zaMyl6UEd6MbaDWY2JQnap2e/EDMvywS4AgiAIgvDb0NSkMU3KxCsCaTAux+MmXbJZVlaamJI+n1POnvc7+xqjZnS7xfdxXtTtpzLGNKli1b7mI6ZkGOcVyspKv/uRNkXDxjRprAwIb5sT0zVY6LzfWTAuo5OEJEQqKyudF3U7JuNjsocA/+kAgMH2dNiuY9cBgCO3HvZPkFBI8mHDf3qIYKGevKifTTki5ZSzj1fkiZl7qVFCQMBtefCVaLFQrNRcib4i1DNZws4m+jNdJAT4byu0RF8XGkrFlkgQBEEQ/o0bAtl/TCLFfDQAAAAASUVORK5CYII=') center/contain no-repeat;
+ background:var(--text);mask:var(--dropdown-icon) center/contain no-repeat;
 }
+
+#entryPage #form .dstOption{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 auto;cursor:pointer;color:var(--text);font-size:14px;white-space:nowrap}
+#entryPage #form .dstOption input[type=checkbox]{appearance:auto;width:16px;height:16px;padding:0;margin:0;cursor:pointer;accent-color:var(--tone)}
+#entryPage #form .dstOption span{color:var(--sub);font-size:13px}
+
+@media(min-width:681px){#form>.placeField input{grid-column:2}}
+
+.geoInfo,.geoFields{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-left:132px;flex-wrap:wrap;color:var(--sub);font-size:14px;line-height:1.8}
+#entryPage #form #editGeo{padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#entryPage #form #editGeo:hover{color:var(--tone)}.geoFields label{flex:1;min-width:100px}
+#entryPage #form :is(.geoInfo,.saveOption) label{display:flex;flex-direction:row;align-items:center;gap:6px;color:var(--text);cursor:pointer;white-space:nowrap}
+#entryPage #form :is(.geoInfo,.saveOption) input[type=checkbox]{width:16px;height:16px;margin:0;padding:0;accent-color:var(--tone)}
+#entryPage #form .placeField{margin-bottom:-7px}
+@media(max-width:680px){.geoInfo,.geoFields{margin-left:0}.geoInfo{font-size:13px}}
+
+#form>div:has(#ziDisplay) #birthHour:empty{display:none}
+@media(min-width:681px){#form>div:has(#ziDisplay){margin-inline-start:132px}}
+#entryPage #form .regionBox{position:relative;min-width:0;margin-bottom:-7px}
+@media(min-width:681px){#entryPage #form .regionBox{margin-left:132px}}
+#entryPage #form .regionBox input{width:100%;padding-right:42px;box-sizing:border-box}
+#entryPage #form .regionBox button{background:transparent;color:var(--text);border:0;box-shadow:none;padding:8px;text-align:left;line-height:1.45;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:15px}
+#entryPage #form .regionBox>button{position:absolute;right:0;top:0;height:100%;width:40px;text-align:center;color:var(--sub)}
+
+#regionMenu{position:absolute;z-index:50;top:calc(100% + 6px);inset-inline:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 32px #10293820;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#regionMenu>div{height:min(300px,38vh);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#entryPage #form #regionMenu button{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:42px;border-radius:7px;margin:0 0 3px}
+#regionMenu>div:not(:last-child) button:after{content:'›';opacity:.65}
+#entryPage #form #regionMenu button:is(:hover,[aria-pressed=true]){background:var(--wash);color:var(--tone);font-weight:600}
+@media(max-width:550px){#regionMenu{gap:3px;padding:5px}#entryPage #form #regionMenu button{font-size:13px;padding:5px}}
+
+#entryPage #form>#dates{min-width:0;overflow-wrap:anywhere}
+@media(min-width:681px){#entryPage #form>#dates{margin-inline-start:132px;width:auto}}
