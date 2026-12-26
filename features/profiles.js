@@ -8,7 +8,7 @@ function cleanCase(value){
  if(typeof val!=='string'||val.length>max||/[\r\n]/.test(val))throw Error('命例字段格式有误。')
  v[key]=val
  }
- if(!['男','女'].includes(v.sex)||!['0','1'].includes(v.correction)||!['0','23'].includes(v.ziRule)||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v.time)||!/^\d{4}-\d\d-\d\d$/.test(v.birth))throw Error('请核对出生资料和换日规则。')
+ if(!['男','女'].includes(v.sex)||!['0','1','2'].includes(v.correction)||!['0','23'].includes(v.ziRule)||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v.time)||!/^\d{4}-\d\d-\d\d$/.test(v.birth))throw Error('请核对出生资料和换日规则。')
  if(v.lon!==''&&(!/^\d+(\.\d+)?$/.test(v.lon)||+v.lon<73||+v.lon>136))throw Error('经度须在 73 到 136 之间。')
  const chart=generate(v)
  let when=null
@@ -97,7 +97,7 @@ function previewRestore(records){
 }
 function caseDescription(entry){
  const p=entry.profile
- return (p.nickname||'命主')+' · '+p.sex+' · '+p.birth+' '+p.time+'　'+(p.correction==='1'?'真太阳时 '+p.lon+'°':'北京时间')+' · '+(p.ziRule==='23'?'23 点':'零点')+'换日'+(entry.when?' · '+levels[entry.when.k]+' '+timestamp(entry.when.t):'')
+ return (p.nickname||'命主')+' · '+p.sex+' · '+p.birth+' '+p.time+'　'+(+p.correction?correctionLabel(p.correction)+' '+p.lon+'°':'北京时间')+' · '+(p.ziRule==='23'?'23 点':'零点')+'换日'+(entry.when?' · '+levels[entry.when.k]+' '+timestamp(entry.when.t):'')
 }
 $('backupOpen').onclick=()=>caseAction(()=>{
  const items=readCases()
@@ -222,7 +222,7 @@ function renderCases(){
  open.title='载入 '+caseDescription(entry);open.onclick=()=>caseAction(()=>loadCase(entry))
  open.querySelector('b').textContent=name;open.querySelector('i').textContent=p.sex
  open.querySelector('small').textContent='公历 '+p.birth+' '+p.time
- open.querySelector('small:last-child').textContent=[entry.group,p.correction==='1'?'真太阳时':'北京时间',p.ziRule==='23'?'子初换日':'零点换日'].filter(Boolean).join(' · ')
+ open.querySelector('small:last-child').textContent=[entry.group,correctionLabel(p.correction),p.ziRule==='23'?'子初换日':'零点换日'].filter(Boolean).join(' · ')
  open.querySelector('.recordAnimal').textContent=animal
  const grid=open.querySelector('.recordPillars');grid.title='年柱 · 月柱 · 日柱 · 时柱'
  for(const pillar of chart.pillars)for(const char of pillar){
@@ -266,11 +266,11 @@ function editSavedCase(entry){
  const dialog=document.createElement('dialog')
  dialog.id='caseEditor'
  dialog.setAttribute('aria-labelledby','caseEditTitle')
- dialog.innerHTML='<form><strong id="caseEditTitle">修改命例</strong><label>命主<input name="nickname" maxlength="20" placeholder="命主"></label><label>性别<select name="sex"><option>男</option><option>女</option></select></label><label class="wide">公历生辰 · 北京时间<input type="datetime-local" name="moment" required min="1902-01-01T00:00" max="2099-12-31T23:59"></label><label class="wide">出生地<input name="place" maxlength="40"></label><label>校时<select name="correction"><option value="0">北京时间</option><option value="1">真太阳时（近似）</option></select></label><label>东经<input name="lon" type="number" min="73" max="136" step="any" placeholder="校时必填"></label><label class="wide">换日规则<select name="ziRule"><option value="0">零点换日</option><option value="23">23 点换日</option></select></label><div role="alert"></div><div><button type="button">取消</button> <button class="primary" type="submit">保存修改</button></div></form>'
+ dialog.innerHTML='<form><strong id="caseEditTitle">修改命例</strong><label>命主<input name="nickname" maxlength="20" placeholder="命主"></label><label>性别<select name="sex"><option>男</option><option>女</option></select></label><label class="wide">公历生辰 · 北京时间<input type="datetime-local" name="moment" required min="1902-01-01T00:00" max="2099-12-31T23:59"></label><label class="wide">出生地<input name="place" maxlength="40"></label><label>校时<select name="correction"><option value="0">北京时间</option><option value="2">临潼基准校时</option><option value="1">天文真太阳时</option></select></label><label>东经<input name="lon" type="number" min="73" max="136" step="any" placeholder="校时必填"></label><label class="wide">换日规则<select name="ziRule"><option value="0">零点换日</option><option value="23">23 点换日</option></select></label><div role="alert"></div><div><button type="button">取消</button> <button class="primary" type="submit">保存修改</button></div></form>'
  const editor=dialog.querySelector('form'),fields=editor.elements,p=entry.profile
  for(const key of ['nickname','sex','place','correction','lon','ziRule'])fields[key].value=p[key]
  fields.moment.value=p.birth+'T'+p.time
- fields.correction.onchange=()=>{fields.lon.required=fields.correction.value==='1'}
+ fields.correction.onchange=()=>{fields.lon.required=!!+fields.correction.value}
  fields.correction.onchange()
  dialog.onclose=()=>dialog.remove()
  editor.querySelector('button').onclick=()=>dialog.close()

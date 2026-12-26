@@ -5,7 +5,7 @@
  const catalog={...window.cityIndex,...window.cityLongitudes}
  const featured=new Set('喀什 和田 伊宁 乌鲁木齐 拉萨 格尔木 芒市 西宁 成都 西安 郑州 武汉 北京 杭州 上海 长春 哈尔滨 抚远'.split(' '))
  const scope=el('scope')
- const cities=Object.entries(catalog).map(([name,x])=>({name,lon:x/1e6,relative:Math.round((x-window.cityLongitudes[center])*240/1e6),delta:solarCorrection(0,x/1e6,0).longitudeSeconds})).sort((a,b)=>a.name.localeCompare(b.name,'zh-CN'))
+ const cities=Object.entries(catalog).map(([name,x])=>({name,lon:x/1e6,relative:lintongCorrection(x/1e6).totalSeconds,delta:solarCorrection(0,x/1e6,0).longitudeSeconds})).sort((a,b)=>a.name.localeCompare(b.name,'zh-CN'))
  for(const c of cities)city.add(new Option(c.name,c.name))
  city.value=center
  const station=cities.find(c=>c.name===center)

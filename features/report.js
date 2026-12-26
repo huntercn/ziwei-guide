@@ -12,7 +12,7 @@ function buildProfileReport(x,includeYears,hideIdentity,current){
  }
  const item=(label,value)=>'<div><small>'+label+'</small><strong>'+e(value)+'</strong></div>'
  const header='<header><small>紫微斗数　/　出生盘</small><h1>'+e(title)+'</h1><p>'+e([p.sex,bureau,'命宫 '+Z[x.life],'身宫 '+Z[x.body],hideIdentity?'':p.place].filter(Boolean).join('　'))+'</p></header>'
- const info='<div class="facts">'+item('北京时间',timestamp(x.input))+item(+p.correction?'真太阳时（约）':'排盘时间',timestamp(x.clock))+item('排盘农历',gs(x.l.y-4)+'年 '+x.l.name+x.l.d+'日 '+x.hourLabel)+item('节气四柱',x.pillars.join(' '))+item('换日规则',(p.ziRule==='23'?'23 点':'零点')+'换日'+(x.roll?' · 按次日排盘':''))+item('紫微大限',x.bureau+' 虚岁起 · '+(x.dir===1?'顺行':'逆行'))+'</div>'
+ const info='<div class="facts">'+item('北京时间',timestamp(x.input))+item(+p.correction?correctionLabel(p.correction):'排盘时间',timestamp(x.clock))+item('排盘农历',gs(x.l.y-4)+'年 '+x.l.name+x.l.d+'日 '+x.hourLabel)+item('节气四柱',x.pillars.join(' '))+item('换日规则',(p.ziRule==='23'?'23 点':'零点')+'换日'+(x.roll?' · 按次日排盘':''))+item('紫微大限',x.bureau+' 虚岁起 · '+(x.dir===1?'顺行':'逆行'))+'</div>'
  const marks=(s,z)=>{
  const grade=grades[z][s]||''
  const shifts=[x.yg,x.pg(z),x.pg(mod(z+6))].map((g,n)=>{

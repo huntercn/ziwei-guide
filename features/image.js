@@ -64,7 +64,7 @@ function makeChartPicture(x,chosen,period,privateMode){
  const center=(s,offset,size=18,color=ink,bold=false)=>label(s,600,y0+offset,size,color,bold,'center',526)
  center('阳阴'[x.yg%2]+profile.sex+'   ·   '+['','','水二','木三','金四','土五','火六'][x.bureau]+'局   ·   '+(x.dir===1?'顺行':'逆行'),42,26,green,true)
  center('钟表时间   '+timestamp(x.input),84)
- center((+profile.correction?'真太阳时约   ':'排盘时间   ')+timestamp(x.clock),115)
+ center((+profile.correction?correctionLabel(profile.correction)+' ':'排盘时间   ')+timestamp(x.clock),115)
  center(gs(x.l.y-4)+'年 '+x.l.name+x.l.d+'日 '+x.hourLabel+'   ·   '+(profile.ziRule==='23'?'23 点换日':'零点换日'),146)
  center('命宫 '+Z[x.life]+'     身宫 '+Z[x.body]+'     子年斗君 '+Z[x.duo],178)
  rect(351,y0+201,498,1,'#d0dfd9')

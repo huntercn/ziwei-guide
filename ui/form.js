@@ -32,8 +32,8 @@ function previewHour(){
  }else{
  if(!f.birth.value||!f.lon.value){out.textContent='请补全日期和经度以判定校时后的时段';return}
  try{
- const a=generate({birth:f.birth.value,time:f.time.value,sex:f.sex.value,correction:1,lon:f.lon.value})
- out.textContent='北京时间 '+hourLabel(a.input)+' → 真太阳时约 '+timestamp(a.clock)+' · '+a.hourLabel
+ const a=generate({birth:f.birth.value,time:f.time.value,sex:f.sex.value,correction:f.correction.value,lon:f.lon.value})
+ out.textContent='北京时间 '+hourLabel(a.input)+' → '+correctionLabel(f.correction.value)+' '+timestamp(a.clock)+' · '+a.hourLabel
  }catch(e){out.textContent=e.message}
  }
 }
@@ -162,7 +162,7 @@ function run(v){
  $('reportFeedback').textContent=''
  refreshBirth(null);previewHour()
  c=generate(v);transit=null;selected=c.life;topic=0;level=1
- $('banner').textContent=[v.nickname||'命主',v.sex,v.place,v.ziRule==='23'?'23 点换日':'零点换日',c.roll?'按次日 '+iso(c.chartDate)+' 排盘':'',v.birth+' '+v.time,(+v.correction?'真太阳时排盘 ':'排盘 ')+new Date(c.clock).toISOString().slice(0,+v.correction?19:16).replace('T',' '),'农历 '+gs(c.l.y-4)+'年'+c.l.name+c.l.d+'日 '+c.hourLabel].filter(Boolean).join('　')
+ $('banner').textContent=[v.nickname||'命主',v.sex,v.place,v.ziRule==='23'?'23 点换日':'零点换日',c.roll?'按次日 '+iso(c.chartDate)+' 排盘':'',v.birth+' '+v.time,(+v.correction?correctionLabel(v.correction)+'排盘 ':'排盘 ')+new Date(c.clock).toISOString().slice(0,+v.correction?19:16).replace('T',' '),'农历 '+gs(c.l.y-4)+'年'+c.l.name+c.l.d+'日 '+c.hourLabel].filter(Boolean).join('　')
  $('err').textContent=c.near?'出生临近交节，请复核交节时刻。':''
  $('intro').hidden=true;$('result').hidden=false
  if(dispose){dispose();dispose=null}

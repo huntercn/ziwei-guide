@@ -12,11 +12,11 @@ function corePanel(){
  const {profile:v,l,yg,life,bureau,input,hour,age}=c
  const num='一二三四五六七八九十',day=l.d===30?'三十':l.d===20?'二十':['初','十','廿'][Math.floor((l.d-1)/10)]+num[(l.d-1)%10]
  const date=gs(l.y-4)+'年'+(l.name.startsWith('闰')?'闰':'')+'正二三四五六七八九十冬腊'[l.n-1]+'月'+day+'日'+c.hourLabel+(c.roll?'（按次日）':'')
- const solar=v.lon&&+v.lon>=73&&+v.lon<=136?timestamp(generate({...v,correction:1}).clock):'未填经度'
+ const solar=v.lon&&+v.lon>=73&&+v.lon<=136?timestamp(generate({...v,correction:+v.correction||2}).clock):'未填经度'
  const ticks=Math.floor(age*360),other=[gs(l.y-4),gs(yg*2+1+l.n,l.n+1),...c.pillars.slice(2)]
  const colored=s=>[...s].map(k=>'<span style="color:'+['#23824d','#d03927','#a05a14','#404452','#135ac6']['0011223344420021123324'[(G+Z).indexOf(k)]]+'">'+k+'</span>').join('')
  const four=(name,arr)=>'<div>'+name+'<div class="four">'+arr.map(s=>'<span>'+colored(s)+'</span>').join('')+'</div></div>'
- const info='<strong>'+escChart(v.nickname||'命主')+'　'+'阳阴'[yg%2]+v.sex+' · '+['','','水二','木三','金四','土五','火六'][bureau]+'局</strong><br>真太阳时 ≈ '+solar+'<br>钟表时间　'+timestamp(input)+'<br>农历　'+date+'<br>命主 '+('贪狼 巨门 禄存 文曲 廉贞 武曲 破军 武曲 廉贞 文曲 禄存 巨门'.split(' ')[life])+'　身主 '+('火星 天相 天梁 天同 文昌 天机'.split(' ')[mod(l.y-4,6)])+'　子年斗君 '+Z[c.duo]
+ const info='<strong>'+escChart(v.nickname||'命主')+'　'+'阳阴'[yg%2]+v.sex+' · '+['','','水二','木三','金四','土五','火六'][bureau]+'局</strong><br>'+correctionLabel(+v.correction||2)+' ≈ '+solar+'<br>钟表时间　'+timestamp(input)+'<br>农历　'+date+'<br>命主 '+('贪狼 巨门 禄存 文曲 廉贞 武曲 破军 武曲 廉贞 文曲 禄存 巨门'.split(' ')[life])+'　身主 '+('火星 天相 天梁 天同 文昌 天机'.split(' ')[mod(l.y-4,6)])+'　子年斗君 '+Z[c.duo]
  const luck=c.luck.slice(0,8).map(o=>'<div><strong>'+colored(o.name)+'</strong><br>'+(+iso(o.t).slice(0,4)-l.y+1)+'岁<br>'+iso(o.t).slice(0,4)+'</div>').join('')
  return '<div class="center"><div class="readout">'+info+'</div><div class="pair">'+four('节气四柱',c.pillars)+four('非节气四柱',other)+'</div><div>约 '+Math.floor(ticks/360)+'年'+Math.floor(ticks%360/30)+'月'+ticks%30+'天起运 · '+(c.bd>0?'顺':'逆')+'排（虚岁）</div><div class="luck8">'+luck+'</div><div>生年 '+[...'禄权科忌'].map((s,i)=>'<strong class="h'+i+'">'+s+'</strong>').join('　')+'　↓ 离心　↑ 向心</div></div>'
 }

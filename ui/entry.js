@@ -92,7 +92,7 @@
        <time></time><svg class="caseArrow" aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg>`
      btn.querySelector('strong').textContent=name
      btn.querySelector('small').textContent=p.sex
-     btn.querySelector('.caseBasis').textContent=p.correction==='1'?'真太阳时':'北京时间'
+     btn.querySelector('.caseBasis').textContent=correctionLabel(p.correction)
      const moment=btn.querySelector('time')
      moment.dateTime=p.birth+'T'+p.time;moment.textContent=p.birth+'  '+p.time
      btn.onclick=()=>caseAction(()=>loadCase(entry))
@@ -107,7 +107,7 @@
 ;(()=>{
  const id=s=>document.getElementById(s),form=id('form'),fields=form.elements,place=fields.place,wrap=place.parentElement
  place.autocomplete='off'
- wrap.insertAdjacentHTML('afterend',`<div class="geoInfo"><div><div>真太阳时　<span id="solarPreview">—</span></div><button type="button" id="editGeo" aria-expanded="false">地址经纬　<span id="geoText"></span> </button></div><label title="按经度和均时差近似校正"><input type="checkbox" id="solarCheck">真太阳时</label></div><div id="solarDetail" hidden><strong id="solarBeijing"></strong><div id="solarSteps"></div><strong id="solarResult"></strong><a href="./clock.html" target="_blank" rel="noopener">真太阳时校时 ↗</a></div><div class="geoFields" hidden><label>北纬<input type="number" min="0" max="90" step="any" placeholder="可选"></label><label>东经<input type="number" min="73" max="136" step="any" placeholder="73–136"></label></div>`)
+ wrap.insertAdjacentHTML('afterend',`<div class="geoInfo"><div><div><span id="basisLabel">临潼基准校时</span>　<span id="solarPreview">—</span></div><button type="button" id="editGeo" aria-expanded="false">地址经纬　<span id="geoText"></span> </button></div><label title="勾选后按所选方式排盘"><input type="checkbox" id="solarCheck">启用校时</label></div><select id="chartBasis" aria-label="校时方式"><option value="2">临潼基准校时（自定义）</option><option value="1">天文真太阳时</option></select><div id="solarDetail" hidden><strong id="solarBeijing"></strong><div id="solarSteps"></div><strong id="solarResult"></strong><a href="./clock.html" target="_blank" rel="noopener">真太阳时校时 ↗</a></div><div class="geoFields" hidden><label>北纬<input type="number" min="0" max="90" step="any" placeholder="可选"></label><label>东经<input type="number" min="73" max="136" step="any" placeholder="73–136"></label></div>`)
  const coords=new Map([['北京',[39.90,116.40]],['上海',[31.23,121.47]],['广州',[23.13,113.26]],['深圳',[22.54,114.06]],['西安',[34.26,116.40]],['成都',[30.57,104.07]],['重庆',[29.56,106.55]],['杭州',[30.27,120.16]],['武汉',[30.59,114.31]],['南京',[32.06,118.80]],['天津',[39.09,117.20]],['郑州',[34.75,113.62]]]);
  for(const [name,x] of Object.entries(window.cityLongitudes))coords.set(name,[coords.get(name)?.[0],x/1e6])
  mountRegions(place,coords)
@@ -130,21 +130,22 @@
      text='请选择地点或填写经度'
      if(x)try{
 
-       const corr=solarCorrection(input-8*3600000,x)
+       const corr=chartCorrection(input-8*3600000,x,id('chartBasis').value)
        const corrected=input+corr.totalSeconds*1000
        text=new Date(corrected).toISOString().slice(0,19).replace('T',' ')
-       steps.textContent='经度修正 '+solarOffset(corr.longitudeSeconds)+' · 均时差 '+solarOffset(corr.equationSeconds)
+       steps.textContent='经度修正 '+solarOffset(corr.longitudeSeconds)+(id('chartBasis').value==='2'?' · 临潼 109.214249° · 不加均时差':' · 均时差 '+solarOffset(corr.equationSeconds))
        result.textContent='排盘采用 '+text+' · '+hourLabel(corrected)
      }catch{ text=steps.textContent='请检查日期和经度' }
-   }else if(x&&id('inputMode').value==='pillars')steps.textContent='按真太阳时反查四柱，请选择匹配的出生时段。'
+   }else if(x&&id('inputMode').value==='pillars')steps.textContent='按校正时间反查四柱，请选择匹配的出生时段。'
    id('solarPreview').textContent=enabled?'已启用':text
    if(id('inputMode').value!=='pillars')submit.textContent='确认排盘'
  }
- function apply(){fields.lon.value=lon.validity.valid?lon.value:'';fields.correction.value=check.checked?'1':'0';lon.required=check.checked;if(check.checked&&!fields.lon.value)expand(true);fields.correction.dispatchEvent(new Event('change',{bubbles:true}));previewHour();preview()}
+ function apply(){fields.lon.value=lon.validity.valid?lon.value:'';fields.correction.value=check.checked?id('chartBasis').value:'0';lon.required=check.checked;if(check.checked&&!fields.lon.value)expand(true);fields.correction.dispatchEvent(new Event('change',{bubbles:true}));previewHour();preview()}
  place.addEventListener('input',()=>{if(place.value===place.defaultValue)check.checked=false;const pair=city();lat.value=pair?.[0]??'';lon.value=pair?.[1]??'';apply()});lon.oninput=apply;lat.oninput=preview;check.onchange=apply
- function sync(){check.checked=fields.correction.value==='1';lon.value=fields.lon.value;lon.required=check.checked;const pair=city();if(!lon.value&&pair){lon.value=pair[1];fields.lon.value=lon.value}if(pair&&+lon.value===pair[1])lat.value=pair[0]??'';else if(!lon.value)lat.value='';if(check.checked&&!lon.value)expand(true);preview()}
+ id('chartBasis').onchange=()=>{id('basisLabel').textContent=correctionLabel(id('chartBasis').value);check.dispatchEvent(new Event('change',{bubbles:true}))}
+ function sync(){check.checked=!!+fields.correction.value;if(check.checked)id('chartBasis').value=fields.correction.value;id('basisLabel').textContent=correctionLabel(id('chartBasis').value);lon.value=fields.lon.value;lon.required=check.checked;const pair=city();if(!lon.value&&pair){lon.value=pair[1];fields.lon.value=lon.value}if(pair&&+lon.value===pair[1])lat.value=pair[0]??'';else if(!lon.value)lat.value='';if(check.checked&&!lon.value)expand(true);preview()}
  document.addEventListener('click',e=>{if(!panel.contains(e.target))setTimeout(sync,0)})
- form.addEventListener('reset',()=>setTimeout(()=>{fields.lon.value=lat.value=lon.value='';fields.correction.value='0';expand(false);sync()},0));form.addEventListener('change',()=>setTimeout(preview,0));form.addEventListener('input',()=>queueMicrotask(preview))
+ form.addEventListener('reset',()=>setTimeout(()=>{fields.lon.value=lat.value=lon.value='';fields.correction.value='0';id('chartBasis').value='2';expand(false);sync()},0));form.addEventListener('change',()=>setTimeout(preview,0));form.addEventListener('input',()=>queueMicrotask(preview))
  form.addEventListener('submit',event=>{
    if(event.submitter!==submit||!save.checked||id('inputMode').value==='pillars')return
    setTimeout(()=>{

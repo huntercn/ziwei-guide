@@ -17,3 +17,10 @@ function solarOffset(seconds){
  const n=Math.round(seconds)
  return (n<0?'−':'+')+new Date(Math.abs(n)*1000).toISOString().slice(11,19)
 }
+
+function lintongCorrection(lon){
+ const longitudeSeconds=(Number(lon)-109.214249)*240
+ return {longitudeSeconds,equationSeconds:0,totalSeconds:Math.round(longitudeSeconds)||0}
+}
+function chartCorrection(ms,lon,mode){return +mode===2?lintongCorrection(lon):solarCorrection(ms,lon)}
+function correctionLabel(mode){return +mode===2?'临潼基准校时':+mode===1?'天文真太阳时':'北京时间'}

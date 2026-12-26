@@ -1,5 +1,5 @@
 function birthClock(v,t){
- const clock=t+(+v.correction?solarCorrection(t-8*3600000,v.lon).totalSeconds*1000:0)
+ const clock=t+(+v.correction?chartCorrection(t-8*3600000,v.lon,v.correction).totalSeconds*1000:0)
  const roll=v.ziRule==='23'&&new Date(clock).getUTCHours()===23
  const chartDate=clock+(roll?D:0)
  return {clock,roll,chartDate}
@@ -7,7 +7,7 @@ function birthClock(v,t){
 function generate(v){
  const t=Date.parse(v.birth+'T'+v.time+'Z'),y=new Date(t).getUTCFullYear()
  if(!Number.isFinite(t)||iso(t)!==v.birth||y<1902||y>2099)throw Error('请检查公历生日和出生时间')
- if(+v.correction&&(!v.lon||!Number.isFinite(+v.lon)||+v.lon<73||+v.lon>136))throw Error('真太阳时模式请填写出生地经度')
+ if(+v.correction&&(!v.lon||!Number.isFinite(+v.lon)||+v.lon<73||+v.lon>136))throw Error('校时模式请填写出生地经度')
  const {clock,roll,chartDate}=birthClock(v,t)
  const l=lunar(chartDate),hour=mod(Math.floor((new Date(clock).getUTCHours()+1)/2)),yg=mod(l.y-4,10),life=mod(l.n+1-hour),body=mod(l.n+1+hour),dir=(yg%2===0)===(v.sex==='男')?1:-1
  const pg=z=>mod(yg*2+2+mod(z-2),10),bureau=[4,2,6,5,3][mod(Math.floor(pg(life)/2)+Math.floor(life/2)%3,5)]
@@ -33,7 +33,7 @@ function generate(v){
 function pillarWindows(key,v){
  const cycle=range(60,i=>gs(i)),parts=key.match(/../g)
  if(key.length!==8||!parts||!parts.every(p=>cycle.includes(p)))throw Error('请按年月日时顺序输入四组有效干支，如 甲辰 丙寅 甲子 甲子')
- if(+v.correction&&(!v.lon||!(+v.lon>=73&&+v.lon<=136)))throw Error('请先填写真太阳时校正所需的东经')
+ if(+v.correction&&(!v.lon||!(+v.lon>=73&&+v.lon<=136)))throw Error('请先填写校时校正所需的东经')
  const [year,month,day,hour]=parts,mi=mod(Z.indexOf(month[1])-2),windows=[]
  for(let y=1901;y<=2099;y++){
   if(gs(y-4)!==year||gs(mod(y-4,10)*2+2+mi,mi+2)!==month)continue
