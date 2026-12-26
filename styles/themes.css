@@ -1,0 +1,103 @@
+:root{--paper:#f6f3ed;--surface:#fffefa;--soft:#f0ebe3;--text:#292724;--muted:#645e57;--rule:#dcd5ca;--brand:#282725;--accent:#aa342d;--on:#fffdf8;--focus:#b83a32;--wash:#f8e8e3;--hero:#302e2a;--gold:#ffc6af;--plot:#fffefa}
+:root[data-theme=navy]{--paper:#f2f5f9;--surface:#fff;--soft:#e8eef5;--text:#182e48;--muted:#51647b;--rule:#cfd9e3;--brand:#192e4b;--accent:#815c20;--on:#fff;--focus:#bc924a;--wash:#fbf1db;--hero:#192e4b;--gold:#edce90;--plot:white}
+:root[data-theme=night]{color-scheme:dark;--paper:#121722;--surface:#1c2433;--soft:#263248;--text:#edf1f9;--muted:#b7c4d8;--rule:#394962;--brand:#d5b778;--accent:#f0cc87;--on:#171f2d;--focus:#d5b778;--wash:#40372b;--hero:#202d46;--gold:#f4d798;--plot:#f5f7fc}
+@media screen{
+html[data-theme],html[data-theme] body{background:var(--paper);color:var(--text)}
+html[data-theme] .siteNav{display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:var(--surface);border-color:var(--rule);color:var(--text);padding:6px}
+html .siteNav>a{flex:1 1 auto;text-align:center;color:var(--text);background:transparent;border-radius:7px;white-space:nowrap}
+html .siteNav>a:hover{background:var(--soft);color:var(--accent)}
+html .siteNav>a[aria-current=page],html .stemTabs a[aria-current=true]{background:var(--brand);color:var(--on);box-shadow:inset 0 -3px var(--focus)}
+html .siteNav .siteHome{font-family:'Songti SC',SimSun,serif;font-weight:bold;color:var(--text)}
+html .siteNav .themePicker{display:flex;align-items:center;position:relative;flex:0 0 auto;margin:0;min-width:0;padding:0}
+html .themePicker>span{pointer-events:none;position:absolute;left:10px;width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,var(--focus) 50%,var(--hero) 50%);box-shadow:0 0 0 1px var(--rule)}
+html .siteNav .themePicker select{cursor:pointer;font:500 13px/1.4 system-ui;color:var(--text);width:116px;height:35px;padding:4px 4px 4px 28px;background:var(--soft);border:1px solid var(--rule);border-radius:7px;margin:0}
+html[data-theme] :is(h1,h2,h3,h4,summary,legend,label){color:var(--text)}
+html[data-theme=ink] :is(h1,h2,h3){font-family:'Songti SC',SimSun,serif;letter-spacing:.055em}
+html[data-theme] :is(button,input,select,textarea,dialog,article,.guide,.stemTabs a,.matrixScroll,#form,#caseShelf,#reportTools,#caseEditor,#backupPicker,#stemDetail.hasReport,#stemDetail section,.termCard,.directory main a){background-color:var(--surface);color:var(--text);border-color:var(--rule)}
+html[data-theme] :is(#form,#caseShelf,.directory main a,article){box-shadow:0 3px 12px #11182705}
+html[data-theme] :is(input,select,button,textarea,a):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+html[data-theme] :is(button.primary,#pickExport,#reportSave,#form button.primary,#caseEditor .primary){background:var(--brand);border-color:var(--brand);color:var(--on)}
+html[data-theme=ink] button.primary{--brand:#a9332d}
+html[data-theme] :is(input,textarea)::placeholder{color:var(--muted)}
+html[data-theme] :is(#caseShelf p,#caseShelf small,#caseList,#caseShelf summary,#caseList span,#caseList button,#caseShelf button:not(.primary),#dates,#birthHour,.directory main p,.directory main small,body>header small,body>main>p,#analysis>p,#stems>p,#stems th small,#stemDetail p,#stemDetail small,#branches .note){color:var(--muted)}
+html[data-theme] :is(#caseList>div,#caseList button,#caseEditor,#pickList,.qa){border-color:var(--rule)}
+html[data-theme] :is(#caseList button:last-child,#changeZi,.directory main a strong,body>main a){color:var(--accent)}
+html[data-theme] :is(#pickList label:has(:checked),#stemDetail .splitReport>div,.dialogBar,#restorePreview){background:var(--soft);color:var(--text)}
+html[data-theme] input[type=checkbox]{accent-color:var(--focus)}
+html[data-theme] .hero{background:linear-gradient(120deg,var(--hero),color-mix(in srgb,var(--hero) 86%,var(--focus)));color:white;border-top:3px solid var(--focus)}
+html[data-theme] .hero :is(h1,p,small){color:#f7f5ef}html[data-theme] .hero a{color:var(--gold)}
+html[data-theme] #stemDetail header b{color:var(--accent)}html[data-theme] #stems th:first-child{background:var(--surface)}html[data-theme] #stems .mine th{background:var(--brand);color:var(--on)}
+html[data-theme] #stems .mine button{box-shadow:inset 0 0 0 2px var(--focus)}
+html[data-theme] :is(#stems .high,#stems .mid,#stems .bond,#stems .low,#priority,#cards .priorityCard,#bonds button){color:#233b39}
+html[data-theme] #stems .low{color:#942f24}html[data-theme] #priority h2,html[data-theme] .priorityCard h3{color:#202d39}
+html[data-theme=night] #cards article:not(.priorityCard) :is(p,small,.condition,em),html[data-theme=night] :is(#lookup p,#legend,#dayMatch,#pickCount){color:var(--muted)}
+html[data-theme=night] :is(#lookup span,article header span:not(.grade)){color:#27443e}
+html[data-theme=night] :is(#lite,#advanced,#zwgraphs){color:#193c37;background:var(--plot);color-scheme:light;--surface:#fff;--text:#193c37;--muted:#49605e;--rule:#cfdbdf;--brand:#192e4b;--on:white;--soft:#e8eef5}
+@media(max-width:720px){html[data-theme] .siteNav .siteHome{order:-2;flex:1 1 45%;justify-content:flex-start}html .siteNav .themePicker{order:-1}html[data-theme] .siteNav>a:not(.siteHome){font-size:13px;flex:1 1 20%;padding:7px 3px}html .siteNav .themePicker select{width:106px;font-size:12px}}
+}@media print{.themePicker{display:none!important}}
+
+/* Night controls and text on mixed light and dark surfaces */
+@media screen {
+html[data-theme=night]{--muted:#c5d1e5;--rule:#536681;--focus:#f5d18d}
+html[data-theme=night] :is(#form,#caseShelf,#caseEditor,#backupPicker,.chartNav,#reportTools,body>header,.siteNav) :is(button,input,select,textarea):not(.primary):not(#pickExport):not(#reportSave){background:#28364c;color:#f3f6ff;border-color:#7589a7}
+html[data-theme=night] :is(#form,#caseShelf,#caseEditor,#backupPicker,.chartNav,#reportTools,.siteNav) :is(button,select):enabled:hover{background:#3b506c;color:#fff;border-color:#f2cd87}
+html[data-theme=night] :is(#form,#caseShelf,#caseEditor,#backupPicker,.chartNav,#reportTools) :is(button.primary,button[aria-pressed=true],#pickExport,#reportSave):enabled{background:#f1ce8b;color:#151c29;border-color:#f1ce8b;font-weight:650}
+html[data-theme=night] :is(#form,#caseShelf,#caseEditor,#backupPicker,.chartNav,#reportTools) button:disabled{opacity:1;background:#293447;color:#b2bfd3;border-color:#52617a;cursor:not-allowed}
+html[data-theme=night] #caseList button:last-child:not(.primary){color:#ffb4ad}
+html[data-theme=night] :is(#form,#caseShelf,.chartNav,body>header,#reportTools,.termCard,#caseEditor,#backupPicker) :is(small,.muted,label,summary,#dates,#birthHour,#ziNote,#pickCount,.momentBox>span){color:#cbd7ea}
+html[data-theme=night] :is(#form input,#caseEditor input)::placeholder{color:#c4d1e5;opacity:1}
+html[data-theme=night] :is(#ziDisplay,#caseStatus,#reportFeedback,#caseCount){color:#f5d18d!important}
+html[data-theme=night] :is(#err,#caseEditError,#caseStatus[style*="160, 51"]){color:#ffb6af!important}
+html[data-theme=night] :is(#caseShelf,#caseEditor,#backupPicker,#reportTools,.termCard,#form){background:#1c2433;color:#edf1f9}
+html[data-theme=night] .siteNav a:not([aria-current=page]):hover,html[data-theme=night] .stemTabs a:not([aria-current=true]){background:#2b3950;color:#f6dfb0}
+html[data-theme=night] :is(#lite,#advanced,#zwgraphs){--focus:#90631b;--accent:#694406;--wash:#faeed6}
+html[data-theme=night] :is(#lite,#advanced,#zwgraphs) button:not([data-z],[data-pocket]):is(.active,.on,[aria-pressed=true]){background-color:#183b50;color:white;border-color:#183b50}
+html[data-theme=night] :is(#lite,#advanced,#zwgraphs) button:is([data-z],[data-pocket]){color:#183b38}
+html[data-theme=night] #stems :is(.bond,.high,.low,.mid){color:#193044}
+html[data-theme=night] #stems .low{color:#862927}
+html[data-theme=night] #stems #bonds button{background:#243248;color:#eff4ff;border-color:#526783}
+html[data-theme=night] #bonds button :is(small,em){color:#f4d18d}
+html[data-theme=night] #bonds button b{color:#194b39}
+html[data-theme=night] #stemDetail button{background:#31405a;color:#fff;border-color:#8192ad}
+html[data-theme=night] #stemDetail :is(p,small){color:#d0dbed}
+html[data-theme=night] #stems :is(#stemPairs,table,#bonds,#dayMatch) button:hover{outline:3px solid #bc8330;outline-offset:-3px}
+html[data-theme=night] #cards .priorityCard{background:var(--tint);color:#193044}
+html[data-theme=night] :is(#priority,#cards .priorityCard) :is(p,small,em,.condition){color:#374e5a}
+html[data-theme=night] #cards article:not(.priorityCard) .line{border-color:#485b75}
+html[data-theme=night] #lookup span.active{color:#144d3d}
+}
+
+@media screen {
+html[data-theme=night] :is(header small,.muted,#form div:has(>#ziDisplay),#form :has(>#changeZi),#form small){color:#cbd7ea!important}
+html[data-theme=night] #form #changeZi{color:#ffe2a9!important;background:#31415c!important;border-color:#bc9f69}
+html[data-theme=night] #form #birthMoment:invalid:not(:focus){color:transparent}
+html[data-theme=night] :is(.proof,.bazi,#bazi,.gradePanel,#gradePanel,.comparePanel,#comparePanel,#result>details:not(#advanced),#result>section:not(#lite,#advanced),#rules){background:#1c2433;color:#edf1f9;border-color:#536681}
+html[data-theme=night] :is(.proof,.bazi,#bazi,.gradePanel,#gradePanel,.comparePanel,#comparePanel,.compareTools,#result details:not(#advanced),#rules) :is(summary,label,h2,h3,p,small){color:#d9e3f2}
+html[data-theme=night] :is(.proof,.bazi,#bazi,.gradePanel,#gradePanel,.comparePanel,#comparePanel,#result>details:not(#advanced)) a{color:#ffd891}
+html[data-theme=night] :is(.pillars>*,.tag,.gradePanel td,.gradePanel th,#gradePanel td,#gradePanel th,.comparePanel td,.comparePanel th,#comparePanel td,#comparePanel th){color:#172d41;background-color:#e0eaf1;border-color:#9cb0c0}
+html[data-theme=night] :is(.pillars,.tag) :is(b,small){color:#162a41}
+html[data-theme=night] #stems :is(table,#stemPairs,#dayMatch) button[data-stems]{background:var(--cell);color:#193044}
+html[data-theme=night] #stems :is(table,#stemPairs) button.low{color:#802329}
+html[data-theme=night] #lite button:is([data-z],[data-pocket])[aria-pressed=true]{background:#fff0cc;color:#172e40;box-shadow:inset 0 0 0 2px #87651e}
+html[data-theme=night] #result #reportTools small{color:#ced9ed}
+}
+
+@media screen {
+
+
+html[data-theme=night] #proof > p{color:#10263a!important}
+html[data-theme=night] #proof > small{color:#10263a!important}
+}
+
+@media screen {
+html[data-theme=night] :is(#proof,.monthEvidence,.monthEvidence a,#proof small,#proof summary,#bazi details summary,#lite details summary,#advanced details summary){color:#142c45!important}
+html[data-theme=night] :is(#proof,.monthEvidence){background:#edf3fa}
+html[data-theme=night] #solarBirth small{color:#f4f6ff}
+html[data-theme=night] #result .termCard .used small{color:#153c33!important}
+}
+
+@media screen{
+html[data-theme=night] #bazi>details>summary{background:#1c2433;color:#f1f5ff!important}
+html[data-theme=night] #bazi>details>div>div small{background:#e2ebf4;color:#10263a!important;border-radius:3px}
+html[data-theme=night] #bazi>details>div>div{color:#10263a;background-color:#e2ebf4}
+}

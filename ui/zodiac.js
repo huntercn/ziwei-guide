@@ -1,6 +1,12 @@
 const {branches,label,rules,analyze}=zodiacGuide
 const el=id=>document.getElementById(id)
 let latest=-1
+function showNoChart(){
+ const owner=document.getElementById('owner')
+ owner.textContent='暂无命盘 · 可直接查看关系规则，或'
+ const link=document.createElement('a');link.href='./index.html';link.textContent='前往排盘';owner.append(link)
+}
+const chartTimeout=setTimeout(()=>{if(latest<0)showNoChart()},1500)
 function lookup(anchor){
  el('lookup').innerHTML=rules.map(({name,groups,note})=>`<h3>${name==='三刑'?'相刑':name}</h3>${groups.map((g,i)=>{
   const kind=name==='三刑'?(['无恩之刑','恃势之刑','无礼之刑'][i]||'自刑'):''
@@ -44,6 +50,7 @@ function render(data){
  const {year,pillars,palaces,name,at}=data
  if(!Number.isFinite(at)||at<=latest||typeof name!=='string'||!Array.isArray(pillars)||pillars.length!==4||![year,...pillars].every(p=>typeof p==='string'&&/^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]$/.test(p))||!Array.isArray(palaces)||palaces.length!==12||!palaces.every(p=>typeof p==='string'&&/^[\u4e00-\u9fff]{1,8}$/.test(p)))return
  latest=at
+ clearTimeout(chartTimeout)
  window.dispatchEvent(new CustomEvent('chart-day',{detail:pillars[2][0]}))
  const rows=analyze(year,pillars),z=year[1]
  const palace=b=>palaces[branches.indexOf(b)].replace(/宫?$/,'宫')
@@ -75,4 +82,4 @@ try{
  const request=()=>channel.postMessage({type:'request'})
  window.addEventListener('focus',request)
  request()
-}catch{el('summary').textContent='浏览器不支持跨页读取，请使用新版 Edge 或 Chrome 打开排盘。'}
+}catch{showNoChart()}

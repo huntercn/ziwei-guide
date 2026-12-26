@@ -1,0 +1,71 @@
+body{--paper:#fff;--line:#e5e9e8;--tone:#24564d;--sub:#657571;--wash:#edf5f1;--text:#243732;--canvas:#f4f5f6;--rail:clamp(206px,14vw,244px)}
+html[data-theme=navy] body{--tone:#203b5d;--wash:#edf2f8;--text:#203b5d;--canvas:#f1f4f8}
+html[data-theme=night] body{--tone:#f6cf8b;--wash:#283c53;--text:#f4f6fb;--paper:#14253a;--sub:#bccbdd;--line:#364961;--canvas:#091726}
+.appRail .siteNav{display:flex;position:sticky;top:0;flex-direction:column;align-items:stretch;gap:10px;border:none;background:transparent;box-shadow:none;padding:18px 14px;margin:0;min-height:70vh;overflow:visible}
+.appRail .siteNav a{display:flex;align-items:center;justify-content:flex-start;color:var(--text);font-size:15px;padding:13px 15px;background:none;border:none;text-decoration:none;gap:10px;border-radius:10px}
+.appRail .siteNav .siteHome{font-size:19px;font-weight:700;padding:0 0 18px;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:10px}
+.appRail .siteHome img{width:36px;height:36px}
+.appRail .siteHome span{display:inline}
+.appRail .siteNav a:hover,.appRail .siteNav a[aria-current]{color:var(--tone);background:var(--wash)}
+.appRail .siteNav a[aria-current]{justify-content:center;font-weight:600;margin-bottom:12px}
+.appRail .siteNav a:nth-of-type(3):before{content:'▤'}
+.appRail .siteNav a:nth-of-type(4):before{content:'◎'}
+.appRail .themePicker{margin:24px auto 0 8px}
+.appRail .siteNav>button{position:absolute;right:12px;top:20px;padding:4px 8px;background:transparent;color:var(--sub);border:1px solid var(--line)}
+body #pendingNotice[hidden]{display:none!important}
+body .contactAction button{padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--tone);background:var(--paper);cursor:pointer}
+body .appRail{background:var(--paper);font:15px/1.6 system-ui;color:var(--text);border-radius:18px;min-width:0}
+body .appRail .siteNav{justify-content:flex-start;gap:4px;min-height:0;box-sizing:border-box;max-height:100dvh;overflow-y:auto;flex-wrap:nowrap;width:100%}
+body .appRail .siteNav>*{flex:none;box-sizing:border-box;cursor:pointer}
+body .appRail .siteNav small{font-size:13px;color:var(--sub);cursor:default}
+body .appRail .siteNav button[data-pending]{display:flex;align-items:center;gap:10px;position:static;padding:11px 15px;color:var(--text);background:none;border:0;font:inherit;border-radius:10px}
+body .appRail .siteNav button[data-pending]:hover{background:var(--wash);color:var(--tone)}
+body .appRail .siteNav a{margin:0;box-shadow:none;white-space:nowrap}
+body .appRail .siteNav button:first-child{position:absolute;right:10px;top:20px;padding:4px 8px;border-radius:8px}
+body.appView,html body:has(#result.appView:not([hidden])){box-sizing:border-box;background:var(--canvas)!important;color:var(--text);max-width:none!important;margin:0!important;width:auto!important;padding:0 16px 72px calc(var(--rail) + 16px)!important;font-family:system-ui,sans-serif}
+.appView:not(#entryPage)>.appRail{position:fixed;left:0;top:0;width:var(--rail);height:100dvh;z-index:60}
+body.appView>main,#result.appView{background:var(--paper);border-radius:18px;box-sizing:border-box;padding:clamp(14px,2vw,34px);min-width:0;margin:0 auto;max-width:1580px;width:100%}
+body.appView main :is(section,article),#result.appView :is(#lite,#advanced,.banner,.chartNav,section[id^=fig]){border-color:var(--line);border-radius:16px;box-shadow:none}
+body.appView main :is(h1,h2),#result.appView h2{color:var(--text);font-family:system-ui,sans-serif}
+body.appView main button,#result.appView .chartNav button{border-radius:10px}
+#result.appView .chartNav{display:flex;flex-wrap:wrap;gap:10px;background:var(--paper);padding:10px 0;margin:0 0 15px}
+#result.appView .chartNav button{background:var(--wash);color:var(--tone);border:1px solid var(--line);padding:9px 16px}
+#result.appView #chartWorkspace>*{min-width:0}
+@media(min-width:901px){body:has(.appView:not([hidden])>.compact),body.appView:has(>.compact){--rail:68px}#entryPage.appView{grid-template-columns:var(--rail) minmax(0,1fr)}body .appRail.compact .siteNav>:not(:first-child),#entryPage .appRail.compact .siteNav>:not(:first-child){display:none!important}}
+@media(max-width:900px){
+.appRail .siteNav{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px;gap:6px}
+.appRail .siteNav a,.appRail .siteNav a[aria-current],.appRail .themePicker{margin:0;padding:8px}
+.appRail .siteNav .siteHome{padding:0;margin:0;border:none;margin-right:auto}
+.appRail .siteNav>button{display:none}
+.appRail .siteNav .siteHome{width:100%}
+.appRail .themePicker{position:absolute;right:10px;top:6px}
+.appRail .siteNav a{font-size:14px}
+/* Upcoming entry actions */
+body #pendingNotice{position:fixed;inset:24px 0 auto;z-index:10000;margin:auto;width:min(750px,calc(100% - 32px));box-sizing:border-box;border:1px solid #ef5656;border-radius:12px;padding:12px;text-align:center;background:#fff2f1;color:#c52525;font-size:16px;pointer-events:none;box-shadow:0 4px 14px #4818180a}
+.appRail .siteNav{justify-content:flex-start;gap:4px;min-height:0}
+.appRail .siteNav a,.appRail .siteNav button[data-pending]{flex:none;height:auto;min-height:0;box-shadow:none}
+.appRail .siteNav button[data-pending]{position:static;display:flex;gap:10px;align-items:center;text-align:left;padding:11px 15px;background:transparent;color:var(--text);font:inherit;border:0;border-radius:10px;white-space:nowrap}
+.appRail .railLabel{padding:12px 15px 4px}
+#entryPage button[data-pending]:hover,.appRail .siteNav button[data-pending]:hover{background:var(--wash);color:var(--tone)}
+body .contactAction{position:fixed;bottom:16px;right:16px;z-index:5}
+body .contactAction button{display:flex;align-items:center;gap:6px;box-shadow:0 3px 12px #0001}
+.appRail .siteNav{max-height:100vh;overflow-y:auto;box-sizing:border-box}
+.appRail .railLabel{display:none}
+.appRail .siteNav button[data-pending]{padding:8px;font-size:14px;gap:5px}
+body.appView,html body:has(#result.appView:not([hidden])){padding:0 0 70px!important}
+.appView:not(#entryPage)>.appRail{position:static;width:auto;height:auto;margin-bottom:14px}
+body .appRail .siteNav{flex-wrap:wrap;flex-direction:row;max-height:none;overflow:visible;align-items:center}
+body .appRail .siteNav button[data-pending]{display:flex;gap:5px;padding:8px;font-size:14px}
+body .appRail .siteNav button:first-child{display:none}
+body.appView>main,#result.appView{padding:10px}
+body .appRail .siteNav .siteHome{width:100%;margin:0;padding:0;border:none}
+body .appRail .siteNav .themePicker{position:absolute;top:6px;right:8px;margin:0}
+}
+
+@media(max-width:900px){
+ html body .appView .appRail .siteNav,html body.appView .appRail .siteNav{display:flex;position:relative;flex-flow:row wrap;gap:4px;align-items:center;padding:10px;justify-content:flex-start}
+ html body .appRail .siteNav a.siteHome{flex:1 0 100%!important;width:100%;max-width:none;justify-content:flex-start;min-height:46px}
+ html body .appRail .siteNav .themePicker{position:absolute!important;top:10px!important;right:10px!important;margin:0!important;width:auto!important;height:40px}
+ html body .appRail .siteNav .themePicker select{position:static;max-width:130px}
+ html body .appRail .siteNav a:not(.siteHome),html body .appRail .siteNav button[data-pending]{flex:0 0 auto!important;width:auto!important;font-size:14px;padding:8px}
+}
